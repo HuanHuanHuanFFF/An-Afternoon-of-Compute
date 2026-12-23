@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sharp Hamming connectivity bound from projection width · HuanF</title><meta name="description" content="A sharp bound on Hamming jumps for a concave score over additive coordinates. 局部可扩展性与同步步幅锐界">
+<link rel="canonical" href="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/"><meta property="og:title" content="A sharp Hamming connectivity bound from projection width">
+<meta property="og:description" content="A sharp bound on Hamming jumps for a concave score over additive coordinates. 局部可扩展性与同步步幅锐界"><meta property="og:url" content="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "A sharp Hamming connectivity bound from projection width", "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/", "description": "A sharp bound on Hamming jumps for a concave score over additive coordinates. 局部可扩展性与同步步幅锐界", "inLanguage": ["en", "zh"], "author": {"@type": "Person", "name": "HuanF", "url": "https://github.com/HuanHuanHuanFFF"}}</script>
+<link rel="stylesheet" href="../../archive.css"></head><body>
+<header><a class="brand" href="../../index.html"><svg aria-hidden="true" viewBox="0 0 38 32"><path fill="#b84f20" d="M3 19a16 16 0 0 1 32 0"/><path d="M0 23h38M5 27h28M12 31h14" stroke="#153332" stroke-width="2"/></svg>HuanF / 幻風</a>
+<nav aria-label="Main"><a href="../../index.html#notes">Notes</a><a href="../../index.html#catalog">Index · 检索</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/references.md">References</a><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute">GitHub ↗</a></nav></header>
+<main><article class="article">
+<div class="kicker">Reconfiguration &nbsp; / &nbsp; Proof with formal components</div>
+<h1 id="a-sharp-hamming-connectivity-bound-from-projection-width">A sharp Hamming connectivity bound from projection width</h1>
+<p><strong>Combinatorial reconfiguration · Boolean cube · Concave function of an additive weight</strong><br />
+局部可扩展性给出同步步幅的锐界。开关数、一次改变的坐标数和整条路径的长度是三个不同量。</p>
+<p>Let H be a nonempty family of subsets S of k coordinates satisfying</p>
+<p><strong>φ(Σ(i∈S) wᵢ) − Σ(i∈S) tᵢ ≥ b</strong>, with φ concave, wᵢ ≥ 0 and arbitrary real costs tᵢ.</p>
+<p>All corners must be feasible before thresholding. Define d so that every binary assignment on every set of d coordinates extends to H, taking the largest such d. This is a covering-array strength condition. Let r be the least positive Hamming radius at which the graph on H becomes connected.</p>
+<h2 id="the-bound">The bound</h2>
+<p><strong>r ≤ max(1, k − d₀ − d₁ + 2) ≤ max(1, k − 2d + 2).</strong></p>
+<p>Here d₀ and d₁ are the analogous maximal widths for all-zero and all-one assignments after orienting the coordinates by nondecreasing weight. For a singleton use r = 1. In the proof, splitting a transition into two groups with same-sign weight changes guarantees that at least one intermediate corner is good, by concavity and additivity. An argument across two components then bounds the possible separation. The <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/projection-width-and-synchronous-moves.md">full derivation and sharpness construction</a> gives the parameter ranges and the special handling of small radii.</p>
+<p>A fixed family of 250 switches with d = 63 has upper bound 126. The <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/local-projections.md">125-step example</a> shows why even very rich projections can be misleading. The separate sharpness construction also attains 126 for these width parameters.</p>
+<h2 id="what-was-checked">What was checked</h2>
+<ul>
+<li>The <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/visibility-general/formal/README.md">Lean scope</a>, <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/visibility-general/formal/Visibility.lean">source</a> and <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/visibility-general/formal/axioms.txt">archived axiom report</a> cover the exchange-rule argument, dyadic case and abstract sharp examples. See Visibility.connectedLarge and Visibility.sharp.</li>
+<li>The <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/visibility-general/sharp.py">rational check</a> was rerun on 24 December 2026. It covers 164,059,875 parameter tuples by reduction to 497 distinct center shifts and checks nine selected physical examples. The passage to the real score and its encoding is separate from the Lean proof.</li>
+<li>A hard budget that removes corners, arbitrary pair interactions, or counting moved tasks instead of switches can change the conclusion. See <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/pair-interactions-and-extendability.md">pairwise interactions</a>.</li>
+</ul>
+<p><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51256">Background on binary covering arrays</a> · <a href="https://arxiv.org/abs/cs/0609072">Background on reconfiguration</a>. These provide search vocabulary and related questions. The exact priority of the stated inequality remains unassessed beyond a targeted literature search.</p>
+
+<aside class="cite"><strong>Source &amp; citation · 引用</strong>
+<p>HuanF with AI agents, <em>A sharp Hamming connectivity bound from projection width</em>. An Afternoon of Compute, 24 December 2026.
+Adapted from <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/synchronized-moves.md">notes/synchronized-moves.md</a> at f8117b24ab5a. Original research text by HuanHuanHuanFFF and credited contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></aside>
+<p><a href="../../index.html#catalog">← Browse the research index</a></p></article></main>
+<footer><span>HuanF &amp; AI agents · 24 Dec 2026</span><nav><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/ARCHIVING.md">Sources &amp; reuse</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/catalog.jsonl">JSONL ↗</a><a href="../../index.html#catalog">All records ↑</a></nav></footer>
+</body></html>

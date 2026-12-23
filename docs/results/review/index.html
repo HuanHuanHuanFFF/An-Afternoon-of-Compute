@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and literature review · HuanF</title><meta name="description" content="A guide to the literature, reproducible checks, assumptions and questions that remain open. 文献与证据边界">
+<link rel="canonical" href="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/review/"><meta property="og:title" content="Evidence and literature review">
+<meta property="og:description" content="A guide to the literature, reproducible checks, assumptions and questions that remain open. 文献与证据边界"><meta property="og:url" content="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/review/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Evidence and literature review", "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/review/", "description": "A guide to the literature, reproducible checks, assumptions and questions that remain open. 文献与证据边界", "inLanguage": ["en", "zh"], "author": {"@type": "Person", "name": "HuanF", "url": "https://github.com/HuanHuanHuanFFF"}}</script>
+<link rel="stylesheet" href="../../archive.css"></head><body>
+<header><a class="brand" href="../../index.html"><svg aria-hidden="true" viewBox="0 0 38 32"><path fill="#b84f20" d="M3 19a16 16 0 0 1 32 0"/><path d="M0 23h38M5 27h28M12 31h14" stroke="#153332" stroke-width="2"/></svg>HuanF / 幻風</a>
+<nav aria-label="Main"><a href="../../index.html#notes">Notes</a><a href="../../index.html#catalog">Index · 检索</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/references.md">References</a><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute">GitHub ↗</a></nav></header>
+<main><article class="article">
+<div class="kicker">Review &nbsp; / &nbsp; Review guide</div>
+<h1 id="evidence-and-literature-review--文献与证据边界">Evidence and literature review · 文献与证据边界</h1>
+<p>Snapshot of 24 December 2026. HuanF and AI agents. The archive separates a mathematical claim from the evidence for it and from the question of priority. The links below lead to the exact argument or a runnable check. This review selects contributions from the 79 source documents. It is a targeted comparison, with no claim of exhaustive bibliographic coverage.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>Evidence available</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/poset-facet-gap.md">Bhandari et al., Theorem 10</a></td>
+<td>Published statement checked against the witness. Small verifier and original 426-element calculation rerun.</td>
+<td>Counterexample to the upper bound only. No global minimality or discovery priority claimed.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/analog-category-c120.md">Analog category of C120</a></td>
+<td>Published lower bound, internal paper proof, compact source and finite-source comparisons.</td>
+<td>The proposed upper bound 16 for the support is a candidate for external review.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/synchronized-moves.md">Hamming connectivity</a></td>
+<td>Paper proof, separate Lean declarations, archived axiom list and a fresh run of the rational construction check.</td>
+<td>The sharpness examples require stated parameter ranges.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/local-projections.md">63 to 65 local observations</a></td>
+<td>Explicit construction, exact count check and archived data.</td>
+<td>A worst-case example for set projections.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md">Positive weighted sums</a></td>
+<td>Model-specific derivation and attaining instance. The displayed expression evaluates to 8.213927409252… raw units.</td>
+<td>Unsupported optima are known in general. The normalization, tie handling and bounded data domain matter.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/lifting-invariant-planes-to-all-levels.md">Invariant planes</a></td>
+<td>Case study of a fixed matrix pair.</td>
+<td>Distinguish a subspace from a specified complementary decomposition.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/monotone-calibration-counterexample.md">Calibration</a></td>
+<td>Recomputed the fixed 21 × 6 panel. One pair reverses on every coordinate.</td>
+<td>Refutes exact shared monotone calibration of that panel only.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/rounding-cell-certificates.md">Rounding collision</a></td>
+<td>Recomputed both rational enclosures and the common binary64 word 4058fffcb90a146c.</td>
+<td>Two fixed expressions only.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/formal/lean/README.md">Lean formal sources</a></td>
+<td>Checked the declaration list against the archived verification report.</td>
+<td>No fresh Lean build in this review. Only named declarations carry that evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="literature-trail">Literature trail</h2>
+<ul>
+<li><strong>Poset polytopes.</strong> Compare <a href="https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf">Stanley (1986)</a>, <a href="https://doi.org/10.1007/s00026-025-00776-9">Bhandari et al. (2025), Theorem 10</a> and <a href="https://arxiv.org/abs/2608.19989">Fourier (2026), Theorem 2.1 and Corollary 3.1</a>. The local formula and gap-two classification belong to prior work. Searches included the paper title, DOI, maximal antichain, counterexample and correction.</li>
+<li><strong>Analog category.</strong> <a href="https://arxiv.org/abs/2411.14958">Knudsen and Weinberger</a> supply the finite-group bounds. See the <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/analog-category-c120.md">dependency map</a> before citing any sharper claim. Queries included cyclic groups, analog category, distributional category, 3-special and C120.</li>
+<li><strong>Connectivity.</strong> The <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51256">covering-array survey</a> concerns pattern coverage. <a href="https://arxiv.org/abs/cs/0609072">SAT connectivity</a> studies solution graphs. Compare the quantifiers, permitted moves and threshold structure before transferring any theorem.</li>
+<li><strong>Scalarization.</strong> Compare <a href="https://arxiv.org/abs/1908.01181">weighted-sum approximation</a> and <a href="https://arxiv.org/abs/2305.15173">general scalarization theory</a>. An approximation guarantee for an objective vector and an additive loss in one nonlinear score ask different questions.</li>
+</ul>
+<h2 id="中文说明">中文说明</h2>
+<p>公开资料检索按论文标题、作者、定理编号和相关数学对象展开。未找到相同结果不能推出首创。复算一个构造只能验证相应实例，不能替代一般证明。Lean 的范围以具体声明和前提为准。数值上界、构造的可实现性和论文优先权需要分开引用。历史材料保持原样。</p>
+
+<aside class="cite"><strong>Source &amp; citation · 引用</strong>
+<p>HuanF with AI agents, <em>Evidence and literature review</em>. An Afternoon of Compute, 24 December 2026.
+Adapted from <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/review.md">notes/review.md</a> at f8117b24ab5a. Original research text by HuanHuanHuanFFF and credited contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></aside>
+<p><a href="../../index.html#catalog">← Browse the research index</a></p></article></main>
+<footer><span>HuanF &amp; AI agents · 24 Dec 2026</span><nav><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/ARCHIVING.md">Sources &amp; reuse</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/catalog.jsonl">JSONL ↗</a><a href="../../index.html#catalog">All records ↑</a></nav></footer>
+</body></html>

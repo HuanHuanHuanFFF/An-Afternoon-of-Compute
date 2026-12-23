@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supported points and the worst loss of scalarization · HuanF</title><meta name="description" content="A model-specific optimum is missed even if every tied linear winner is retained. 正线性标量化会遗漏多少最优值？">
+<link rel="canonical" href="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/"><meta property="og:title" content="Supported points and the worst loss of scalarization">
+<meta property="og:description" content="A model-specific optimum is missed even if every tied linear winner is retained. 正线性标量化会遗漏多少最优值？"><meta property="og:url" content="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Supported points and the worst loss of scalarization", "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/", "description": "A model-specific optimum is missed even if every tied linear winner is retained. 正线性标量化会遗漏多少最优值？", "inLanguage": ["en", "zh"], "author": {"@type": "Person", "name": "HuanF", "url": "https://github.com/HuanHuanHuanFFF"}}</script>
+<link rel="stylesheet" href="../../archive.css"></head><body>
+<header><a class="brand" href="../../index.html"><svg aria-hidden="true" viewBox="0 0 38 32"><path fill="#b84f20" d="M3 19a16 16 0 0 1 32 0"/><path d="M0 23h38M5 27h28M12 31h14" stroke="#153332" stroke-width="2"/></svg>HuanF / 幻風</a>
+<nav aria-label="Main"><a href="../../index.html#notes">Notes</a><a href="../../index.html#catalog">Index · 检索</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/references.md">References</a><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute">GitHub ↗</a></nav></header>
+<main><article class="article">
+<div class="kicker">Multiobjective Optimization &nbsp; / &nbsp; Mathematical note</div>
+<h1 id="what-can-all-positive-weighted-sums-miss">What can all positive weighted sums miss?</h1>
+<p><strong>多目标优化与线性标量化</strong>　即使尝试所有严格正权重，并且保留所有并列第一，仍可能遗漏非线性目标的唯一最优解。</p>
+<p>Fix the feasible permutations of a single instance. For each strictly positive triple a, b, c, keep every maximizer of aG − bC − cR. Evaluate this union by the original nonlinear score. Let V denote its best value and P the best value over all feasible permutations.</p>
+<h2 id="a-model-specific-extremum">A model-specific extremum</h2>
+<p>The archived derivation gives <strong>max(P − V) ≈ 8.213927409252</strong> in the unrounded raw units of this bounded model. In the 500-task construction, the best raw value is about 21.77455 and the best supported value about 13.56062. Searching a finer grid of prices cannot make an unsupported point win a linear comparison.</p>
+<p>The proof studies adjacent supported points, the price lattice and the restrictions that make the extremal configuration realizable. The numerical value depends on the allowed inputs and normalization. The formula was numerically re-evaluated when preparing this index. That check alone does not validate the optimality proof.</p>
+<p><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/model-and-notation.md">Model and notation</a> · <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/upper.md">Upper bound</a> · <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/attain.md">Attainment</a> · <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/extreme-audit/equality/README.md">Independent audit</a></p>
+<p>For related work on approximation guarantees see <a href="https://arxiv.org/abs/1908.01181">The Power of the Weighted Sum Scalarization for Approximating Multiobjective Optimization Problems</a>. Distinguish approximation of the objective vector from the additive loss in this single score.</p>
+
+<aside class="cite"><strong>Source &amp; citation · 引用</strong>
+<p>HuanF with AI agents, <em>Supported points and the worst loss of scalarization</em>. An Afternoon of Compute, 24 December 2026.
+Adapted from <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md">mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md</a> at f8117b24ab5a. Original research text by HuanHuanHuanFFF and credited contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></aside>
+<p><a href="../../index.html#catalog">← Browse the research index</a></p></article></main>
+<footer><span>HuanF &amp; AI agents · 24 Dec 2026</span><nav><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/ARCHIVING.md">Sources &amp; reuse</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/catalog.jsonl">JSONL ↗</a><a href="../../index.html#catalog">All records ↑</a></nav></footer>
+</body></html>

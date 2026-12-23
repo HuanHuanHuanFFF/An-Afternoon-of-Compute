@@ -1,2 +1,42 @@
-# An-Afternoon-of-Compute
-Open research archive by HuanF &amp; AI agents. Search mathematical proofs, counterexamples, negative results and reproducible experiments across combinatorics, Lean 4, numerical computing and compression.
+# An Afternoon of Compute
+
+**An open research archive by HuanF & AI agents** · 幻風的开放研究档案
+
+> May these findings save you an afternoon of computation before finding them costs more than proving them again.
+>
+> 希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。
+
+[**Search the archive · 在线检索**](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Topics · 主题](topics.md) · [Papers · 文献](references.md) · [JSONL](catalog.jsonl) · [Snapshot revisions](snapshots.json)
+
+## Start with a question
+
+**Can a maximum antichain miss enough maximal chains to break a published bound?** Yes. On eight elements the facet gap is 2, but the upper bound in Bhandari et al. (2025), Theorem 10 gives 1. [Read the counterexample](notes/poset-facet-gap.md) · [PDF](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/poset-facet-gap.pdf) · [Run the verifier](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/tools/verify-poset.py)
+
+*Gap Between the Number of Facets of the Two Poset Polytopes* · [10.1007/s00026-025-00776-9](https://doi.org/10.1007/s00026-025-00776-9) · [arXiv:2405.17646](https://arxiv.org/abs/2405.17646)
+
+| Research note | What to look for |
+| --- | --- |
+| [Local projections](notes/local-projections.md) | 任意 63 位模式都能出现，为何还要同时翻转 125 位？ |
+| [Projection width and Hamming connectivity](notes/synchronized-moves.md) | 从局部可扩展性到全局连通性，附 Lean 证明范围。 |
+| [Analog category of C₁₂₀](notes/analog-category-c120.md) | 三种可缩源的不同阈值，附待独立复核的证明链。 |
+| [Weighted-sum scalarization](notes/scalarization.md) | 保留所有正权重的并列赢家仍会漏掉多少分？ |
+| [Lifting invariant planes](notes/invariant-planes.md) | 803 个模二平面中，有多少能继续提升？ |
+| [Monotone benchmark calibration](notes/monotone-calibration.md) | 一对样本就足以否定一类校准方法。 |
+| [IEEE 754 binary64](notes/binary64.md) | 两个真值不同的表达式为何舍入到同一组比特？ |
+| [Evidence and literature review](notes/review.md) | 哪些结果有见证、哪些有形式化证明、哪些还需要复核？ |
+
+## Source collections · 原始档案
+
+| Revision | Coverage in this edition |
+| --- | --- |
+| [Combinatorics and Discrete Optimization](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/tree/f8117b24ab5a227a58b6228d5b68fe432c19644b) | 85 entries · mathematical and engineering notes originating in ICPC 2026 Online Challenge 2 powered by Huawei, CF2291A |
+| [Lean Math Lab](https://github.com/HuanHuanHuanFFF/lean-math-lab/tree/f5a7dced5d476f6b9cae308376e3afc4d268ca4b) | 10 entry points · Lean 4, OEIS A071999, hypercombs and partial results on Erdős problems |
+| [Miner](https://github.com/HuanHuanHuanFFF/Miner/tree/85eb57dc0bcb220bcd552bf6da82f1d6cb703345) | 42 entries · Bittensor SN66, FloatLib, TorchLean and DEFLATE, including negative experiments |
+
+## How to reuse this archive
+
+Follow a topic or paper to the linked argument. Check the object, assumptions, evidence and revision before reusing it. A result may be a theorem about a fixed family, a single counterexample, a failed attempt, or a partial investigation. The 137 records are entry points, with no novelty claim implied by inclusion.
+
+这份档案为遇到相似问题的人和智能体保留结论、证明、反例、失败路径与未解决的部分。可以从问题出发，不必先知道它源于哪一场比赛。每个来源独立保存，只有收录新研究时才需要再生成目录。
+
+[Archiving and credits](ARCHIVING.md) · Edition 01 · 24 December 2026

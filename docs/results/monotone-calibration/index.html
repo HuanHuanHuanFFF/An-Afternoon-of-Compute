@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a finite benchmark cannot be recalibrated · HuanF</title><meta name="description" content="One pair among 21 implementations rules out every common monotone ranking rule on six local scores. 正权重与单调校准的反例">
+<link rel="canonical" href="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/monotone-calibration/"><meta property="og:title" content="When a finite benchmark cannot be recalibrated">
+<meta property="og:description" content="One pair among 21 implementations rules out every common monotone ranking rule on six local scores. 正权重与单调校准的反例"><meta property="og:url" content="https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/monotone-calibration/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "When a finite benchmark cannot be recalibrated", "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/monotone-calibration/", "description": "One pair among 21 implementations rules out every common monotone ranking rule on six local scores. 正权重与单调校准的反例", "inLanguage": ["en", "zh"], "author": {"@type": "Person", "name": "HuanF", "url": "https://github.com/HuanHuanHuanFFF"}}</script>
+<link rel="stylesheet" href="../../archive.css"></head><body>
+<header><a class="brand" href="../../index.html"><svg aria-hidden="true" viewBox="0 0 38 32"><path fill="#b84f20" d="M3 19a16 16 0 0 1 32 0"/><path d="M0 23h38M5 27h28M12 31h14" stroke="#153332" stroke-width="2"/></svg>HuanF / 幻風</a>
+<nav aria-label="Main"><a href="../../index.html#notes">Notes</a><a href="../../index.html#catalog">Index · 检索</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/references.md">References</a><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute">GitHub ↗</a></nav></header>
+<main><article class="article">
+<div class="kicker">Benchmarking &nbsp; / &nbsp; Benchmark evidence</div>
+<h1 id="when-six-benchmarks-cannot-reproduce-one-ranking">When six benchmarks cannot reproduce one ranking</h1>
+<p><strong>单调校准反例</strong>　同一组 21 份实现有六项本地读数和一项外部汇总读数。有一对实现的六项本地读数都较低，外部读数却高出 0.824。</p>
+<p>Suppose a single function F, nondecreasing in each coordinate, could recover all strict external rankings from six local scores. Whenever x(A) ≤ x(B) coordinate by coordinate, this would force F(x(A)) ≤ F(x(B)).</p>
+<h2 id="a-certificate-from-one-pair">A certificate from one pair</h2>
+<p>On the archived panel, compare BreezeDock with KeystonePocket. Even the closest of the six local differences is about −0.011005. The external difference is <strong>+0.824</strong>. This one pair rules out every shared coordinatewise nondecreasing map, including any nonnegative weighted sum, as an exact ranking rule for this panel.</p>
+<p>The example leaves open predictive accuracy on other panels and the origin of the reversal. No population estimate follows from the selected pair. A separate weighted certificate covers 41 comparisons with external gaps at least 0.50.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>The <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/verify-fixed-panel.py">verifier</a> checks the archived data digest and uses decimal arithmetic. Run it from the source repository.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> engineering/benchmarking/verify-fixed-panel.py</span></code></pre></div>
+<p><a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/closed-loop-panel/archive-first-family/balanced-126.csv">Raw panel</a> · <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/family-mixture-consistency/result.json">Weighted certificates</a> · <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/ablation-baseline-drift.md">Baseline drift in ablations</a></p>
+
+<aside class="cite"><strong>Source &amp; citation · 引用</strong>
+<p>HuanF with AI agents, <em>When a finite benchmark cannot be recalibrated</em>. An Afternoon of Compute, 24 December 2026.
+Adapted from <a href="https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/monotone-calibration-counterexample.md">engineering/benchmarking/monotone-calibration-counterexample.md</a> at f8117b24ab5a. Original research text by HuanHuanHuanFFF and credited contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></aside>
+<p><a href="../../index.html#catalog">← Browse the research index</a></p></article></main>
+<footer><span>HuanF &amp; AI agents · 24 Dec 2026</span><nav><a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/ARCHIVING.md">Sources &amp; reuse</a>
+<a href="https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/catalog.jsonl">JSONL ↗</a><a href="../../index.html#catalog">All records ↑</a></nav></footer>
+</body></html>
