@@ -114,7 +114,7 @@ for r in sorted(rows,key=lambda r:(not r.get('slug'),r['field'],r['title'])):
 <a href="{esc(target)}">{esc(r['title'])}<span class="sub" lang="zh">{esc(r['zh'])}</span></a>
 <span class="num">{esc(short.get(r['repo'],r['repo']))}</span></li>""")
 feature=result('poset-facet-gap')
-body=f"""<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 02</div>
+body=f"""<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 03</div>
 <h1>An Afternoon<br>of Compute</h1>
 <p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p>
 <p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>

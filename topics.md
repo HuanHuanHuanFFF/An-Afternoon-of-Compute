@@ -1,6 +1,13 @@
 # Topic index · 跨仓库主题目录
 
-140 revision-pinned entries. [Search on the site](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Evidence and citations](references.md) · [JSONL](catalog.jsonl)
+166 revision-pinned entries. [Search on the site](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Evidence and citations](references.md) · [JSONL](catalog.jsonl)
+
+## Additive combinatorics
+
+- [A certified 17-point maximal strong Sidon set in [1,513]](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/maximal-sidon-513.md) · 区间 [1,513] 上 17 点极大强 Sidon 集的有限证书 · Finite check · fixed scope
+- [Few nonbase holes suffice for a small maximal Sidon completion](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/small-maximal-sidon-conditional.md) · 非基底漏点若线性有界即可小规模极大补全 · Conditional · paper argument
+- [Random single-layer Singer lifts leave many addable points](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/random-singer-lift-holes.md) · 随机单层 Singer 提升为何留下许多可加点 · Paper proof · AI-reviewed
+- [When does a two-point integer lift preserve a strong Sidon set?](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/paired-sidon-lift.md) · 成对整数提升保持强 Sidon 性的充要条件 · Paper proof · AI-reviewed
 
 ## Affine Semigroups
 
@@ -18,6 +25,30 @@
 - [Real gonality of curves without real points](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/algebraic-geometry/real-gonality-of-curves.md) · 无实点曲线的实映射次数 · Mathematical note
 - [Splitting fields of reflection polynomials](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/algebraic-geometry/reflection-splitting-fields.md) · 反射多项式的分裂域与子树嵌入 · Mathematical note
 - [Zeta functions of fixed components in two toral systems](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/algebraic-geometry/zeta-functions-of-fixed-components.md) · 两个整环面反射系统固定分量的 ζ 函数 · Mathematical note
+
+## Analytic number theory
+
+- [A certified nearby prime on a finite integer interval](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/prime-distribution/certified-short-prime-interval.md) · 有限整数区间内的短素数间隔证书 · Lean-checked · bounded certificate
+- [Local growth of ψ−θ from higher prime powers](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/prime-distribution/local-chebyshev-prime-powers.md) · 短区间内 ψ−θ 的素数幂增量上界 · Lean-checked · research artifact
+- [Which prime-distribution inputs would close the high-index binomial tail?](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/prime-distribution/conditional-chebyshev-to-binomial.md) · 无界 ψ 预算与有限桥如何接回高指标二项式问题 · Conditional theorem · Lean-checked
+
+## Arithmetic combinatorics
+
+- [A fixed excess gap leaves finitely many ratio-four product triples](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/fixed-gap-consecutive-products.md) · 连续乘积比为四时，固定额外间隙只剩有限三元组 · Lean-checked · research artifact
+- [A full slope-four subfamily for common binomial primes](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/binomial-slope-four.md) · 共同素因子问题中 n=4j 的全斜率子族 · Author paper proof · not independently replayed
+- [A height cutoff for a common prime divisor of two binomial coefficients](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/binomial-finite-height.md) · 以 n−i 为高度的公共素因子结论 · Lean-checked · research artifact
+- [A projective-direction check bounds high-degree factors in a fixed interpolation system](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/projective-directions-degree-bound.md) · 固定插值源空间中的高次不可约因子数上界 · Paper proof · AI-reviewed
+- [An equal interval LCM divides a short difference-window LCM](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-difference-window.md) · 等长不交区间的公共最小公倍数整除差值窗 LCM · Lean-checked · library module
+- [Asymmetric Padé constraints give absolute heights, not exhaustive exclusions](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/asymmetric-pade-height.md) · 非对称 Padé 析取约束给出绝对高度，而非全域排除 · Author paper proof · not independently replayed
+- [Common large binomial primes: complete index ranges](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/binomial-index-coverage.md) · 公共大素因子：哪些指标对全部合法 n,j 已验收 · Lean-checked · research artifact
+- [Coprime cofactors force a common large binomial prime](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/binomial-coprime-cofactors.md) · 互素余因子迫使两个二项式系数有公共大素因子 · Lean-checked · library module
+- [From explicit height bounds to coverage of seven whole binomial indices](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/bounded-rows-to-seven-indices.md) · 如何从高度界走到七个低指标的全 n,j 纸面证书 · Author paper proof · not independently replayed
+- [Noncollision of interval LCMs below 89,693](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-small-height.md) · 后起点小于 89693 的区间 LCM 不相等 · Lean-checked · bounded certificate
+- [One prime for many binomial coefficients on a smooth four-term window](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/smooth-window-simultaneous-prime.md) · 三光滑四项窗口中的同一素数与多指标整除 · Lean-checked · research artifact
+- [Prime-power anchors and a span obstruction for interval LCMs](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/prime-power-anchors-and-span.md) · 素数幂锚点、共同斜率与跨度排除 · Author paper proof · not independently replayed
+- [The reflected sum cannot be twice a prime power](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md) · 连续乘积比为四的反射和不能是素数幂的两倍 · Lean-checked · research artifact
+- [Two infinite interval-LCM regions conditional on a short-prime theorem](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md) · 短素数区间假设下排除 LCM 碰撞的两个无界区域 · Conditional theorem · Lean-checked
+- [Two-prime concentration gives subfamily finiteness for ratio-four products](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md) · 反射和集中于两个素数时的子族有限性 · Author paper proof · not independently replayed
 
 ## Arrangement Topology
 
@@ -53,11 +84,26 @@
 
 - [Whole-process feasibility under hard budgets](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/correctness/whole-process-budget-validation.md) · 局部合法不等于整稿合法 · Engineering study
 
+## Density theory
+
+- [A harmonic budget for the density of a finite union of residue classes](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-modulus-budget.md) · 有限单剩余类系统的调和预算不等式 · Paper proof · AI-reviewed
+- [A tower obstructing density-only first-hit charging](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/first-kill-tower.md) · 塔族反驳只按密度给首次删除点收费 · Counterexample · restricted claim
+- [Does periodic density dominate the activated finite harmonic mass?](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-harmonic-majorant.md) · 周期密度能否控制激活后有限调和质量？ · Open direction · not proved
+- [Extracting an oscillating subsystem from excess over all finite heads](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/head-excess-extraction.md) · 从超过有限头极限的超额抽出振荡子系统 · Conditional · paper argument
+- [Logarithmic density for forbidden residues with finitely many centers](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-integer-centers.md) · 有限个整数中心保证剩余集的对数密度存在 · Paper proof · AI-reviewed
+- [Zero-centering does not maximize finite activated harmonic mass](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/zero-centering-harmonic-counterexample.md) · 零中心不一定最大化有限截断下的调和质量 · Counterexample · restricted claim
+
 ## Discrete Extremes
 
 - [Collective improvement with no improving proper subset](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/discrete-extremes/collective-improvement-with-no-improving-subset.md) · 所有真子集都变差时，全体能改善多少？ · Mathematical note
 - [Extremal amplitude of adjacent-block interaction](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/discrete-extremes/extremal-interaction-amplitude.md) · 相邻块联合变化的极值幅度 · Mathematical note
 - [Extremal strict peak sets](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/discrete-extremes/extremal-local-peak-sets.md) · 受限交互图上的严格局部极大点 · Mathematical note
+
+## Enumerative combinatorics
+
+- [A boundary correction for the hypercomb continuant](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/continuant-boundary-correction.md) · 超梳递推的边界修正与连续子式闭式 · Lean-checked · research artifact
+- [A missing term in a second-order recurrence factorization](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/recurrence-factorization-error.md) · 旧递推分解式遗漏的边界项 · Counterexample · restricted claim
+- [From a root sector to hypercomb unimodality: candidate route](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/sector-route-to-unimodality.md) · 由复根扇区到超梳单峰性的候选论证 · Candidate paper proof · partial Lean
 
 ## Equivariant Topology
 
@@ -81,6 +127,12 @@
 - [Sharp signed-64 block length for split spatial Winograd products](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md) · 空间 Winograd 25 位分割的 14 项锐界与 15 通道反例 · Counterexample
 - [Two signed 15-bit products from one low UInt64 multiplication](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md) · 一次 UInt64 低乘提取两项 15 位有符号点积 · Mathematical derivation (not fully formalized)
 
+## Extremal graph theory
+
+- [An explicit sparse-half bound for triangle-free graphs](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/triangle-free-half-density.md) · 无三角图稀疏半集的显式边数上界 · Paper proof · AI-reviewed
+- [An integer Gram certificate for the sparsest Clebsch half](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/clebsch-half-gram.md) · Clebsch 图最稀疏半集的整数 Gram 证书 · Paper proof · AI-reviewed
+- [Keeping an entire neighborhood obstructs a sparse-half template](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/whole-neighborhood-barrier.md) · 保留整邻域的模板为何达不到稀疏半集阈值 · Counterexample · restricted claim
+
 ## Floating-Point Arithmetic
 
 - [A two-state composition law for ordered nearest-even sums inside a binade](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/fixed-binade-parity-composition.md) · 固定 binade 的 RN-even 两状态组合律与前缀证书 · Mathematical derivation (not fully formalized)
@@ -93,15 +145,13 @@
 
 ## Formal
 
-- [A071999 determinant identity](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/F1-A071999/README.md) · 行列式通式及验收记录 · Known result in Lean
-- [An integer determinant as a finite product in Lean 4](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/docs/REUSE.md) · 整数矩阵行列式的乘积通式 · 复用入口 · Known result in Lean
 - [Machine-checked proof sources](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/formal/README.md) · 机器检查的证明 · Lean declarations
-- [Unimodality of strong independent sets in uniform linear hypercombs](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/README.md) · 超梳强独立集单峰性 · 候选证明与部分形式化 · Partial formalization
 
 ## Formal verification
 
 - [Proof interface scope: totality, legal output and semantic equivalence](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/formal-verification/totality-is-not-optimality.md) · 证明接口边界：总性、合法性不等于语义等价或最优性 · Counterexample
 - [Removing unreachable proof dependencies without changing executable bytes](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/formal-verification/verification-cost-and-dead-proof-dependencies.md) · 不改变 Rust 字节的不可达证明依赖精简 · Experimental result
+- [Replaying a packaged proof is not the same as inheriting its earlier certificate](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/proof-engineering/portable-binomial-replay.md) · 移植证明的验收范围不等于旧证明的验收范围 · Partial replay · not a new theorem
 
 ## Foundations
 
@@ -124,6 +174,10 @@
 
 - [Identifiability from edge marginals](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/inverse-problems/identifiability-from-edge-marginals.md) · 逐时完整边分布仍可能丢失路径事件 · Mathematical note
 - [Identifiability from permutation readouts](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/inverse-problems/identifiability-from-order-readouts.md) · 从排列的全部读数能辨识哪些参数？ · Mathematical note
+
+## Linear algebra
+
+- [Determinant of the A071999 paired-index matrix](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/linear-algebra/paired-index-determinant.md) · 用配对分块求 A071999 整数矩阵的行列式 · Lean-checked · library module
 
 ## Lossless Compression
 
@@ -159,16 +213,6 @@
 ## Numerical Reliability
 
 - [Certifying a rounding collision](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/rounding-cell-certificates.md) · 浮点数舍入碰撞 · 同一 binary64 不等于同一真值 · Engineering study
-
-## Open problems
-
-- [Erdős 128 · sparse halves in triangle-free graphs](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/OVERVIEW.md) · 稀疏半集研究与未解范围 · Partial progress
-- [Erdős 156 · small maximal Sidon sets](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/OVERVIEW.md) · Sidon 集研究与未解范围 · Partial progress
-- [Erdős 25 · logarithmic density and congruence classes](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/OVERVIEW.md) · 对数密度研究与未解范围 · Partial progress
-- [Erdős 677 · least common multiples of disjoint equal-length intervals](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/README.md) · 不重叠等长整数区间的最小公倍数 · Partial progress
-- [Erdős 686 variant · ratio four for products of consecutive integers](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/README.md) · 连续整数乘积之比为 4 · Partial progress
-- [Erdős 699 · large common prime factors of binomial coefficients](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B699-Binomial/OVERVIEW.md) · 二项式系数的公共大素因子 · Partial progress
-- [Research runs and intermediate proof records](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/CATALOG.md) · 分题目保留的独立批次与证据 · Source index
 
 ## Performance Engineering
 
