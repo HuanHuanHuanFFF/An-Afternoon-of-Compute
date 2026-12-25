@@ -1,6 +1,6 @@
 # Topic index · 跨仓库主题目录
 
-137 revision-pinned entries. [Search on the site](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Evidence and citations](references.md) · [JSONL](catalog.jsonl)
+140 revision-pinned entries. [Search on the site](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Evidence and citations](references.md) · [JSONL](catalog.jsonl)
 
 ## Affine Semigroups
 
@@ -32,46 +32,22 @@
 
 ## Benchmarking
 
+- [Actual CPU affinity versus outer driver telemetry](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/isolating-runner-affinity.md) · CPU 绑核请求、驱动器与真实执行进程的遥测区分 · Counterexample
 - [Baseline drift in ablation studies](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/ablation-baseline-drift.md) · 消融里的零并非总是基线 · Benchmark evidence
+- [Compiler lowering and actual callsite scope before performance claims](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/compile-real-caller-before-attribution.md) · 先查真实调用与编译 lowering，再判定优化机会 · Experimental result
+- [Paired ratio calibration and failure of cross-family coefficient transfer](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/paired-ratio-domain-transfer.md) · 配对比值校准：跨算法族系数失效反例 · Counterexample
+- [Path coverage, fixed candidates and independent confirmations](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/coverage-and-frozen-confirmation.md) · 实际路径覆盖、冻结候选与独立确认 · Experimental result
+- [Performance observation changes the measured workload](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/measurement-observer-effect.md) · 性能观察器效应：插桩比例不等于可回收时间 · Counterexample
 - [Replay, discovery and equal-budget endpoints](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/discovery-versus-endpoint.md) · 可以事后重建，不等于可以在线发现 · Benchmark evidence
 - [When a finite benchmark cannot be recalibrated](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/monotone-calibration-counterexample.md) · 正权重与单调校准的反例 · Benchmark evidence
+- [Why scoring a mean coordinate is not averaging nonlinear scores](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/nonlinear-score-aggregate.md) · 为什么非线性评分不能先平均坐标再评价 · Counterexample
 
-## Compression
+## Certified Numerics
 
-- [DEFLATE · compression experiments and validation](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/TASK_INDEX.md) · 压缩率、吞吐量与复现实验 · Source index
-- [DEFLATE · round01](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round01.md) · 首轮：扩表与 probe2 · Experiment log
-- [DEFLATE · round02](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round02.md) · 第二轮：probe3 与 bucket2 修复 · Experiment log
-- [DEFLATE · round03](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round03.md) · 第三轮：速度端 fast3 · Experiment log
-- [DEFLATE · round04](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round04.md) · 第四轮：H 系列与多方向筛选 · Experiment log
-- [DEFLATE · round05](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round05.md) · 第五轮：H16 证明与完整编码成本 · Experiment log
-- [DEFLATE · round06](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round06.md) · 第六轮：H16 CPU 复测与 #474 校准 · Experiment log
-- [DEFLATE · round07](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round07.md) · 第七轮：中段与 block1 · Experiment log
-- [DEFLATE · round08](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round08.md) · 第八轮：距离成本重选 · Experiment log
-- [DEFLATE · round09](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round09.md) · 第九轮：块级 CPU 与前向瓶颈 · Experiment log
-- [DEFLATE · round10](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round10.md) · 第十轮：同字节优化与前沿边界 · Experiment log
-- [DEFLATE · round11](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round11.md) · 第十一轮：两小时前沿结构优化 · Experiment log
-- [DEFLATE · round12](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round12.md) · 第十二轮：浅链表示与独立确认 · Experiment log
-- [DEFLATE · round13](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round13.md) · 第十三轮：Chat接入与七小时优化 · Experiment log
-- [DEFLATE · round14](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round14.md) · 第十四轮：两小时前沿优化 · Experiment log
-- [DEFLATE · round15](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round15.md) · 第十五轮：三小时、竞赛池至少1% · Experiment log
-- [DEFLATE · round16](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round16.md) · 第十六轮：abs15弱场景与更大份额 · Experiment log
-- [DEFLATE · round17](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round17.md) · DNA高份额候选复测与完整Lean验证 · Experiment log
-- [DEFLATE · round18](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round18.md) · 第十八轮：八小时双候选与计时诊断 · Experiment log
-- [DEFLATE · round18-extension](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round18-extension.md) · 第十八轮追加三小时 · Experiment log
-- [DEFLATE · round18-formal-a](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round18-formal-a.md) · 正式提交 #603 · Experiment log
-- [DEFLATE · round19](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round19.md) · 第十九轮：90分钟高份额研究 · Experiment log
-- [DEFLATE · round20](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round20.md) · 第二十轮：第一名与份额影响 · Experiment log
-- [DEFLATE · round21](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round21.md) · 第二十一轮：两小时冲击10% · Experiment log
-- [DEFLATE · round22](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round22.md) · 第二十二轮：追加一小时 · Experiment log
-- [DEFLATE · round23](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round23.md) · 第二十三轮：50分钟续跑 · Experiment log
-- [DEFLATE · round24](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round24.md) · 第二十四轮：十小时稳定双候选 · Experiment log
-- [DEFLATE · round24-formal-b](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round24-formal-b.md) · 正式提交 #625 · Experiment log
-- [DEFLATE · round25](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round25.md) · 第二十五轮：五小时快速端压缩研究 · Experiment log
-- [DEFLATE · round26](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round26.md) · 第二十六轮：八小时稳定双候选研究 · Experiment log
-- [DEFLATE · round26-extension1h](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round26-extension1h.md) · 一小时追加 · 稳定小份额 · Experiment log
-- [DEFLATE · round26-extension4h](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round26-extension4h.md) · 四小时追加 · 稳定份额 · Experiment log
-- [DEFLATE · round26-extension90m](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round26-extension90m.md) · 90 分钟追加 · 机制实测 · Experiment log
-- [DEFLATE · round27](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round27.md) · 第27轮：90分钟新公开源码优化 · Experiment log
+- [A positive finite-normal denominator bound for exact normalization](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/normalization-positive-finite-denominator.md) · 精确 RMS / LayerNorm 的正规正分母界 · Mathematical derivation (not fully formalized)
+- [Count-binned absolute error improves a uniform power-of-two radius](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/binade-binned-error-bound.md) · 按 binade 分组的绝对误差锐化及 2720 单位反例 · Mathematical derivation (not fully formalized)
+- [Deterministic binary64 fold enclosure for exact binary32 products](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md) · binary32 精确乘积的 binary64 有序累加误差界 · Mathematical derivation (not fully formalized)
+- [Exact quotient rounding cells at power-of-two boundaries](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/rounding-cells-power-boundaries.md) · 二次幂目标的精确有理舍入 cell：half / quarter 守卫 · Counterexample
 
 ## Correctness
 
@@ -96,12 +72,36 @@
 - [The analog category of C120 and three equivariant mapping thresholds](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/analog-category-c120.md) · 循环群 C₁₂₀ 的模拟范畴与三种源空间 · For review
 - [Thresholds for cyclic subgroups of C120](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md) · C120 的循环子群与三类临界阈值 · Mathematical note
 
+## Exact Integer Arithmetic
+
+- [Dyadic rescaling and terminal signed recovery for exact Winograd transforms](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md) · Winograd 整数域四倍重标度与模 128 终点恢复 · Mathematical derivation (not fully formalized)
+- [Exact nonnegative-input dot product with one-sided unsigned offset](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md) · 非负输入点积的单边整数偏移与 unsigned64 乘积 · Mathematical derivation (not fully formalized)
+- [Rounding carry as exact exponent packing addition](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md) · 正规数乘法舍入进位可由指数打包加法表达 · Mathematical derivation (not fully formalized)
+- [Sharp length limits for a two-register 32/32-bit split accumulator](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/overlap-32-accumulator.md) · 32/32 位分割两寄存器累加的精确长度上界 · Mathematical derivation (not fully formalized)
+- [Sharp signed-64 block length for split spatial Winograd products](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md) · 空间 Winograd 25 位分割的 14 项锐界与 15 通道反例 · Counterexample
+- [Two signed 15-bit products from one low UInt64 multiplication](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md) · 一次 UInt64 低乘提取两项 15 位有符号点积 · Mathematical derivation (not fully formalized)
+
+## Floating-Point Arithmetic
+
+- [A two-state composition law for ordered nearest-even sums inside a binade](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/fixed-binade-parity-composition.md) · 固定 binade 的 RN-even 两状态组合律与前缀证书 · Mathematical derivation (not fully formalized)
+- [Bounded integer products and exact binary32 rounding shortcuts](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/bounded-product-rounding.md) · 24×24 位乘积边界与精确舍入捷径 · Historical formal proof and scoped partial results
+- [Exact bit-field guards for finite and non-NaN binary32 values](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/finite-and-nonnan-word-guards.md) · binary32 有限性、非 NaN 与原字守卫 · Historical formal proof and scoped partial results
+- [Exact dyadic decoding of binary32 normal words](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/exact-dyadic-decode.md) · 正规数二进制精确解码与机字往返 · Historical formal proof and scoped partial results
+- [NaN payload selection, signaling priority and exact fallback replay](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/nan-payload-signaling-and-replay.md) · NaN payload、signaling 优先级与精确重放 · Historical formal proof and scoped partial results
+- [Native arithmetic with exact result guards and ordered fallback](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/native-arithmetic-result-guards.md) · 原生加乘结果守卫与有序回退 · Historical formal proof and scoped partial results
+- [When exponent separation absorbs a smaller float addend](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/exponent-gap-absorption.md) · 正规浮点加法指数差吸收条件 · Historical formal proof and scoped partial results
+
 ## Formal
 
 - [A071999 determinant identity](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/F1-A071999/README.md) · 行列式通式及验收记录 · Known result in Lean
 - [An integer determinant as a finite product in Lean 4](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/docs/REUSE.md) · 整数矩阵行列式的乘积通式 · 复用入口 · Known result in Lean
 - [Machine-checked proof sources](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/formal/README.md) · 机器检查的证明 · Lean declarations
 - [Unimodality of strong independent sets in uniform linear hypercombs](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/README.md) · 超梳强独立集单峰性 · 候选证明与部分形式化 · Partial formalization
+
+## Formal verification
+
+- [Proof interface scope: totality, legal output and semantic equivalence](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/formal-verification/totality-is-not-optimality.md) · 证明接口边界：总性、合法性不等于语义等价或最优性 · Counterexample
+- [Removing unreachable proof dependencies without changing executable bytes](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/formal-verification/verification-cost-and-dead-proof-dependencies.md) · 不改变 Rust 字节的不可达证明依赖精简 · Experimental result
 
 ## Foundations
 
@@ -125,8 +125,31 @@
 - [Identifiability from edge marginals](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/inverse-problems/identifiability-from-edge-marginals.md) · 逐时完整边分布仍可能丢失路径事件 · Mathematical note
 - [Identifiability from permutation readouts](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/inverse-problems/identifiability-from-order-readouts.md) · 从排列的全部读数能辨识哪些参数？ · Mathematical note
 
+## Lossless Compression
+
+- [An inherited LZ77 match is a length–distance pair, not two independent values](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/lossless-compression/lz77-overlap-invariant.md) · LZ77 继承重叠匹配的长度距离不变量及反例 · Counterexample
+- [Recovering a dynamic-programming match owner from a covering record](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/lossless-compression/dp-owner-recovery.md) · 动态规划长度赢家的来源恢复条件 · Mathematical derivation (not fully formalized)
+
+## Lossless Compression Engineering
+
+- [Byte-preserving match-finder pipeline with independent proof and timing](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/proof-preserving-pipeline.md) · 压缩匹配 pipeline：同字节输出、精确证明与独立计时 · Experimental result
+- [Candidate production versus selection and output visibility in compression](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/producer-selector-visibility.md) · 压缩候选生成与选择：生产门槛、可见性和输出 · Negative experimental result
+- [LZ77 hash-chain depth, table size and skip trade-offs](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/hash-chain-search-tradeoffs.md) · LZ77 哈希链深度、扩表与跳步的质量/时间交换 · Experimental result
+- [Match-cache and range-minimum layouts: count reductions without speedups](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/memory-layout-and-range-cache.md) · 匹配缓存、范围最小值与布局优化的真实成本 · Negative experimental result
+- [Price-aware LZ77 parsing: dynamic programming versus complete encoded cost](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/price-aware-parser-planning.md) · LZ77 价感知规划：局部价格与实际编码成本 · Negative experimental result
+- [Token count is not encoded size or total encoder time](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/encoded-size-and-token-count.md) · 更少 token 不等于更少字节或更少编码时间 · Counterexample
+
+## Matrix Semantics
+
+- [An exact zero certificate for tiny binary32 matrix products](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/matrix-semantics/underflow-zero-certificate.md) · 极小 binary32 矩阵乘积的下溢零证书 · Historical formal proof and scoped partial results
+- [Independent lane projections for exact tiled dot products](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/matrix-semantics/independent-lanes-and-ordered-dot.md) · 独立 lane 投影与保持舍入顺序的分块点积 · Historical formal proof and scoped partial results
+- [Machine-word indexing of natural-number matrix loops](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/matrix-semantics/machine-word-array-addressing.md) · 自然数矩阵循环的机字索引与不回卷地址证明 · Historical formal proof and scoped partial results
+- [Singleton dot products, row reuse and guarded input preparation](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/matrix-semantics/singleton-reuse-and-preparation.md) · 单项点积与行级共享准备 · Historical formal proof and scoped partial results
+- [Streaming matrix output with prefix correctness invariants](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/matrix-semantics/streamed-matrix-output.md) · 连续矩阵输出：前缀不变量和展平等价 · Historical formal proof and scoped partial results
+
 ## Multiobjective Optimization
 
+- [A faster point can lose reward in a moving-neighbor Pareto score](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/multiobjective/nonmonotone-pareto-reward.md) · 移动邻居的非单调分数：更快或更小不保证奖励增加 · Counterexample
 - [Finite-price grids and oscillating asymptotics](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md) · 有限价格网格的指数收敛与振荡前因子 · Mathematical note
 - [Loss under tangent scalarization](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/tangent-price-loss.md) · 以固定参考点作切线定价，一次比较能损失多少？ · Mathematical note
 - [Ranking reversal under a shared input perturbation](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/shared-input-ranking-stability.md) · 共享扰动下的排名翻转半径 · Mathematical note
@@ -136,13 +159,6 @@
 ## Numerical Reliability
 
 - [Certifying a rounding collision](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/rounding-cell-certificates.md) · 浮点数舍入碰撞 · 同一 binary64 不等于同一真值 · Engineering study
-- [FloatLib · verified arithmetic and matrix kernels](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md) · 浮点运算、顺序累加与矩阵乘法的证明入口 · Source index
-- [Integer multiplication guards and overflow counterexamples](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L13) · 整数乘法的守卫条件与溢出反例 · Guard boundary
-- [Matrix cache and output composition](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L14) · 矩阵缓存与输出连接 · 部分验收 · Partial proof
-- [Routing and fallback at the finite addition boundary](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L18) · 加法域边界与回退 · Finite experiment
-- [UInt32 exact round trip](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L15) · 32 位机器字精确往返 · Proof component
-- [UInt64 exact round trip and lowering](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L16) · 64 位机器字往返与 lowering · Proof component
-- [When verified MUL and ADD paths run slower](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L17) · 验证通过后仍慢于保留实现 · Negative result
 
 ## Open problems
 
@@ -157,7 +173,6 @@
 ## Performance Engineering
 
 - [Replay clocks versus wall-clock execution](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/performance-engineering/replay-clock-versus-wall-clock.md) · 时钟回放、固定工作量和自然运行 · Engineering study
-- [TorchLean · full-model timings and operator proof obligations](https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/README.md) · 整模配对测试与算子证明边界 · Source index
 - [Workspace lifetime, ELF BSS and peak RSS](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/performance-engineering/static-footprint-versus-peak-rss.md) · 工作区生命周期与峰值内存 · Engineering study
 
 ## Permutation Geometry
@@ -204,6 +219,18 @@
 
 - [Identity is not reproducibility](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/reproducibility/identity-and-replay.md) · 身份核对、确定性重算与重建 · Engineering study
 
+## Research Methods
+
+- [Evidence-driven research: minimal discriminators and negative results](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/research-methods/evidence-driven-search.md) · 证据驱动的研究：最小判别实验与可复用负结果 · Experimental result
+- [Pinning exact artifacts and layered verification boundaries](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md) · 绑定精确制品：提取、证明、计时与可复核性 · Experimental result
+
 ## Review
 
 - [Evidence and literature review](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/review.md) · 文献与证据边界 · Review guide
+
+## Verified Numeric Kernels
+
+- [Exact normalization guards and integration cost](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/numeric-kernels/normalization-guard-proof-and-cost.md) · 归一化 guard26 的精确义务与完整成本 · Experimental result
+- [Native FP64 exact-dot prototypes: model-level cost and shape heterogeneity](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/numeric-kernels/exact-model-native-dot-cost.md) · FP64 原生精确点积原型的完整模型成本与形状差异 · Experimental result
+- [Shared sparse-input support: exact work count and amortization](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/numeric-kernels/sparse-support-shared-gather.md) · 共享稀疏输入支撑：gather 节省与摊销判据 · Mathematical derivation (not fully formalized)
+- [Verified floating-point helpers versus whole-kernel performance](https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/numeric-kernels/float32-helper-vs-whole-program.md) · 逐位正确的 Float32 组件不等于整包提速 · Negative experimental result

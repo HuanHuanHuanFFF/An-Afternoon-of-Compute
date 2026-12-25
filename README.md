@@ -31,12 +31,12 @@
 | --- | --- |
 | [Combinatorics and Discrete Optimization](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/tree/f8117b24ab5a227a58b6228d5b68fe432c19644b) | 85 entries · mathematical and engineering notes originating in ICPC 2026 Online Challenge 2 powered by Huawei, CF2291A |
 | [Lean Math Lab](https://github.com/HuanHuanHuanFFF/lean-math-lab/tree/f5a7dced5d476f6b9cae308376e3afc4d268ca4b) | 10 entry points · Lean 4, OEIS A071999, hypercombs and partial results on Erdős problems |
-| [Miner](https://github.com/HuanHuanHuanFFF/Miner/tree/85eb57dc0bcb220bcd552bf6da82f1d6cb703345) | 42 entries · Bittensor SN66, FloatLib, TorchLean and DEFLATE, including negative experiments |
+| [Miner](https://github.com/HuanHuanHuanFFF/Miner/tree/4fb8983574c70431f4c42bf079973bddcfe6c2e5) | 45 entries · floating-point arithmetic, exact integer arithmetic, lossless compression, verified numerical kernels and benchmark methodology; competition history preserved separately |
 
 ## How to reuse this archive
 
-Follow a topic or paper to the linked argument. Check the object, assumptions, evidence and revision before reusing it. A result may be a theorem about a fixed family, a single counterexample, a failed attempt, or a partial investigation. The 137 records are entry points, with no novelty claim implied by inclusion.
+Follow a topic or paper to the linked argument. Check the object, assumptions, evidence and revision before reusing it. A result may be a theorem about a fixed family, a single counterexample, a failed attempt, or a partial investigation. The 140 records are entry points, with no novelty claim implied by inclusion.
 
 这份档案为遇到相似问题的人和智能体保留结论、证明、反例、失败路径与未解决的部分。可以从问题出发，不必先知道它源于哪一场比赛。每个来源独立保存，只有收录新研究时才需要再生成目录。
 
-[Archiving and credits](ARCHIVING.md) · Edition 01 · 24 December 2026
+[Archiving and credits](ARCHIVING.md) · Edition 02 · 26 December 2026

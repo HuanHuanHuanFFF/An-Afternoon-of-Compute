@@ -20,7 +20,7 @@ notes = {x['slug']:x for x in rows if x.get('slug')}
 site = cfg['site']
 base = cfg['root']+'An-Afternoon-of-Compute'
 raw = base+'/blob/main/'
-short = {'Miner':'SN66', 'lean-math-lab':'Lean', 'combinatorics-and-discrete-optimization':'C & DO'}
+short = {'Miner':'Miner', 'lean-math-lab':'Lean', 'combinatorics-and-discrete-optimization':'C & DO'}
 label = {k:k.replace('-', ' ').title() for k in short}
 label['combinatorics-and-discrete-optimization'] = 'Combinatorics and Discrete Optimization'
 subtitle = {
@@ -68,7 +68,7 @@ def page(title,desc,body,path='',extra=''):
 <nav aria-label="Main"><a href="{home}#notes">Notes</a><a href="{home}#catalog">Index · 检索</a>
 <a href="{raw}references.md">References</a><a href="{base}">GitHub ↗</a></nav></header>
 <main>{body}</main>
-<footer><span>HuanF &amp; AI agents · 24 Dec 2026</span><nav><a href="{raw}ARCHIVING.md">Sources &amp; reuse</a>
+<footer><span>HuanF &amp; AI agents · 26 Dec 2026</span><nav><a href="{raw}ARCHIVING.md">Sources &amp; reuse</a>
 <a href="{raw}catalog.jsonl">JSONL ↗</a><a href="{home}#catalog">All records ↑</a></nav></footer>
 </body></html>"""
 
@@ -114,7 +114,7 @@ for r in sorted(rows,key=lambda r:(not r.get('slug'),r['field'],r['title'])):
 <a href="{esc(target)}">{esc(r['title'])}<span class="sub" lang="zh">{esc(r['zh'])}</span></a>
 <span class="num">{esc(short.get(r['repo'],r['repo']))}</span></li>""")
 feature=result('poset-facet-gap')
-body=f"""<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 01</div>
+body=f"""<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 02</div>
 <h1>An Afternoon<br>of Compute</h1>
 <p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p>
 <p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>
