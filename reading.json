@@ -3,7 +3,7 @@
     "title": "Gap Between the Number of Facets of the Two Poset Polytopes",
     "authors": "Binaya Bhandari, Debra Cunningham, Grace Morrell, SuHo Oh and Paxton Smith",
     "url": "https://doi.org/10.1007/s00026-025-00776-9",
-    "relation": "The upper inequality of published Theorem 10 is the statement tested by the eight-element witness; the lower inequality is not refuted.",
+    "relation": "The published Theorem 10 upper bound for arbitrary maximal antichains is false. The follow-up gives pure mathematical vertex/edge minimality, a stronger missed-chain correction, lower-bound proof and computational classification. The lower inequality is valid; no claim that the entire paper is invalid.",
     "units": [
       "poset-facet-gap"
     ],
@@ -17,7 +17,7 @@
     "title": "On facet gaps of order and chain polytopes",
     "authors": "Ghislain Fourier",
     "url": "https://arxiv.org/abs/2608.19989",
-    "relation": "Theorem 2.1 computes the gap from star weights; Corollary 3.1 classifies gap two. Neither uses the arbitrary antichain in the faulty estimate. The local formula already answers Question 16; no priority claim for the witness or repair.",
+    "relation": "Theorem 2.1 gives the exact local facet-gap formula and Corollary 3.1 classifies gap two, earlier than this archive follow-up. These are prior results, not contributions claimed by the antichain-specific correction and minimality study.",
     "units": [
       "poset-facet-gap"
     ],
@@ -72,5 +72,99 @@
       "hypercomb-recurrence-boundary"
     ],
     "identifiers": []
+  },
+  {
+    "title": "Unimodular equivalence of order and chain polytopes",
+    "authors": "Takayuki Hibi and Nan Li",
+    "url": "https://arxiv.org/abs/1208.4029",
+    "relation": "Lemma 1.1 records the facet counts; the gap-zero and equivalence results provide context for the corrected antichain inequalities.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "arXiv:1208.4029"
+    ]
+  },
+  {
+    "title": "Marked chain-order polytopes",
+    "authors": "Xin Fang and Ghislain Fourier",
+    "url": "https://arxiv.org/abs/1508.02232",
+    "relation": "Proposition 4.5 and Corollary 4.6 supply incremental facet counts; Fourier later obtains the local gap formula using them.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "arXiv:1508.02232"
+    ]
+  },
+  {
+    "title": "Directed Hasse diagram catalogue",
+    "authors": "Brendan McKay",
+    "url": "https://users.cecs.anu.edu.au/~bdm/data/digraphs.html",
+    "relation": "Independent catalogue of nonisomorphic orders used to check every order through nine vertices; completeness/nonduplication and violation counts were tested by the accompanying independent code.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": []
+  },
+  {
+    "title": "The Hibi–Li (2016) conjecture is fully resolved",
+    "authors": "Dave Goel",
+    "url": "https://arxiv.org/abs/2610.40703v4",
+    "relation": "This preprint studies another face-number lower bound and refers to the earlier facet bounds in Table 1; it does not supply the antichain upper-bound repair in the inspected version.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "arXiv:2610.40703v4"
+    ]
+  },
+  {
+    "title": "Antichain cutsets of strongly connected posets",
+    "authors": "Stephan Földes and Russ Woodroofe",
+    "url": "https://arxiv.org/abs/1109.5705",
+    "relation": "Prior antichain cutset terminology and a structural characterization with strong connectivity hypotheses.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "arXiv:1109.5705"
+    ]
+  },
+  {
+    "title": "The Hibi–Li face-number conjecture",
+    "authors": "Ghislain Fourier",
+    "url": "https://arxiv.org/abs/2609.23629v2",
+    "relation": "Second Fourier preprint on face-number comparisons; the inspected text did not directly correct the marked antichain upper bound.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "arXiv:2609.23629"
+    ]
+  },
+  {
+    "title": "On cliques in graphs",
+    "authors": "J. W. Moon and L. Moser",
+    "url": "https://doi.org/10.1007/BF02760024",
+    "relation": "Classical bound on maximal cliques gives the upper growth order for the additive defect.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "10.1007/BF02760024"
+    ]
+  },
+  {
+    "title": "Posets on up to 16 points",
+    "authors": "Gunnar Brinkmann and Brendan D. McKay",
+    "url": "https://doi.org/10.1023/A:1016543307592",
+    "relation": "Prior enumeration and catalogue of nonisomorphic posets; used as independent input rather than a novelty claim for enumeration.",
+    "units": [
+      "poset-facet-gap"
+    ],
+    "identifiers": [
+      "10.1023/A:1016543307592"
+    ]
   }
 ]

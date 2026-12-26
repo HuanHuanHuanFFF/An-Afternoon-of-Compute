@@ -2,8 +2,13 @@
   "root": "https://github.com/HuanHuanHuanFFF/",
   "site": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/",
   "commits": {
-    "combinatorics-and-discrete-optimization": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+    "combinatorics-and-discrete-optimization": "ebe0ac67a893894af05dc5d6fc520036037fb298",
     "Miner": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
     "lean-math-lab": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69"
+  },
+  "historical_commits": {
+    "combinatorics-and-discrete-optimization": [
+      "f8117b24ab5a227a58b6228d5b68fe432c19644b"
+    ]
   }
 }

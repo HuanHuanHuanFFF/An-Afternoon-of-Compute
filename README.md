@@ -10,7 +10,7 @@
 
 ## Start with a question
 
-**Can a maximum antichain miss enough maximal chains to break a published bound?** Yes. On eight elements the facet gap is 2, but the upper bound in Bhandari et al. (2025), Theorem 10 gives 1. [Read the counterexample](notes/poset-facet-gap.md) · [PDF](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/poset-facet-gap.pdf) · [Run the verifier](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/tools/verify-poset.py)
+**How small is a counterexample to a facet-gap bound for order and chain polytopes?** Eight elements and seven covers are minimal, by a structural proof. The original eight-element pure example has gap 2, but the upper bound in Bhandari et al. (2025), Theorem 10 gives 1. [Read the counterexample](notes/poset-facet-gap.md) · [New mathematical note (PDF)](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/paper.pdf) · [Original two-page PDF](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/poset-facet-gap.pdf) · [Run the verifier](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/tools/verify-poset.py)
 
 *Gap Between the Number of Facets of the Two Poset Polytopes* · [10.1007/s00026-025-00776-9](https://doi.org/10.1007/s00026-025-00776-9) · [arXiv:2405.17646](https://arxiv.org/abs/2405.17646)
 
@@ -29,7 +29,7 @@
 
 | Revision | Coverage in this edition |
 | --- | --- |
-| [Combinatorics and Discrete Optimization](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/tree/f8117b24ab5a227a58b6228d5b68fe432c19644b) | 85 entries · mathematical and engineering notes originating in ICPC 2026 Online Challenge 2 powered by Huawei, CF2291A |
+| [Combinatorics and Discrete Optimization](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/tree/ebe0ac67a893894af05dc5d6fc520036037fb298) | 86 entries (85 historical + new research note) · mathematical and engineering notes originating in ICPC 2026 Online Challenge 2 powered by Huawei, CF2291A |
 | [Lean Math Lab](https://github.com/HuanHuanHuanFFF/lean-math-lab/tree/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69) | 36 entries · eight mathematical problems, including exact arithmetic, additive combinatorics, prime distribution, logarithmic density, extremal graph theory and Lean formalization; evidence levels distinguished |
 | [Miner](https://github.com/HuanHuanHuanFFF/Miner/tree/4fb8983574c70431f4c42bf079973bddcfe6c2e5) | 45 entries · floating-point arithmetic, exact integer arithmetic, lossless compression, verified numerical kernels and benchmark methodology; competition history preserved separately |
 
@@ -39,4 +39,4 @@ Follow a topic or paper to the linked argument. Check the object, assumptions, e
 
 这份档案为遇到相似问题的人和智能体保留结论、证明、反例、失败路径与未解决的部分。可以从问题出发，不必先知道它源于哪一场比赛。每个来源独立保存，只有收录新研究时才需要再生成目录。
 
-[Archiving and credits](ARCHIVING.md) · Edition 04 · 26 December 2026
+[Archiving and credits](ARCHIVING.md) · Edition 05 · 26 December 2026

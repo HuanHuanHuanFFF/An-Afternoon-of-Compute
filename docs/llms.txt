@@ -1,6 +1,6 @@
 # An Afternoon of Compute
 
-45 reading units (including the evidence guide); 11 question hubs; 166 pinned source records. English and Chinese. Public reading requires no JavaScript, login, API, or full repository download.
+45 reading units (including the evidence guide); 11 question hubs; 167 pinned source records. English and Chinese. Public reading requires no JavaScript, login, API, or full repository download.
 
 1. Fetch https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/index.jsonl. Each line names a question-oriented unit: stable id, topic, title, zh, lead-source status, summary, md and json. Resolve relative paths against https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/.
 2. Fetch just the matching Markdown for reading or JSON for its stated scope, verification instructions, related units, literature, authorship and source records. Each linked record keeps its own proof status. Revisions name the editions inspected, not a new proof check.

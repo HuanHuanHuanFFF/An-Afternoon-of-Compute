@@ -2,7 +2,7 @@
   "poset-polytopes": {
     "question": "Can two polytopes count the same lattice points but have different faces?",
     "zh": "偏序多胞形：格点计数相同，面结构也相同吗？",
-    "orientation": "Start with the eight-element Hasse diagram to test the antichain inequality. Then compare vertex incidence: Ehrhart equivalence is not an identification of face lattices.",
+    "orientation": "Start with the smallest counterexamples to the published antichain facet-gap upper bound, a structural proof of minimality, and corrected bounds for missed maximal chains. Then compare vertex incidence: Ehrhart equivalence does not identify face lattices.",
     "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/poset-polytopes/",
     "results": [
       "poset-facet-gap",

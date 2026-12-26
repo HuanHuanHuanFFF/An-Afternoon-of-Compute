@@ -4,7 +4,7 @@
 
 偏序多胞形：格点计数相同，面结构也相同吗？
 
-- [An eight-element counterexample to the upper bound in Theorem 10 of Bhandari et al. (2025)](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/) · 偏序多面体面数差 · 定理 10 上界的八元素反例
+- [Smallest counterexamples to a facet-gap bound for order and chain polytopes (Bhandari et al., Theorem 10)](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/) · 序多面体与链多面体面数差上界：最小反例、修正与缺陷
 - [Ehrhart equivalence and simple vertices](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/) · 具有相同 Ehrhart 计数的凸体可以有不同的简单顶点
 
 ## [What is invisible to linear objectives and local moves?](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/)

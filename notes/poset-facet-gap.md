@@ -1,11 +1,35 @@
-# An eight-element counterexample to the upper bound in Theorem 10 of Bhandari et al. (2025)
+# Smallest counterexamples to a facet-gap bound for order and chain polytopes
 
 **Order and chain polytopes · Maximal antichains · Facet gap**  
-HuanF (HuanHuanHuanFFF) with AI agents · Independent research note · 24 December 2026
+HuanF (HuanHuanHuanFFF) with AI agents · Independent research note · original witness 24 December 2026; expanded research 26 December 2026
 
 In *[Gap Between the Number of Facets of the Two Poset Polytopes](https://doi.org/10.1007/s00026-025-00776-9)*, Binaya Bhandari, Debra Cunningham, Grace Morrell, SuHo Oh and Paxton Smith state a two-sided bound in Theorem 10. For the graded poset below, the actual gap is **2** and the proposed upper bound is **1**. The selected antichain even has maximum cardinality. The counterexample concerns only the right-hand inequality as published in *Annals of Combinatorics* (2025), DOI 10.1007/s00026-025-00776-9, [arXiv:2405.17646](https://arxiv.org/abs/2405.17646).
 
 **中文摘要**　一个八元素分层偏序的最大反链漏掉了四条极大链。定理 10 右侧给出的面数差上界为 1，实际为 2。下文给出完整见证、可复算程序及补上遗漏项后的上界。[中文推导与原始 426 元例子](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md)
+
+## Research update: smallest size and corrected bounds
+
+[Read the full English research note (PDF)](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/paper.pdf) · [LaTeX source](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/paper.tex) · [Reproduction package](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/README.md) · [中文研究说明](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/research-zh.md) · [文献调查](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/literature-zh.md). The original two-page note and original witness verifier remain available below.
+
+The new proof is independent of the census. A counterexample requires at least **eight vertices and seven Hasse covers**. These minima are attained simultaneously. The original pure eight-element, nine-cover example remains useful because the violating antichain has maximum cardinality; a seven-cover example has a smaller, inclusion-maximal antichain. The three eight-vertex seven-cover types also admit a structural classification. For all 25 size-eight types, the new paper proves exhaustiveness of five structural templates (and their stated duals); an explicit finite isomorphism check of only the resulting 25 diagrams verifies distinctness and uniqueness of the violating antichain, independently of the general order census.
+
+For an inclusion-maximal antichain $A$, split the poset into its lower ideal and upper filter, intersecting at $A$. Let $X$ be the set of Hasse covers from strictly below $A$ to strictly above $A$, and let $b_-$ and $b_+$ be the corresponding sums of predecessor and successor degrees in excess of one inside the ideal and filter (zero at the respective endpoints). Each omitted maximal chain crosses exactly one edge $(x,y)\in X$. In the notation below,
+
+$$M(A)=\sum_{(x,y)\in X}d(x)u(y),\qquad K-|A|=b_-+b_++|X|.$$
+
+Put $W=\sum_{(x,y)\in X}(d(x)u(y)-1)=M(A)-|X|$ and write $L(A)$ for the published lower expression. The paper proves the exact defect identity and the tighter corrected interval:
+
+$$\Delta-U(A)=W-b_--b_+,\qquad L(A)+W\le\Delta\le U(A)+W.$$
+
+Deleting the bypass edges and taking the transitive closure of the remaining cover graph removes the missed chains while preserving the marked path counts. The new order obtained from the retained covers has gap $\Delta-W$. In particular, the original lower bound is correct, and the corrected upper bound $U(A)+W$ is at least as strong as $U(A)+M(A)$, because $W=M(A)-|X|$. These claims are specific to the antichain-dependent inequalities; the exact local gap formula of Fourier is prior work.
+
+The structural proof of vertex minimality uses the fact that a positive defect forces a cross edge with a nontrivial prefix or suffix, after dualizing a lower side with at least three points and a marked antichain of at least two points. At size at most seven, the remaining cases force the bypass weights to be canceled by the two branching excesses. The full proof in the linked paper spells out this counting argument, rather than using the census as its sole justification.
+
+The defect can be large. For $U(A)=1$ and an integer $T=\Delta\ge1$, the minimum possible cardinality is $T+\lceil 2\sqrt T\rceil+3$. A family of pure width-two posets even has the same maximum antichain path-count multiset $\{(2,1),(1,1)\}$ for all sizes in the family while $\Delta$ is unbounded. At the opposite scale, the freely varying maximum additive defect is $\Theta(3^{n/3})$, still attainable in order of growth among pure width-three posets with maximum marked antichains. These are statements about the defect of this specific upper estimate, not a new general formula for the facet gap.
+
+An independent catalogue-based census verified all nonisomorphic orders through nine vertices, with separate isomorphism/completeness checks. Counts of violating orders were 0 for $n\le7$, 25 for $n=8$ (25 violating antichains) and 901 for $n=9$ (975 violating antichains, counted on representatives, not modulo automorphisms). For $n=8$, seven classes are both pure and admit a violating maximum antichain; all have nine covers. At size nine, 105 failing types have no failing size-eight induced subposet; the passing property is not hereditary. This is a bounded classification plus a specific hereditary-property counterexample, not a forbidden-subposet characterization. The typed data and code are linked above. The finite classification is not a characterization of arbitrary orders.
+
+The paper is an openly archived independent research note, not a journal-reviewed result, formal proof-assistant certification or formal preprint submission. A targeted literature search through 26 December 2026 did not locate an independent explicit counterexample or minimum-size classification for this particular upper bound; that is not a priority claim.
 
 ## The witness
 
@@ -46,7 +70,7 @@ Run [the independent Python verifier](https://github.com/HuanHuanHuanFFF/combina
 python3 tools/verify-poset.py
 ```
 
-Only one of the eight inclusion-maximal antichains violates the upper bound. The verifier also checks 728 maximal antichains in all 254 nonempty proper induced subposets. None violates it. Minimality here is relative to deleting vertices of this example. Global minimality and priority are open in this note.
+Only one of the eight inclusion-maximal antichains violates the upper bound. The verifier also checks 728 maximal antichains in all 254 nonempty proper induced subposets. None violates it. Minimality here is relative to deleting vertices of this example. The original verifier establishes deletion-minimality only. The follow-up above gives a proof of global vertex and cover minimality. Publication priority is not established.
 
 [Ghislain Fourier, *On facet gaps of order and chain polytopes*](https://arxiv.org/abs/2608.19989) gives a local formula and a classification for gap two. This note claims neither of those results. It documents a specific witness and a repair to the published inequality. It is an independent note, with no claim of endorsement by the authors or journal.
 

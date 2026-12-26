@@ -40,7 +40,7 @@ for ident,x in index.items():
  owners[ident]=(None,x['topic'],'index-only')
 assert set(owners)==set(rows) and len(rows)==len(catalog)
 for r in catalog:
- sl,t,role=owners[r['id']]; assert r['revision']==cfg['commits'][r['repo']] and r['url']==gh+r['repo']+'/blob/'+r['revision']+'/'+r['path']
+ sl,t,role=owners[r['id']]; allowed=[cfg['commits'][r['repo']],*cfg.get('historical_commits',{}).get(r['repo'],[])]; assert r['revision'] in allowed and re.fullmatch(r'[0-9a-f]{40}',r['revision']) and r['url']==gh+r['repo']+'/blob/'+r['revision']+'/'+r['path']
  assert not r.get('slug') or sl==r['slug']
  coverage.append(dict(id=r['id'],role=role,topic=t,result=sl,entry=url(pslug(sl))+'#'+anchor(r['id']) if sl else url(tslug(t))+'#'+anchor(r['id']),source=r['url'],**({'reason':index[r['id']]['reason']} if role=='index-only' else {})))
 papers=load('reading.json'); units_by_topic={t:[k for k,u in units.items() if u['topic']==t] for t in topics}
@@ -111,8 +111,8 @@ for sl,u in units.items():
  body=f'<article class="article">{overview}<p class="formats">{link("read.md","Markdown")} · {link("record.json","JSON")} · {link("#source","Pinned evidence ↓")}</p>{htmlmd(note) if note else ""}{lit}<h2 id="source">Fixed sources &amp; evidence</h2><p>Lead record first. Each companion retains its own status and assumptions.</p><ol class="sources">{trail}</ol><aside class="cite"><strong>Cite this reading unit</strong><p>HuanF with AI agents, <em>{esc(title)}</em>, {brand}. {link(canon,"Canonical URL")}. Sources: {esc(credit["credit"])}. {link(credit["rights"],credit["terms"])}. This edition organizes findings; it does not independently certify every proof.</p></aside><p>{link("../../"+tslug(t),"← Explore this question")}'+(' · '+more if more else '')+'</p></article>'
  alternates=f'<link rel="alternate" type="text/markdown" href="{url(mdpath)}"><link rel="alternate" type="application/json" href="{url(jsonpath)}">'
  if sl=='poset-facet-gap':
-  pdf=primary['url'].removesuffix('.md')+'.pdf'; alternates+=f'<meta name="citation_title" content="{esc(title)}"><meta name="citation_author" content="HuanF"><meta name="citation_publication_date" content="2026/12/24"><meta name="citation_pdf_url" content="{pdf.replace("github.com/","raw.githubusercontent.com/").replace("/blob/","/")}">'
- save(D/path/'index.html',wrap(title,u['answer']+' '+u['summary_zh'],body,path,'Article',alternates,{'author':{'@type':'Person','name':'HuanF'},'about':topics[t]['question'],'citation':[r['url'] for r in members]+[p['url'] for p in links]}))
+  pdf=u.get('citation_pdf',primary['url'].removesuffix('.md')+'.pdf'); citation_date=u.get('citation_date','2026/12/24'); citation_title=u.get('citation_title',title); alternates+=f'<meta name="citation_title" content="{esc(citation_title)}"><meta name="citation_author" content="HuanF"><meta name="citation_publication_date" content="{esc(citation_date)}"><meta name="citation_pdf_url" content="{pdf.replace("github.com/","raw.githubusercontent.com/").replace("/blob/","/")}">'
+ save(D/path/'index.html',wrap(title,u.get('description',u['answer']+' '+u['summary_zh']),body,path,'Article',alternates,{'author':{'@type':'Person','name':'HuanF'},'about':topics[t]['question'],'citation':[r['url'] for r in members]+[p['url'] for p in links],**({'dateModified':u['updated']} if 'updated' in u else {})}))
  compact.append(dict(id=sl,topic=t,title=title,zh=u['zh'],status=primary['kind'],summary=u['answer'],md=mdpath,json=jsonpath))
 save(D/'index.jsonl',lines(compact));save(D/'coverage.jsonl',lines(coverage));save(D/'catalog.jsonl',(ROOT/'catalog.jsonl').read_text())
 save(D/'llms.txt',f'''# {brand}
@@ -150,9 +150,9 @@ b='<article class="article"><p class="kicker">Bibliography / 论文反查</p><h1
 for v,rs in sorted(refs.items()):
  dest={owners[r['id']][0] for r in rs if owners[r['id']][0]};b+='<li>'+link(v,unquote(v).removeprefix('https://'))+' → '+' · '.join(link('../'+pslug(s),units[s]['title']) for s in sorted(dest))+'</li>'
 b+='</ul></article>';save(D/'papers/index.html',wrap('Papers, counterexamples and dependencies','Find the theorem, paper or preprint, its relationship to the archived result, and the pinned source. 从论文反查结论。',b,'papers/'))
-body=f'''<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 04</div><h1>An Afternoon<br>of Compute</h1>
+body=f'''<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 05</div><h1>An Afternoon<br>of Compute</h1>
 <p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p><p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>
-<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1.</p>{link(pslug("poset-facet-gap"),"Read the witness · 查看反例 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
+<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1. The follow-up proves eight vertices and seven covers are the smallest possible, with new bounds on the defect.</p>{link(pslug("poset-facet-gap"),"Read the research note · 查看反例与证明 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
 <section id="topics"><div class="bar"><h2>Start with a question</h2><span>问题地图 / {len(topics)} themes</span></div>
 <div class="cards">'''+''.join(f'<a class="card" href="{tslug(t)}"><small>{esc(t.replace("-"," "))}</small><h3>{esc(x["question"])}</h3><p lang="zh">{esc(x["zh"])}</p></a>' for t,x in topics.items())+'</div></section>'
 body+='<section id="notes"><div class="bar"><h2>Three ways in</h2><span>One result from each collection</span></div><div class="cards">'+''.join(unit_card(s,'') for s in ('scalarization','lz77-token-count-encoded-size','maximal-strong-sidon-set-513'))+'</div></section>'
@@ -169,7 +169,11 @@ for k,x in index.items():
 body+='</ul></section>';save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',body,extra='<script defer src="search.js"></script>'))
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
 smap=ET.Element('urlset',{'xmlns':ns})
-for path in allpaths:ET.SubElement(ET.SubElement(smap,'url'),'loc').text=url(path)
+for path in allpaths:
+ row=ET.SubElement(smap,'url');ET.SubElement(row,'loc').text=url(path)
+ sl=path.removeprefix('results/').rstrip('/')
+ if path.startswith('results/') and units[sl].get('updated'):ET.SubElement(row,'lastmod').text=units[sl]['updated']
+ elif path in edition.get('updated_pages',{}):ET.SubElement(row,'lastmod').text=edition['updated_pages'][path]
 ET.indent(smap,space='  ');save(D/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(smap,encoding='unicode'))
 save(ROOT/'topics.md','# Topics · 问题导览\n\n'+ '\n\n'.join(f'## [{x["question"]}]({url(tslug(t))})\n\n{x["zh"]}\n\n'+ '\n'.join(f'- [{units[sl]["title"]}]({url(pslug(sl))}) · {units[sl]["zh"]}' for sl in units_by_topic[t]) for t,x in topics.items()))
 save(ROOT/'references.md','# Papers and evidence · 文献与证据\n\n'+f'[Complete bibliography and reverse map]({url("papers/")}) · [Structured relations]({url("papers.json")})\n\n'+'\n\n'.join(f'- [{p["title"]}]({p["url"]}), {p["authors"]}. {p["relation"]}' for p in papers))

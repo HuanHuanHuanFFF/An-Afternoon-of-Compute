@@ -3,7 +3,7 @@
     "poset-polytopes": {
       "question": "Can two polytopes count the same lattice points but have different faces?",
       "zh": "偏序多胞形：格点计数相同，面结构也相同吗？",
-      "orientation": "Start with the eight-element Hasse diagram to test the antichain inequality. Then compare vertex incidence: Ehrhart equivalence is not an identification of face lattices."
+      "orientation": "Start with the smallest counterexamples to the published antichain facet-gap upper bound, a structural proof of minimality, and corrected bounds for missed maximal chains. Then compare vertex incidence: Ehrhart equivalence does not identify face lattices."
     },
     "optimization-and-reconfiguration": {
       "question": "What is invisible to linear objectives and local moves?",
@@ -59,21 +59,28 @@
   "units": {
     "poset-facet-gap": {
       "topic": "poset-polytopes",
-      "primary": "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/facet-gap/README.md",
       "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/facet-gap/README.md",
         "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md",
         "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md"
       ],
-      "title": "An eight-element counterexample to the upper bound in Theorem 10 of Bhandari et al. (2025)",
-      "zh": "偏序多面体面数差 · 定理 10 上界的八元素反例",
-      "question": "Must a maximal antichain meet every maximal chain in the facet-gap bound?",
-      "answer": "A maximum antichain can miss maximal chains. An eight-element graded poset has facet gap 2 where the published upper estimate gives 1.",
-      "summary_zh": "最大反链仍可能漏掉极大链；八元素例子的实际面数差为 2，文献给出的上界为 1。",
-      "scope": "Only the right inequality of Theorem 10 is refuted; neither global minimality nor discovery priority is claimed.",
-      "check": "Count covers and maximal chains. Run the linked verifier; compare the repair and Fourier’s independent local formula.",
+      "title": "Smallest counterexamples to a facet-gap bound for order and chain polytopes (Bhandari et al., Theorem 10)",
+      "zh": "序多面体与链多面体面数差上界：最小反例、修正与缺陷",
+      "question": "How small can a counterexample to the facet-gap bound for order and chain polytopes be, and how badly can the bound fail?",
+      "answer": "Eight vertices and seven covers are the smallest possible, by a structural proof. A maximum antichain in a pure eight-element example gives true gap 2 and bound 1. The corrected estimate uses the weights of cover edges bypassing the antichain; the additive defect can grow exponentially.",
+      "summary_zh": "纯数学证明最小规模为八个元素、最少七条覆盖边。原九覆盖纯偏序的最大反链仍反驳上界（2 > 1）。切分恒等式修正上下界；缺陷甚至在宽度3、纯偏序、最大反链的限制下指数增长。",
+      "scope": "The upper inequality of Bhandari et al., Theorem 10 is false; the lower inequality is valid. Vertex and cover minimality and the defect theorems are mathematical proofs. Enumeration counts refer only to poset isomorphism classes through n=9, not to general forbidden-subposet classification or automorphism orbits. Novelty and publication priority are not claimed.",
+      "check": "Read the English research note, use the two executable enumeration routes and supplied witnesses, and check the scope against the exact source versions. The local Fourier gap formula and classification of gap two are prior results.",
       "reading_notes": {
-        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md": "The Chinese source includes the original 426-label context and the smaller eight-element induced witness. Minimality by vertex deletion is not a global smallest-example claim."
-      }
+        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md": "Original Chinese account includes the 426-label context and eight-element induced witness. This frozen source predates the general minimality proof.",
+        "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md": "Original two-page witness note, dated 24 December 2026; its deletion-minimality statement is strengthened by the follow-up. The old PDF and independent original verifier remain pinned."
+      },
+      "description": "Smallest counterexamples to the facet-gap upper bound for order and chain polytopes in Bhandari et al., Gap Between the Number of Facets of the Two Poset Polytopes, Theorem 10 (2025), DOI 10.1007/s00026-025-00776-9, arXiv:2405.17646. Structural proof of minimality, corrected inequalities, sharp defect growth, and reproducible census.",
+      "citation_pdf": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/paper.pdf",
+      "citation_title": "Smallest counterexamples to a facet-gap bound for order and chain polytopes",
+      "citation_date": "2026/12/26",
+      "updated": "2026-12-26"
     },
     "simple-vertices-order-chain-polytopes": {
       "topic": "poset-polytopes",
@@ -1013,5 +1020,10 @@
       "topic": "permutation-geometry",
       "reason": "Index only: notation and definitions inherited by ordering results, not a new result."
     }
+  },
+  "updated_pages": {
+    "": "2026-12-26",
+    "papers/": "2026-12-26",
+    "topics/poset-polytopes/": "2026-12-26"
   }
 }

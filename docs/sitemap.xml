@@ -2,12 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/papers/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/poset-polytopes/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/</loc>
@@ -41,6 +44,7 @@
   </url>
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/</loc>
