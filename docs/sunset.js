@@ -16,16 +16,14 @@
   if (!ctx || !window.ResizeObserver) return;
   const hero = canvas.parentElement;
   const rail = document.querySelector(".rail");
-  const motion = hero.querySelector("button");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const compact = matchMedia("(max-width: 760px)");
-  const {PI, sin, cos, min, max, exp} = Math;
+  const {PI, sin, cos, min, max} = Math;
   const clamp = v => min(1, max(0, v));
   const ease = v => clamp(v) ** 2 * (3 - 2 * clamp(v));
   const tau = PI * 2;
   const paper = "#050e19";
   let w, h, dpr, radius, cx, art, disk, lastScroll, frame = 0, time = 0, lastTick = 0;
-  let paused = false;
   function stops(g, colors) {
     for (const [p,c] of colors) g.addColorStop(p,c);
     return g;
@@ -89,107 +87,107 @@
     ctx.fillRect(-1,-1,2,2);
     ctx.restore();
   }
-  function sky(horizon, sink) {
+  function sky(horizon, sink, edge) {
     const r = radius, cy = horizon - r*(.62 - 1.7*sink);
     const alpha = 1 - ease((sink-.84)/.16);
     if (!alpha) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.beginPath();
-    ctx.rect(0,0,w,horizon);
+    ctx.moveTo(0,0);
+    for (let k=0;k<edge.length;k++) ctx.lineTo(k*w/(edge.length-1),edge[k]);
+    ctx.lineTo(w,0);
+    ctx.closePath();
     ctx.clip();
     glow(cx,cy,1.55*r,1.55*r,[[0,"#ff8a14aa"],[.63,"#fe691a32"],[.75,"#dc601115"],[1,"#ba4c0400"]]);
-    if (!compact.matches) {
-      // A fine orbital trace and fixed points of light.
-      ctx.strokeStyle = "#ffb35465";
-      ctx.lineWidth = .7;
-      ctx.beginPath();
-      ctx.ellipse(cx,cy,r*1.54,r*1.11,-.32,3.53,5.87);
-      ctx.stroke();
-      for(let i=1; i<=33; i++) {
-        ctx.fillStyle = i%3 ? "#ffcc7899" : "#fff3df";
-        ctx.beginPath();
-        ctx.arc(cx+r*2.24*sin(i*31),cy+r*1.28*cos(i*17),.42+(i%5)*.18,0,tau);
-        ctx.fill();
-      }
-    }
     ctx.drawImage(disk,cx-r,cy-r,r*2,r*2);
     ctx.restore();
   }
-  function ocean(y, depth, strength) {
+  // The surface is a family of depth contours. Each carries its own reflected
+  // light, so the gold moves with the crest and leaves the troughs dark.
+  function seascape(y, depth, strength, sink) {
+    if (strength <= 0) return;
     const narrow = compact.matches;
-    const reach = narrow ? min(w*1.36,750) : min(w,1650);
-    const amp = min(depth*.36,reach*.089)*strength;
-    const t = time*.00031;
-    const lines = narrow ? 16 : 25;
-    const samples = Math.ceil(w/(narrow?3:5));
-    // Each ribbon interpolates between two sums of harmonics. Attenuate near
-    // the reflection and under the title to preserve the silhouette and type.
-    const ink = stops(ctx.createLinearGradient(cx-radius,0,cx+radius,0),[
-      [0,"#46cfc6"],[.24,"#6ca9a0"],[.46,"#ffac42"],[.52,"#ffde78"],[.79,"#5faeaf"],[1,"#50e7de"]]);
-    const surface = [];
-    for(let k=0;k<=samples;k++) {
-      const x = k*w/samples, u = (x-cx)/reach;
-      const l = narrow ? 1 : .15+.85*ease((u+.4)/.29);
-      const a = amp*(.13+.87*ease(Math.abs(u)*5));
-      surface.push([x,
-        a*(.96*sin(17*u+t)+.48*cos(32*u-t*.7)-.51) * l,
-        a*(.83*sin(21*u-1.8-t*.72)+.37*sin(42*u+2+t)-.36) * l,
-        a*(.81*cos(24*u+.8+t*.8)+.53*sin(12*u-t)) * l,
-        l*a*(.62*sin(29*u-1-t*.93)+.35*sin(16*u+t)),
-        a*(.45*sin(22*u+t)+.35*cos(39*u+t*.6))]);
+    const reach = narrow ? min(w*1.49,860) : min(w,1700);
+    const t = time*.00019;
+    const lines = Math.round(art * .325);
+    const samples = Math.ceil(w / (narrow ? 3 : 5));
+    const amp = min(depth*.248,reach*.062)*strength;
+    // Precompute the shared harmonics once per column. The water stays
+    // below the type on wide screens and flattens close to the horizon.
+    const columns = [];
+    for (let k=0;k<=samples;k++) {
+      const x = w*k/samples, u = (x-cx)/reach;
+      const away = ease(Math.abs(u)*4.8);
+      const left = narrow ? 0 : 1-ease((x-cx+reach*.51)/(reach*.36));
+      const a = amp*(.18+.82*away)*(1-left*.62);
+      columns.push([x, left*depth*.225, a*sin(17*u+t), a*cos(17*u+t),
+        a*sin(33*u-1.3*t), a*cos(33*u-1.3*t), a*cos(10*u-.6*t)]);
     }
-    const offsets = [0,.19,.35,.55,.79];
+    // Clip the lower rim of the disk along the very first water contour.
+    const contour = new Float32Array(samples+1);
     ctx.save();
-    for(let band=0;band<4;band++){
-      for(let i=0;i<lines;i++) {
-        const f = i/(lines-1), b = band+1;
-        const base = y+depth*(offsets[band]*(1-f)+offsets[band+1]*f);
-        ctx.beginPath();
-        for(const p of surface) {
-          const bow = f*(1-f)*amp*(band%2 ? -.73 : .64);
-          ctx.lineTo(p[0],base+p[b]*(1-f)+p[b+1]*f+bow);
-        }
-        const alpha = (.24+.46*(1-f)**2) * (band===3 ? 1-f : 1);
-        ctx.globalAlpha=alpha*strength*(narrow ? .93 : .83);
-        ctx.strokeStyle=ink;
-        ctx.lineWidth=i ? .75 : 1;
-        ctx.stroke();
+    for (let i=0;i<lines;i++) {
+      const f = i/lines, s = f*(.62+.38*f);
+      const base = y + depth*(.94*s-.014);
+      const fall = 1-ease((f-.52)/.48);
+      const a = .89*cos(8*s+.8), b = .85*sin(8*s+.8);
+      const c = .36*cos(14*s-.5), d = -.36*sin(14*s-.5);
+      const e = .41*sin(9*s-1.1);
+      for (let k=0;k<=samples;k++) {
+        const p = columns[k];
+        const wave = a*p[2]+b*p[3]+c*p[4]+d*p[5]+e*p[6];
+        contour[k] = base + p[1]*(1-s) + (wave - amp*.19)*(1-.6*s);
       }
+      if (!i) sky(y,sink,contour);
+      ctx.beginPath();
+      for (let k=0;k<=samples;k++) ctx.lineTo(columns[k][0],contour[k]);
+      const glint = (.5+.5*cos(87*s+2.5*sin(23*s+t)+t))**3;
+      const center = cx + radius*(.10*sin(18*s+t)+.046*cos(42*s-1.7*t));
+      const width = radius*(.88-.42*s+.16*sin(24*s-t));
+      const ink = ctx.createLinearGradient(center-width,0,center+width,0);
+      const water = "#57c6c1";
+      ink.addColorStop(0,water);
+      ink.addColorStop(.24,"#9baca1");
+      ink.addColorStop(.42,"#ff9e27");
+      ink.addColorStop(.50,glint>.52 ? "#fff5ac" : "#ffbc4b");
+      ink.addColorStop(.58,"#ff9e27");
+      ink.addColorStop(.76,"#9baca1");
+      ink.addColorStop(1,water);
+      ctx.strokeStyle = ink;
+      ctx.globalAlpha = strength*fall*(.28+.095*cos(22*s-t)+.1*glint);
+      ctx.lineWidth = .68;
+      ctx.stroke();
+      // Reuse just the illuminated segment of this contour for specular light.
+      const shine = center + radius*.052*sin(62*s-t);
+      const spread = width*(.26+.37*glint);
+      const start = max(0,Math.floor((shine-spread)*samples/w));
+      const end = min(samples,Math.ceil((shine+spread)*samples/w));
+      ctx.beginPath();
+      for (let k=start;k<=end;k++) ctx.lineTo(columns[k][0],contour[k]);
+      ctx.strokeStyle = stops(ctx.createLinearGradient(shine-spread,0,shine+spread,0),
+        [[0,"#ffa83200"],[.5,"#ffe287"],[1,"#ffa83200"]]);
+      ctx.globalAlpha = strength*fall*(.19+.76*glint);
+      ctx.lineWidth = .75+.34*glint;
+      ctx.stroke();
     }
-    ctx.restore();
     if (!narrow) {
-      ctx.fillStyle = stops(ctx.createLinearGradient(0,0,cx,0),[[0,paper+"bf"],[.48,paper+"92"],[.8,paper+"00"]]);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = stops(ctx.createLinearGradient(0,0,cx,0),
+        [[0,paper+"94"],[.45,paper+"78"],[.8,paper+"00"]]);
       ctx.fillRect(0,0,cx,h);
-    }
-    // Broken specular highlights across the water, using fixed phases.
-    ctx.save();
-    ctx.globalAlpha = strength;
-    glow(cx,y,radius*.72,radius*.19,[[0,"#ffdf81ec"],[.23,"#ff981096"],[1,"#fa601000"]]);
-    glow(cx,y+depth*.25,radius*.55,depth*.56,[[0,"#ff97194a"],[1,"#ff760000"]]);
-    for(let i=0;i<55;i++){
-      const f=i/55;
-      const x=cx+radius*.087*sin(i*13+t)*sin(i*54-t*.65);
-      const ry=y+depth*.65*f;
-      const dx=radius*(.22+.32*cos(i*123+t)**2)*(1-.35*f);
-      ctx.fillStyle=stops(ctx.createLinearGradient(x-dx,ry,x+dx,ry),[
-        [0,"#ff940000"],[.5,"#ffdd70"],[1,"#ff8a0200"]]);
-      ctx.globalAlpha=strength*(1-f)*(.30+.70*cos(i*53-t*.7)**4);
-      ctx.fillRect(x-dx,ry,dx*2,.6+1.8*sin(i*5+t)**4);
     }
     ctx.restore();
   }
 
   function draw(scroll) {
-    const rest = reduce.matches || paused;
     const remaining = h - scroll;
     // The hero scrolls in normal flow. Only the artwork inside it changes.
-    const p = rest ? 0 : clamp(1-remaining/art);
+    const p = reduce.matches ? 0 : clamp(1-remaining/art);
     const sink = 1 - (1-p)**1.62;
     const horizon = h-art*.414*(1-p);
     ctx.clearRect(0,0,w+1,h+1);
-    sky(horizon,sink);
-    ocean(horizon,h-horizon,1-ease((p-.53)/.45));
+    seascape(horizon,h-horizon,1-ease((p-.53)/.45),sink);
     if (p>.66) {
       ctx.globalAlpha=ease((p-.66)/.29);
       const lineY = horizon;
@@ -210,13 +208,10 @@
     if(changed) {
       lastScroll=scroll;
       rail.style.setProperty("--glow",ease((scroll-h+art*.13)/(art*.13)));
-      // Let the typography leave with the document. The last link stays usable.
       hero.style.setProperty("--copy",compact.matches ? 1 : 1-ease((scroll/h-.16)*2));
-      motion.style.visibility = scroll/h >= .25 ? "hidden" : "";
-      hero.style.setProperty("--controls",1-ease(scroll/h*4));
     }
     if(scroll>=h) return;
-    const moving=!reduce.matches && !paused;
+    const moving=!reduce.matches;
     if(changed || now-lastTick>=32) {
       if(moving) time+=min(60,now-lastTick);
       lastTick=now;
@@ -225,18 +220,8 @@
     }
     if(moving) request();
   }
-  function controls() {
-    motion.hidden=reduce.matches;
-    motion.title=paused ? "Play waves" : "Pause waves";
-    motion.setAttribute("aria-label",motion.title);
-    motion.querySelector("path").setAttribute("d",paused?"M7 5l7 5-7 5Z":"M7 5v10M13 5v10");
-    lastScroll=-1;
-    request();
-  }
-  motion.addEventListener("click",()=>{paused=!paused;controls()});
-  reduce.addEventListener("change",controls);
+  reduce.addEventListener("change",()=>{lastScroll=-1;request()});
   window.addEventListener("scroll",request,{passive:true});
   document.addEventListener("visibilitychange",request);
   new ResizeObserver(size).observe(canvas);
-  controls();
 })();

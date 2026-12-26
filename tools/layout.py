@@ -13,11 +13,8 @@ def masthead(root):
 
 hero = '''<section class="hero">
 <canvas aria-hidden="true"></canvas>
-<div class="intro"><div class="kicker">Open research archive</div>
-<h1>An Afternoon<br><i>of</i> Compute</h1>
-<p>May these findings save you<br>an afternoon of computation.</p>
-<a href="#notes">Explore the archive <span>↓</span></a></div>
-<button type="button" class="motion" hidden aria-label="Pause waves" title="Pause waves"><span>Fig. 01 &nbsp; / &nbsp; Fourier sunset</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg></button></section>'''
+<div class="intro"><h1>An Afternoon<br><i>of</i> Compute</h1>
+<p>May these findings save you<br>an afternoon of computation.</p></div></section>'''
 
 def diagram(edges, points):
     lines = ''.join(f'<path d="M{points[a]}L{points[b]}"/>' for a,b in edges)
