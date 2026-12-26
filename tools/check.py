@@ -45,6 +45,9 @@ while todo:
  for v in edges[todo.pop()]-seen:seen.add(v);todo.append(v)
 assert seen==smap
 records=jl(root/'catalog.jsonl'); coverage=jl(doc/'coverage.jsonl'); compact=jl(doc/'index.jsonl')
+guide=(doc/'llms.txt').read_text()
+raw_base=cfg['root'].replace('github.com','raw.githubusercontent.com')+'An-Afternoon-of-Compute/main/docs/'
+assert raw_base+'index.jsonl' in guide and site+'index.jsonl' in guide
 assert (root/'catalog.jsonl').read_bytes()==(doc/'catalog.jsonl').read_bytes()
 assert {r['id'] for r in coverage}=={r['id'] for r in records} and len(coverage)==len(records)==len({r['id'] for r in coverage})
 for c in coverage:

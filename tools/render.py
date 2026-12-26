@@ -123,6 +123,8 @@ save(D/'llms.txt',f'''# {brand}
 2. Fetch just the matching Markdown for reading or JSON for its stated scope, verification instructions, related units, literature, authorship and source records. Each linked record keeps its own proof status. Revisions name the editions inspected, not a new proof check.
 3. Follow the pinned original or verifier for the actual argument. For all original record IDs, {url("coverage.jsonl")} gives each primary, merged or index-only assignment; {url("catalog.jsonl")} preserves the complete upstream index.
 
+If your reader cannot open github.io, fetch the same small index from {repo.replace("github.com","raw.githubusercontent.com")}/main/docs/index.jsonl. Resolve each relative md or json path against {repo.replace("github.com","raw.githubusercontent.com")}/main/docs/ instead. The topic, paper and coverage files use the same names there. For a reproducible citation, replace main with the portal commit SHA you inspected; source links inside each record are already fixed to their own revisions.
+
 Topic headings: {url("topics.json")}. Literature: {url("papers/")} and {url("papers.json")}. Readable HTML: {site}. Snapshot and reuse: {repo}/blob/main/ARCHIVING.md
 ''')
 def unit_card(s,pre):
