@@ -81,7 +81,7 @@ def findings():
         ('poset-facet-gap','Poset polytopes','Can a maximal antichain <i>miss</i> a maximal chain?',
          '极大反链会错过一条极大链吗？',poset),
         ('lz77-token-count-encoded-size','Compression','Can fewer tokens make a compressed file larger?',
-         '符号更少，压缩后的文件反而更大？',compression),
+         '符号更少，压缩后反而更大？',compression),
         ('maximal-strong-sidon-set-513','Sidon sets','Can 17 numbers leave no room for an 18th?',
          '从 1 到 513，选了 17 个数就再也加不进一个？',sidon),
         ('scalarization','Optimization','How much can a weighted sum overlook?',
