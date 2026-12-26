@@ -40,20 +40,31 @@ def main():
                 browser = pw.chromium.launch(executable_path=args.chromium)
                 page = browser.new_page()
                 page.goto(url)
+                assert page.locator(".pick").count() == 4
+                assert page.locator(".brand").get_attribute("href") == "https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute"
+                assert not page.locator("footer").count()
+                page.locator(".dusk a").click()
+                page.wait_for_url(url + "#top")
+                page.locator(".explore a").click()
+                page.wait_for_url(url + "catalog/")
+                assert page.locator(".records li").count() > 0
                 for query, slug in CASES:
                     page.locator("#q").fill(query)
-                    found = page.locator(".records li:not([hidden]) a").evaluate_all(
+                    found = page.locator(".records li:not([hidden]) > a").evaluate_all(
                         "(links) => links.map(a => a.getAttribute('href'))")
                     if slug is None:
                         assert not found, (query, found)
                     else:
-                        assert found and found[0] == f"results/{slug}/", (query, found[:3])
+                        assert found and found[0] == f"../results/{slug}/", (query, found[:3])
                     print(f"{query}: {len(found)} matches")
+                for suffix, dest in [("#topics", "topics/"), ("#catalog", "catalog/"), ("#q", "catalog/#q")]:
+                    page.goto(url + suffix, wait_until="commit")
+                    page.wait_for_url(url + dest)
                 page.close()
                 for width, height in [(375, 812), (1440, 900)]:
                     ctx = browser.new_context(viewport={"width": width, "height": height}, java_script_enabled=False)
                     page = ctx.new_page()
-                    for suffix in ("", "topics/lossless-compression/", "results/poset-facet-gap/",
+                    for suffix in ("", "catalog/", "topics/", "topics/lossless-compression/", "results/poset-facet-gap/",
                                    "results/maximal-strong-sidon-set-513/", "results/lz77-token-count-encoded-size/",
                                    "results/common-large-prime-binomial-coefficients/", "papers/"):
                         response = page.goto(url + suffix)

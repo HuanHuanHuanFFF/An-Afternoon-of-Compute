@@ -6,7 +6,7 @@
 >
 > 希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。
 
-[**Explore by question · 从问题出发**](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#topics) · [Search · 检索](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Papers](references.md) · [Agent entry](docs/llms.txt) · [Small JSONL](docs/index.jsonl) · [All source records](catalog.jsonl)
+[**Explore by question · 从问题出发**](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/) · [Search · 检索](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/catalog/) · [Papers](references.md) · [Agent entry](docs/llms.txt) · [Small JSONL](docs/index.jsonl) · [All source records](catalog.jsonl)
 
 ## Start with a question
 

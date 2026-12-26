@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from xml.etree import ElementTree as ET
-from layout import masthead,hero,findings,dusk
+from layout import masthead,hero,findings,dusk,legacy
 
 ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs'
 def load(p):return json.loads((ROOT/p).read_text(encoding='utf-8'))
@@ -62,7 +62,7 @@ def wrap(title,description,body,path='',typ='CollectionPage',extra='',schema=Non
 <script defer src="{root}{assets["sunset.js"]}"></script>
 <link rel="apple-touch-icon" sizes="180x180" href="{root}{assets["apple-touch-icon.png"]}">
 <title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}{assets["archive.css"]}"><script type="application/ld+json">{ld}</script>{extra}</head>
-<body id="top" class="{'reading' if path else 'home'}">{masthead(root)}<main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
+<body id="top" class="{'reading' if path else 'home'}">{masthead(root,path,repo)}<main>{body}</main></body></html>'''
 def hsource(r):
  return f'<p>{link(r["url"],r["title"])} · <span lang="zh">{esc(r["zh"])}</span><br><small>{esc(r["kind"])} · {esc(short[r["repo"]])} @ {r["revision"][:12]}</small></p>'
 def targets(r):
@@ -80,7 +80,7 @@ def paper_links(sl):return [p for p in papers if sl in p['units']]
 def tr(sl):return topics[units[sl]['topic']]
 def related(sl):
  u=units[sl]; peers=[x for x in units_by_topic[u['topic']] if x!=sl]; return peers[:5]
-allpaths=['','papers/']+[tslug(t) for t in topics]+[pslug(sl) for sl in units]
+allpaths=['','catalog/','topics/','papers/']+[tslug(t) for t in topics]+[pslug(sl) for sl in units]
 compact=[]
 for sl,u in units.items():
  members=[rows[k] for k in u['sources']]; primary=members[0]; path=pslug(sl);t=u['topic']; title=u['title'];mdpath=path+'read.md';jsonpath=path+'record.json'; canon=url(path)
@@ -161,7 +161,7 @@ def footer_papers(pre,ps):
  return ''.join(f'<li>{link(p["url"],p["title"])} · {esc(p["authors"])}. {esc(p["relation"])} '+esc(' · '.join(p['identifiers']))+'<br>'+ ' · '.join(link(pre+pslug(s),units[s]['title']) for s in p['units'])+'</li>' for p in ps)
 for t,topic in topics.items():
  us=units_by_topic[t]; only=[k for k,v in index.items() if v['topic']==t]
- b='<article class="article"><p class="kicker">Question atlas / '+link('../../#topics','All questions')+'</p><h1>'+esc(topic['question'])+'</h1><p class="zh" lang="zh">'+esc(topic['zh'])+'</p><p>'+esc(topic['orientation'])+'</p><h2>Research paths</h2>'
+ b='<article class="article"><p class="kicker">Question atlas / '+link('../../topics/','All questions')+'</p><h1>'+esc(topic['question'])+'</h1><p class="zh" lang="zh">'+esc(topic['zh'])+'</p><p>'+esc(topic['orientation'])+'</p><h2>Research paths</h2>'
  for sl in us:
   u=units[sl];b+='<section class="entry"><h3>'+link('../../'+pslug(sl),u['title'])+'</h3><p>'+esc(u['answer'])+'</p><p class="zh" lang="zh">'+esc(u['summary_zh'])+'</p><small>'+esc(rows[u['primary']]['kind'])+'</small></section>'
  if only:b+='<h2>Definitions and supporting indexes</h2>'+''.join('<section id="'+anchor(k)+'">'+hsource(rows[k])+'<p>'+esc(index[k]['reason'])+'</p></section>' for k in only)
@@ -178,20 +178,59 @@ b='<article class="article"><p class="kicker">Bibliography / 论文反查</p><h1
 for v,rs in sorted(refs.items()):
  dest={owners[r['id']][0] for r in rs if owners[r['id']][0]};b+='<li>'+link(v,unquote(v).removeprefix('https://'))+' → '+' · '.join(link('../'+pslug(s),units[s]['title']) for s in sorted(dest))+'</li>'
 b+='</ul></article>';save(D/'papers/index.html',wrap('Papers, counterexamples and dependencies','Find the theorem, paper or preprint, its relationship to the archived result, and the pinned source. 从论文反查结论。',b,'papers/'))
-body=hero+findings(len(units)+len(index))+f'''<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1. The follow-up proves eight vertices and seven covers are the smallest possible, with new bounds on the defect.</p>{link(pslug("poset-facet-gap"),"Read the research note · 查看反例与证明 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
-<section id="topics"><div class="bar"><h2>Start with a question</h2><span>问题地图 / {len(topics)} themes</span></div>
-<div class="cards">'''+''.join(f'<a class="card" href="{tslug(t)}"><small>{esc(t.replace("-"," "))}</small><h3>{esc(x["question"])}</h3><p lang="zh">{esc(x["zh"])}</p></a>' for t,x in topics.items())+'</div></section>'
-options=''.join(f'<option value="{esc(t)}">{esc(t.replace("-"," ").title())}</option>' for t in topics)
-body+=f'''<section id="catalog"><div class="bar"><h2>Research index</h2>{link("llms.txt","For agents: read the small index first →")}</div><p>Search a natural question, mathematical object, paper or measurement. Results link to scope, fixed evidence and limits. The two source-only entries are definitions or proof indexes.</p><div class="filters"><input id="q" type="search" aria-label="Search the archive" placeholder="fewer LZ77 tokens larger compressed size…"><select id="field" aria-label="Filter topic"><option value="">All topics · 全部主题</option>{options}</select></div>
-<div class="quiet" id="count" role="status">{len(units)+len(index)} entries / {len(catalog)} source records</div><noscript>All entries and topic links are visible without JavaScript. Use Find in page.</noscript><ul class="records">'''
-for sl,u in units.items():
- rs=[rows[k] for k in u['sources']];fields=[u['question'],u['answer'],u['scope'],u['summary_zh'],*u.get('reading_notes',{}).values()]
- for r in rs:fields += [r['title'],r['zh'],r['terms'],r['field']]
- for ppr in paper_links(sl):fields+=[ppr['title'],ppr['authors'],*ppr['identifiers']]
- body+=f'<li data-field="{u["topic"]}" data-search="{esc(" ".join(fields))}"><small>{esc(u["topic"].replace("-"," "))}</small><a href="{pslug(sl)}">{esc(u["title"])}<span class="sub" lang="zh">{esc(u["zh"])}</span></a><span class="num">{len(rs)} source'+('s' if len(rs)!=1 else '')+'</span></li>'
-for k,x in index.items():
- rr=rows[k];body+=f'<li data-field="{x["topic"]}" data-search="{esc(rr["terms"])}"><small>Index only</small><a href="{esc(rr["url"])}">{esc(rr["title"])}<span class="sub">{esc(rr["zh"])}</span></a><span class="num">Source</span></li>'
-body+='</ul></section>'+dusk;save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',body,extra='<script defer src="search.js"></script>'))
+save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',hero+findings()+legacy+dusk))
+
+atlas = ''.join(f'''<a class="card" href="{t}/"><small>{esc(t.replace("-"," "))}</small>
+<h2>{esc(x["question"])}</h2><p lang="zh">{esc(x["zh"])}</p></a>''' for t,x in topics.items())
+body=f'''<section id="topics"><div class="bar"><h1>Start with a question</h1>
+<span lang="zh">问题地图 · {len(topics)} 个主题</span></div><div class="cards">{atlas}</div></section>'''
+save(D/'topics/index.html',wrap('Research topics','Browse the archive by mathematical object, engineering problem or research question. 从问题出发。',body,'topics/'))
+
+names={'optimization-and-reconfiguration':'Optimization','benchmark-evidence':'Benchmark evidence',
+       'lossless-compression':'Compression','floating-point-and-kernels':'Floating point',
+       'exact-integer-arithmetic':'Integer arithmetic','additive-and-extremal-combinatorics':'Combinatorics',
+       'binomial-primes-and-intervals':'Binomial coefficients','series-and-density':'Series and density'}
+def label(t):return esc(names.get(t,t.replace('-',' ').capitalize()))
+
+def record(t,href,title,zh,fields,first,only=False):
+ heading=f'<h2 id="group-{t}">{link("../"+tslug(t),label(t))}</h2>' if first else ''
+ kind='<em>Index only · </em>' if only else ''
+ return f'''<li data-field="{t}" data-search="{esc(" ".join(fields))}">{heading}
+<a href="{esc(href)}"><small>{label(t)}</small>{kind}{esc(title)}<span class="sub" lang="zh">{esc(zh)}</span></a></li>'''
+
+entries=[]
+for t in topics:
+ first=True
+ for sl in units_by_topic[t]:
+  u=units[sl]
+  fields=[t.replace('-',' '),u['question'],u['answer'],u['scope'],u['summary_zh'],*u.get('reading_notes',{}).values()]
+  for k in u['sources']:
+   r=rows[k];fields += [r['title'],r['zh'],r['terms'],r['field']]
+  for ppr in paper_links(sl):fields+=[ppr['title'],ppr['authors'],*ppr['identifiers']]
+  entries.append(record(t,'../'+pslug(sl),u['title'],u['zh'],fields,first))
+  first=False
+ for k,x in index.items():
+  if x['topic']!=t:continue
+  rr=rows[k]
+  entries.append(record(t,rr['url'],rr['title'],rr['zh'],[rr['terms']],first,True))
+  first=False
+options=''.join(f'<option value="{t}">{label(t)}</option>' for t in topics)
+choices=''.join(f'<button type="button" data-topic="{t}" aria-pressed="false">{label(t)}</button>' for t in topics)
+body=f'''<section id="catalog">
+<div class="bar"><h1>Research index</h1>
+<label class="lookup" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg>
+<input id="q" type="search" aria-label="Search the archive" placeholder="Search in English or Chinese" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">Ctrl K</kbd></label></div>
+<noscript>Use Find in page to search all {len(entries)} entries. 可用浏览器的页面查找功能检索。</noscript>
+<div class="directory">
+<aside class="chooser" hidden>
+<div class="topic-list" role="group" aria-label="Filter by topic">
+<button type="button" data-topic="" aria-pressed="true">All entries <span>{len(entries)}</span></button>{choices}</div>
+<select id="field" aria-label="Filter topic"><option value="">All topics · 全部主题</option>{options}</select>
+</aside>
+<div class="results"><p id="count" role="status"></p><ul class="records">{"".join(entries)}</ul></div>
+</div></section>'''
+save(D/'catalog/index.html',wrap('Research index','Search in English or Chinese by question, mathematical object, paper or measurement. 中英文检索研究成果。',body,'catalog/',extra=f'<script defer src="../{assets["search.js"]}"></script>'))
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
 smap=ET.Element('urlset',{'xmlns':ns})
 for path in allpaths:

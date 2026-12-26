@@ -10,8 +10,33 @@
       menu.querySelector("summary").focus();
     }
   });
+  const lookup = document.querySelector(".search");
+  document.addEventListener("keydown", event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.altKey) {
+      event.preventDefault();
+      lookup.click();
+    }
+  });
+  const input = document.querySelector("#catalog input");
+  if (input) {
+    lookup.addEventListener("click", event => {
+      event.preventDefault();
+      window.scrollTo(0,0);
+      input.focus({preventScroll:true});
+      input.select();
+    });
+  }
   const canvas = document.querySelector(".hero canvas");
   if (!canvas) return;
+  function oldBookmark() {
+    const hash = location.hash;
+    if (hash === "#topics") location.replace("topics/");
+    else if (hash === "#catalog" || hash === "#q" || new URLSearchParams(location.search).has("q")) {
+      location.replace("catalog/" + location.search + (hash === "#q" ? "#q" : ""));
+    }
+  }
+  oldBookmark();
+  window.addEventListener("hashchange", oldBookmark);
   const ctx = canvas.getContext("2d");
   if (!ctx || !window.ResizeObserver) return;
   const hero = canvas.parentElement;
