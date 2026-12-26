@@ -51,6 +51,10 @@ def wrap(title,description,body,path='',typ='CollectionPage',extra='',schema=Non
  ld=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="16x16" href="{root}favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{root}favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">
 <title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}archive.css"><script type="application/ld+json">{ld}</script>{extra}</head>
 <body><header><a class="brand" href="{root}">{logo}HuanF / 幻風</a><nav aria-label="Main"><a href="{root}#topics">Questions</a><a href="{root}#catalog">Index · 检索</a><a href="{root}papers/">Papers</a><a href="{root}llms.txt">For agents</a></nav></header><main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
 def hsource(r):
