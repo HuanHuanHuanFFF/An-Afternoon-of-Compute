@@ -9,10 +9,11 @@ read=lambda p:json.loads(p.read_text(encoding='utf8'))
 jl=lambda p:[json.loads(s) for s in p.read_text(encoding='utf8').splitlines() if s.strip()]
 cfg=read(root/'snapshots.json');site=cfg['site']; pages={}
 class HTML(HTMLParser):
- def __init__(self):super().__init__();self.hrefs=[];self.ids=[];self.canonical=[];self.ld=[];self.parsing=False;self.desc=[];self.h1=0
+ def __init__(self):super().__init__();self.hrefs=[];self.ids=[];self.canonical=[];self.ld=[];self.parsing=False;self.desc=[];self.h1=0;self.citation=collections.defaultdict(list)
  def handle_starttag(self,t,a):
   a=dict(a)
   if t=='h1':self.h1+=1
+  if t=='meta' and a.get('name','').startswith('citation_'):self.citation[a['name']].append(a['content'])
   if a.get('id'):self.ids.append(a['id'])
   if t in ('a','link') and 'href'in a:self.hrefs.append(a['href'])
   if t in ('script','img') and 'src'in a:self.hrefs.append(a['src'])
@@ -56,6 +57,12 @@ for r in compact:
  j=read(doc/r['json']);md=(doc/r['md']).read_text();page,h=pages[j['representations']['html']]
  assert j['id']==r['id'] and r['summary']==j['answer'] and j['answer'] in md and j['scope'] in md and j['verification'] in md
  assert j['status']==r['status'] and j['sources'] and j['sources'][0]['status']==j['status']
+ if 'pdf' in r:
+  pdf=site+r['pdf']
+  assert pdf==j['representations']['pdf']==j['representations']['html']+'paper.pdf'
+  assert pdf in md and pdf in h.hrefs and h.citation['citation_pdf_url']==[pdf]
+  assert r['authors']==j['citation']['authors']==h.citation['citation_author']==[v['name'] for v in h.ld[0]['author']]
+  assert ' & '.join(r['authors']) in md and j['citation']['source_pdf'] in md
  for s in j['sources']:assert s['url'] in md and s['url'] in h.hrefs and all(v in md and v in h.hrefs for v in s['evidence'])
  for k,v in j.get('source_annotations',{}).items():assert v in md and k in {s['id'] for s in j['sources']}
 assert set(r['id'] for r in compact)==set(read(root/'edition.json')['units'])

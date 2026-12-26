@@ -81,19 +81,29 @@ for sl,u in units.items():
  if note:
   note=re.sub(r'^# [^\n]+\n','',note,count=1).replace('../docs/poset.svg',url('poset.svg'))
  note=note.strip()
- unit=dict(id=sl,topic=t,topic_url=url(tslug(t)),title=title,title_zh=u['zh'],question=u['question'],answer=u['answer'],summary_zh=u['summary_zh'],status=primary['kind'],scope=u['scope'],verification=u['check'],representations=reps,citation={'site':brand,'canonical':canon,'editor':'HuanF with AI agents'},attribution=provenance,sources=[source_payload(r) for r in members],related=[url(pslug(x)) for x in adj],papers=[public_paper(p) for p in links])
+ authors=u.get('citation_authors',[])
+ byline=' & '.join(authors) or 'HuanF with AI agents'
+ if u.get('citation_pdf'):
+  data=(D/path/'paper.pdf').read_bytes()
+  if sha256(data).hexdigest()!=u['pdf_sha256']:
+   raise ValueError('PDF differs from the pinned edition: '+sl)
+  reps['pdf']=canon+'paper.pdf'
+ unit=dict(id=sl,topic=t,topic_url=url(tslug(t)),title=title,title_zh=u['zh'],question=u['question'],answer=u['answer'],summary_zh=u['summary_zh'],status=primary['kind'],scope=u['scope'],verification=u['check'],representations=reps,citation={'site':brand,'canonical':canon,'editor':byline},attribution=provenance,sources=[source_payload(r) for r in members],related=[url(pslug(x)) for x in adj],papers=[public_paper(p) for p in links])
+ if authors:unit['citation']['authors']=authors
+ if 'pdf' in reps:unit['citation']['source_pdf']=u['citation_pdf']
  if note:unit['note_markdown']=note
  if 'reading_notes' in u:unit['source_annotations']=u['reading_notes']
  save(D/jsonpath,dump(unit))
  # Markdown and JSON describe the same object; all links in portable Markdown are absolute.
  md=['# '+title,'',u['zh'],'','**Question.** '+u['question'],'','**Answer.** '+u['answer'],'',u['summary_zh'],'','**Evidence status (lead source):** '+primary['kind']+'. Companion claims retain their individual status.','','**Scope and limits.** '+u['scope'],'','**Check.** '+u['check'],'']
+ if 'pdf' in reps:md+=['[Full paper (PDF)]('+reps['pdf']+')','']
  if note:md+=['---','',note,'']
  if links:md+=['## Literature','']+[f'- [{p["title"]}]({p["url"]}) · {p["relation"]}' for p in links]+['']
  md+=['## Fixed sources and checks','']
  for r in members:
   md+=[f'- [{r["title"]}]({r["url"]}) · {r["zh"]} · {r["kind"]}. '+u.get('reading_notes',{}).get(r['id'],'')]
   md+=[f'  - [{evidence_label(v)}]({v})' for v in targets(r)]
- md+=['','## Citation and source terms','',f'HuanF with AI agents, [{title}]({canon}), {brand}. '+provenance[0]['credit']+'. '+f'[{provenance[0]["terms"]}]({provenance[0]["rights"]}).','',f'[Topic]({url(tslug(t))}) · [JSON]({url(jsonpath)})']
+ md+=['','## Citation and source terms','',f'{byline}, [{title}]({canon}), {brand}. '+provenance[0]['credit']+'. '+f'[{provenance[0]["terms"]}]({provenance[0]["rights"]}).','',f'[Topic]({url(tslug(t))}) · [JSON]({url(jsonpath)})']
  save(D/mdpath,'\n'.join(line.rstrip() for line in '\n'.join(md).splitlines()))
  # Retain full existing papers/notes, not just their summaries.
  credit=provenance[0]
@@ -108,12 +118,22 @@ for sl,u in units.items():
  if links:lit='<h2>Literature · 文献关系</h2><ul>'+''.join('<li>'+link(p['url'],p['title'])+' · '+esc(p['relation'])+'</li>' for p in links)+'</ul>'
  more=' · '.join(link('../../'+pslug(k),units[k]['title']) for k in adj)
  overview=f'<p class="kicker">{link("../../"+tslug(t),topics[t]["question"])} / {esc(primary["kind"])}</p><h1>{esc(title)}</h1><p class="zh" lang="zh">{esc(u["zh"])}</p><div class="lead"><p><strong>{esc(u["question"])}</strong></p><p>{esc(u["answer"])}</p><p lang="zh">{esc(u["summary_zh"])}</p></div><p><strong>Scope.</strong> {esc(u["scope"])}</p><p><strong>How to check.</strong> {esc(u["check"])}</p>'
- body=f'<article class="article">{overview}<p class="formats">{link("read.md","Markdown")} · {link("record.json","JSON")} · {link("#source","Pinned evidence ↓")}</p>{htmlmd(note) if note else ""}{lit}<h2 id="source">Fixed sources &amp; evidence</h2><p>Lead record first. Each companion retains its own status and assumptions.</p><ol class="sources">{trail}</ol><aside class="cite"><strong>Cite this reading unit</strong><p>HuanF with AI agents, <em>{esc(title)}</em>, {brand}. {link(canon,"Canonical URL")}. Sources: {esc(credit["credit"])}. {link(credit["rights"],credit["terms"])}. This edition organizes findings; it does not independently certify every proof.</p></aside><p>{link("../../"+tslug(t),"← Explore this question")}'+(' · '+more if more else '')+'</p></article>'
+ pdf_link=link(reps['pdf'],'Full paper (PDF)')+' · ' if 'pdf' in reps else ''
+ body=f'<article class="article">{overview}<p class="formats">{pdf_link}{link("read.md","Markdown")} · {link("record.json","JSON")} · {link("#source","Pinned evidence ↓")}</p>{htmlmd(note) if note else ""}{lit}<h2 id="source">Fixed sources &amp; evidence</h2><p>Lead record first. Each companion retains its own status and assumptions.</p><ol class="sources">{trail}</ol><aside class="cite"><strong>Cite this reading unit</strong><p>{esc(byline)}, <em>{esc(title)}</em>, {brand}. {link(canon,"Canonical URL")}. Sources: {esc(credit["credit"])}. {link(credit["rights"],credit["terms"])}. This edition organizes findings; it does not independently certify every proof.</p></aside><p>{link("../../"+tslug(t),"← Explore this question")}'+(' · '+more if more else '')+'</p></article>'
  alternates=f'<link rel="alternate" type="text/markdown" href="{url(mdpath)}"><link rel="alternate" type="application/json" href="{url(jsonpath)}">'
- if sl=='poset-facet-gap':
-  pdf=u.get('citation_pdf',primary['url'].removesuffix('.md')+'.pdf'); citation_date=u.get('citation_date','2026/12/24'); citation_title=u.get('citation_title',title); alternates+=f'<meta name="citation_title" content="{esc(citation_title)}"><meta name="citation_author" content="HuanF"><meta name="citation_publication_date" content="{esc(citation_date)}"><meta name="citation_pdf_url" content="{pdf.replace("github.com/","raw.githubusercontent.com/").replace("/blob/","/")}">'
- save(D/path/'index.html',wrap(title,u.get('description',u['answer']+' '+u['summary_zh']),body,path,'Article',alternates,{'author':{'@type':'Person','name':'HuanF'},'about':topics[t]['question'],'citation':[r['url'] for r in members]+[p['url'] for p in links],**({'dateModified':u['updated']} if 'updated' in u else {})}))
+ author_data={'author':{'@type':'Person','name':'HuanF'}}
+ if authors:
+  author_data={'author':[{'name':name} for name in authors],'creditText':byline}
+  alternates+=f'<meta name="citation_title" content="{esc(u["citation_title"])}">'
+  alternates+=''.join(f'<meta name="citation_author" content="{esc(name)}">' for name in authors)
+  alternates+=f'<meta name="citation_publication_date" content="{esc(u["citation_date"])}">'
+ if 'pdf' in reps:
+  alternates+=f'<meta name="citation_pdf_url" content="{esc(reps["pdf"])}">'
+  author_data['encoding']={'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':reps['pdf']}
+ save(D/path/'index.html',wrap(title,u.get('description',u['answer']+' '+u['summary_zh']),body,path,'Article',alternates,{**author_data,'about':topics[t]['question'],'citation':[r['url'] for r in members]+[p['url'] for p in links],**({'dateModified':u['updated']} if 'updated' in u else {})}))
  compact.append(dict(id=sl,topic=t,title=title,zh=u['zh'],status=primary['kind'],summary=u['answer'],md=mdpath,json=jsonpath))
+ if authors:compact[-1]['authors']=authors
+ if 'pdf' in reps:compact[-1]['pdf']=path+'paper.pdf'
 save(D/'index.jsonl',lines(compact));save(D/'coverage.jsonl',lines(coverage));save(D/'catalog.jsonl',(ROOT/'catalog.jsonl').read_text())
 save(D/'llms.txt',f'''# {brand}
 

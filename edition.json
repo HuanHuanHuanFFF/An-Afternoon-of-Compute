@@ -77,7 +77,9 @@
         "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md": "Original two-page witness note, dated 24 December 2026; its deletion-minimality statement is strengthened by the follow-up. The old PDF and independent original verifier remain pinned."
       },
       "description": "Smallest counterexamples to the facet-gap upper bound for order and chain polytopes in Bhandari et al., Gap Between the Number of Facets of the Two Poset Polytopes, Theorem 10 (2025), DOI 10.1007/s00026-025-00776-9, arXiv:2405.17646. Structural proof of minimality, corrected inequalities, sharp defect growth, and reproducible census.",
-      "citation_pdf": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/ebe0ac67a893894af05dc5d6fc520036037fb298/mathematics/poset-polytopes/facet-gap/paper.pdf",
+      "citation_authors": ["HuanF", "ChatGPT"],
+      "pdf_sha256": "690ffbbab97038e7e4da94592feb3c48a3d5f348738d3947faecd24d207b4616",
+      "citation_pdf": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/34404e32602b36073dd89789d2044217bc18401b/mathematics/poset-polytopes/facet-gap/paper.pdf",
       "citation_title": "Smallest counterexamples to a facet-gap bound for order and chain polytopes",
       "citation_date": "2026/12/26",
       "updated": "2026-12-26"

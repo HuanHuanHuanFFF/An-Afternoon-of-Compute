@@ -19,6 +19,10 @@ Give assumptions before counting cases or calling a statement a theorem. State w
 - **Lean Math Lab**: credit HuanHuanHuanFFF and the contributors credited in the specific artifact. [Repository Apache-2.0 license](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE); third-party papers, dependencies and embedded materials retain their own terms. A Lean label applies to the named statement and assumptions, not necessarily the whole project.
 - Literature belongs to its authors. An article DOI identifies that article, **not** the archive page discussing it. New editorial work does not relicense evidence, and no external endorsement is implied.
 
+## Full-text snapshots
+
+For the facet-gap note, keep the exact PDF from the pinned `citation_pdf` at `docs/results/poset-facet-gap/paper.pdf`. Set `pdf_sha256` and `citation_authors` in `edition.json` when changing editions. The offline renderer checks the digest and links the local full text from the abstract and machine-readable records. The original two-page note remains at its historical revision.
+
 ## Discovery without promises
 
 Use crawlable HTML links, different descriptive titles and snippets, a single canonical HTML URL per page, and static text before adding search enhancements. The sitemap has absolute URLs including `/An-Afternoon-of-Compute/`; JSON/Markdown representations are not extra canonical research pages. Google calls [sitemap submission a hint](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) and documents [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). Bing [separates sitemap processing from index coverage](https://blogs.bing.com/webmaster/2023/9/How-to-Use-the-new-Sitemap-Index-Coverage-to-Improve-Your-Site-s-Index-Coverage/).
