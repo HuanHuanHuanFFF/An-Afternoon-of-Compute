@@ -1,0 +1,64 @@
+{
+  "id": "lz77-match-witness-and-dp-owner",
+  "topic": "lossless-compression",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/lossless-compression/",
+  "title": "An inherited LZ77 match is a length–distance pair, not two independent values",
+  "title_zh": "LZ77 继承重叠匹配的长度距离不变量及反例",
+  "question": "An inherited LZ77 match is a length–distance pair, not two independent values",
+  "answer": "Extending an LZ77 match requires the same source offset and matching added byte; a length and distance cannot be chosen independently. In the specified dynamic program a winning length can recover its owner from the first covering record.",
+  "summary_zh": "一个匹配见证是长度和距离这一对；动态规划能否省去 owner 数组还取决于填表顺序。",
+  "status": "Counterexample",
+  "scope": "The first-cover rule depends on writing only newly reached lengths. Inherited, odd, tail or fallback routes are not automatically covered.",
+  "verification": "Check the shifted source range and preceding byte at overlap boundaries; trace the first record reaching the chosen length before changing cache representation.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-match-witness-and-dp-owner/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-match-witness-and-dp-owner/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-match-witness-and-dp-owner/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-match-witness-and-dp-owner/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/lossless-compression/lz77-overlap-invariant.md",
+      "title": "An inherited LZ77 match is a length–distance pair, not two independent values",
+      "zh": "LZ77 继承重叠匹配的长度距离不变量及反例",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/lossless-compression/lz77-overlap-invariant.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/overlap-recurrence-boundary.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/overlap-invariant-model.json"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/lossless-compression/dp-owner-recovery.md",
+      "title": "Recovering a dynamic-programming match owner from a covering record",
+      "zh": "动态规划长度赢家的来源恢复条件",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/lossless-compression/dp-owner-recovery.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/b38-no-owner-proof-preaudit.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-token-count-encoded-size/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/legal-compression-is-not-optimal-parsing/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/mathematics/lossless-compression/dp-owner-recovery.md": "Choose the first cached record whose stop covers the winning length, only when new records write newly reached lengths. This is an owner argument, not an optimality proof."
+  }
+}

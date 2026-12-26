@@ -1,0 +1,123 @@
+{
+  "id": "replay-clock-and-causal-ablation",
+  "topic": "benchmark-evidence",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/benchmark-evidence/",
+  "title": "Replay clocks versus wall-clock execution",
+  "title_zh": "时钟回放、固定工作量和自然运行",
+  "question": "Replay clocks versus wall-clock execution",
+  "answer": "Two programs can agree under replayed external clock readings and stop at different states in an ordinary timed run. The replay tests decisions conditioned on a clock, not live runtime.",
+  "summary_zh": "重放时钟下等价，不等于自然计时下相同。核对最终产物、基线、缓存有效期与资源实际读数。",
+  "status": "Engineering study",
+  "scope": "The controls apply to the specified binaries and protocol. A matching hash, lower BSS or a repaired candidate does not alone demonstrate the claimed end-to-end behavior.",
+  "verification": "Compare the paths under the same clock inputs, then run each unchanged binary under natural timing; retain final-output validity and independent repeats.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/replay-clock-and-causal-ablation/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/replay-clock-and-causal-ablation/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/replay-clock-and-causal-ablation/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/replay-clock-and-causal-ablation/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/performance-engineering/replay-clock-versus-wall-clock.md",
+      "title": "Replay clocks versus wall-clock execution",
+      "zh": "时钟回放、固定工作量和自然运行",
+      "status": "Engineering study",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/performance-engineering/replay-clock-versus-wall-clock.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/CaravanPacketQuota-evidence.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/same-elf-control-drift.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/benchmarking/ablation-baseline-drift.md",
+      "title": "Baseline drift in ablation studies",
+      "zh": "消融里的零并非总是基线",
+      "status": "Benchmark evidence",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/ablation-baseline-drift.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/engineering-lineage.md#%E6%9C%80%E5%90%8E%E5%86%B2%E5%88%BA%E7%9A%84%E8%B7%AF%E5%BE%84%E9%80%89%E6%8B%A9%E4%B8%8E%E9%A2%84%E7%AE%97%E4%BF%AE%E5%A4%8D",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/search-dynamics/path-selection.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/benchmarking/discovery-versus-endpoint.md",
+      "title": "Replay, discovery and equal-budget endpoints",
+      "zh": "可以事后重建，不等于可以在线发现",
+      "status": "Benchmark evidence",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/discovery-versus-endpoint.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/slot-barriers.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/engineering-lineage.md#%E6%9C%80%E5%90%8E%E5%86%B2%E5%88%BA%E7%9A%84%E8%B7%AF%E5%BE%84%E9%80%89%E6%8B%A9%E4%B8%8E%E9%A2%84%E7%AE%97%E4%BF%AE%E5%A4%8D",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/search-history.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/correctness/whole-process-budget-validation.md",
+      "title": "Whole-process feasibility under hard budgets",
+      "zh": "局部合法不等于整稿合法",
+      "status": "Engineering study",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/correctness/whole-process-budget-validation.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/cold-fallback/current-60311-process-audit.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/score-audit.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/engineering-lineage.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/implementation-contracts/snapshot-validity-and-scope.md",
+      "title": "Snapshot validity and cache scope",
+      "zh": "缓存究竟保存了什么？",
+      "status": "Engineering study",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/implementation-contracts/snapshot-validity-and-scope.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/boundrows-stale-snapshot-counterexample.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/c441-anchor-price-equivalence.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/c441-live-bounds-equivalence.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/measured-resources/C441-LiveBounds-AnchorBounds-joint-audit.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/reproducibility/identity-and-replay.md",
+      "title": "Identity is not reproducibility",
+      "zh": "身份核对、确定性重算与重建",
+      "status": "Engineering study",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/reproducibility/identity-and-replay.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/recovery-fixed-structure-and-consensus.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/monotone-calibration/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/review/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/observer-overhead-and-core-affinity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pareto-score-nonmonotonicity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/static-bss-versus-peak-resident-memory/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/engineering/benchmarking/ablation-baseline-drift.md": "A nominally disabled treatment also disabled length selection, contaminating the control. A re-test fixes that particular confound, not every source of measurement error.",
+    "combinatorics-and-discrete-optimization/engineering/benchmarking/discovery-versus-endpoint.md": "A representation that reconstructs an answer after seeing it need not discover it from a blind input, and the overhead of discovering it can erase the eventual gain.",
+    "combinatorics-and-discrete-optimization/engineering/correctness/whole-process-budget-validation.md": "An internal repaired state is not the output contract: independently verify the actual emitted permutation, windows and DAG, and recompute the full integer cost.",
+    "combinatorics-and-discrete-optimization/engineering/implementation-contracts/snapshot-validity-and-scope.md": "Equal endpoint outputs can mask a stale cache. The reuse argument has to cover the entire interval over which all inputs to the cached quantity stay fixed.",
+    "combinatorics-and-discrete-optimization/engineering/reproducibility/identity-and-replay.md": "A hash identifies bytes. It does not establish the original compiler configuration, the branch executed or the cause of a score difference."
+  }
+}

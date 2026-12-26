@@ -1,0 +1,51 @@
+{
+  "id": "maximal-strong-sidon-set-513",
+  "topic": "additive-and-extremal-combinatorics",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/additive-and-extremal-combinatorics/",
+  "title": "A certified 17-point maximal strong Sidon set in [1,513]",
+  "title_zh": "区间 [1,513] 上 17 点极大强 Sidon 集的有限证书",
+  "question": "Can 17 integers block every addition to a strong Sidon set up to 513?",
+  "answer": "A 17-integer set in [1,513] is a maximal strong Sidon set: allowing a repeated summand, unordered pair sums are unique and no unused integer can be added.",
+  "summary_zh": "闭区间 [1,513] 中有 17 元极大强 Sidon 集；极大指不可再加点，不是基数最大或最小。",
+  "status": "Finite check · fixed scope",
+  "scope": "Two independent 40,320-case sweeps are not a joint 40,320² search. No infinite family, minimum cardinality or asymptotic constant follows.",
+  "verification": "The pinned independent_p7.py builds the fixed witness. Test all sums including doubles and try each missing point; 314+314=455+173 explains the last exclusion.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/additive-combinatorics/maximal-sidon-513.md",
+      "title": "A certified 17-point maximal strong Sidon set in [1,513]",
+      "zh": "区间 [1,513] 上 17 点极大强 Sidon 集的有限证书",
+      "status": "Finite check · fixed scope",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/maximal-sidon-513.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-inventory/REVIEW.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-inventory/independent_p7.py",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-inventory/independent-results.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/"
+  ],
+  "papers": []
+}

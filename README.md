@@ -6,7 +6,7 @@
 >
 > 希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。
 
-[**Search the archive · 在线检索**](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Topics · 主题](topics.md) · [Papers · 文献](references.md) · [JSONL](catalog.jsonl) · [Snapshot revisions](snapshots.json)
+[**Explore by question · 从问题出发**](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#topics) · [Search · 检索](https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/#catalog) · [Papers](references.md) · [Agent entry](docs/llms.txt) · [Small JSONL](docs/index.jsonl) · [All source records](catalog.jsonl)
 
 ## Start with a question
 
@@ -35,8 +35,8 @@
 
 ## How to reuse this archive
 
-Follow a topic or paper to the linked argument. Check the object, assumptions, evidence and revision before reusing it. A result may be a theorem about a fixed family, a single counterexample, a failed attempt, or a partial investigation. The 166 records are entry points, with no novelty claim implied by inclusion.
+Follow a topic or paper to the linked argument. Check the object, assumptions, evidence and revision before reusing it. A result may be a theorem about a fixed family, a single counterexample, a failed attempt, or a partial investigation. Each source record has an explicit [coverage assignment](docs/coverage.jsonl). Each independent reading unit has a stable URL, a lightweight Markdown and a JSON representation with the scoped finding, methods for checking it and revision-pinned evidence. Inclusion implies no claim of priority.
 
 这份档案为遇到相似问题的人和智能体保留结论、证明、反例、失败路径与未解决的部分。可以从问题出发，不必先知道它源于哪一场比赛。每个来源独立保存，只有收录新研究时才需要再生成目录。
 
-[Archiving and credits](ARCHIVING.md) · Edition 03 · 26 December 2026
+[Archiving and credits](ARCHIVING.md) · Edition 04 · 26 December 2026

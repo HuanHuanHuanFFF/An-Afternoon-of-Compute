@@ -1,0 +1,84 @@
+{
+  "id": "consecutive-products-in-ratio-four",
+  "topic": "binomial-primes-and-intervals",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/binomial-primes-and-intervals/",
+  "title": "A fixed excess gap leaves finitely many ratio-four product triples",
+  "title_zh": "连续乘积比为四时，固定额外间隙只剩有限三元组",
+  "question": "A fixed excess gap leaves finitely many ratio-four product triples",
+  "answer": "Write Pₖ(n)=(n+1)…(n+k). With k≥2, n+k≤m and Pₖ(m)=4Pₖ(n), a fixed excess gap h=m−n−k gives only finitely many solutions and h must be at least 8.",
+  "summary_zh": "两个连续乘积相差四倍时，固定超额间隔仅有有限解；不是统一排除所有间隔。",
+  "status": "Lean-checked · research artifact",
+  "scope": "The reflected-sum obstruction and two-prime cofactor theorem have different hypotheses and different evidence status; the latter is a paper argument not independently replayed.",
+  "verification": "Fix h before using the finiteness argument. For the prime-power exclusion check the shape of S=m+n+k+1 in the archived Lean artifact.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/consecutive-products-in-ratio-four/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/consecutive-products-in-ratio-four/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/consecutive-products-in-ratio-four/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/consecutive-products-in-ratio-four/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/fixed-gap-consecutive-products.md",
+      "title": "A fixed excess gap leaves finitely many ratio-four product triples",
+      "zh": "连续乘积比为四时，固定额外间隙只剩有限三元组",
+      "status": "Lean-checked · research artifact",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/fixed-gap-consecutive-products.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/lean/shortgap/FixedGap.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/lean/shortgap/Consumer.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/report.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/notes/shortgap/acceptance.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md",
+      "title": "The reflected sum cannot be twice a prime power",
+      "zh": "连续乘积比为四的反射和不能是素数幂的两倍",
+      "status": "Lean-checked · research artifact",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/lean/reflected/TwicePrimePower.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/report.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260908-formalization-92c221/ledger.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md",
+      "title": "Two-prime concentration gives subfamily finiteness for ratio-four products",
+      "zh": "反射和集中于两个素数时的子族有限性",
+      "status": "Author paper proof · not independently replayed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260910-two-prime-finiteness-bc8d653b/delivery/PROOF.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260910-two-prime-finiteness-bc8d653b/delivery/DEPENDENCIES.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B686-Four/runs/20260910-two-prime-finiteness-bc8d653b/frontier.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/common-large-prime-binomial-coefficients/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/chebyshev-prime-power-increments/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/equal-lcm-disjoint-intervals/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pade-projective-factor-bound/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "lean-math-lab/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md": "For the stated ratio-four equation, the reflected sum m+n+k+1 cannot have the shape 2pᵃ. This does not eliminate other shapes of the sum.",
+    "lean-math-lab/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md": "With the two selected primes fixed and a remaining cofactor controlled polynomially in k, the cited paper gives subfamily finiteness. No unrestricted finiteness or independent replay is asserted."
+  }
+}

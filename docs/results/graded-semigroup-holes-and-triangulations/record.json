@@ -1,0 +1,90 @@
+{
+  "id": "graded-semigroup-holes-and-triangulations",
+  "topic": "algebra-and-topology",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/algebra-and-topology/",
+  "title": "Triangulations versus initial ideals",
+  "title_zh": "正则三角剖分与不同首项理想",
+  "question": "Triangulations versus initial ideals",
+  "answer": "In the fixed 247-column graded configuration, ten generic monomial initial ideals give only six triangulations; all six are regular. Removing one redundant precedence arrow changes the algebra even when it leaves the order unchanged.",
+  "summary_zh": "固定列构型中有十个首项理想、六种剖分；相同偏序不保证相同半群代数。",
+  "status": "Mathematical note",
+  "scope": "These counts and the associated conductor, lattice holes and minimal resolution concern the supplied column matrices, not arbitrary semigroups.",
+  "verification": "Compare initial ideals with their radicals, then check the two configurations against the relation bases and graded counts in the linked evidence.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/triangulations-and-initial-ideals.md",
+      "title": "Triangulations versus initial ideals",
+      "zh": "正则三角剖分与不同首项理想",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/affine-semigroups/triangulations-and-initial-ideals.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-graded-arrow-six-ten-fans.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/conductor-strata-and-local-holes.md",
+      "title": "Conductor strata and local semigroup holes",
+      "zh": "仿射半群的导子分层与局部格洞",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/affine-semigroups/conductor-strata-and-local-holes.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-graded-arrow-conductor-strata.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/normalization-holes-and-depth.md",
+      "title": "Normalization, lattice holes and Cohen–Macaulay depth",
+      "zh": "格洞、正规化和 Cohen–Macaulay 深度",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/affine-semigroups/normalization-holes-and-depth.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-graded-arrow-holes-depth.md",
+        "https://stacks.math.columbia.edu/tag/090U"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/minimal-graded-resolution.md",
+      "title": "Syzygies and a minimal graded resolution",
+      "zh": "分次半群代数的关系模与极小自由分解",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/affine-semigroups/minimal-graded-resolution.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-graded-arrow-holes-syzygies.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/real-gonality-fixed-zeta-curves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/conductor-strata-and-local-holes.md": "The conductor has three minimal monomial generators in the 246-arrow model versus nine in the 247-arrow model. Its strata localize the nonnormality, rather than simply counting holes.",
+    "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/normalization-holes-and-depth.md": "Deleting a transitively implied arrow does not preserve the semigroup: compare holes at each degree relative to that configuration’s own saturation. The ambient lattice is the same.",
+    "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/minimal-graded-resolution.md": "The bare configuration’s minimal free resolution has ranks 1,5,6,2. Its graded numerator is independently checked against the relation syzygies and lattice-hole counts."
+  }
+}

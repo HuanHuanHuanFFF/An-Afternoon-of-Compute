@@ -1,0 +1,1017 @@
+{
+  "topics": {
+    "poset-polytopes": {
+      "question": "Can two polytopes count the same lattice points but have different faces?",
+      "zh": "偏序多胞形：格点计数相同，面结构也相同吗？",
+      "orientation": "Start with the eight-element Hasse diagram to test the antichain inequality. Then compare vertex incidence: Ehrhart equivalence is not an identification of face lattices."
+    },
+    "optimization-and-reconfiguration": {
+      "question": "What is invisible to linear objectives and local moves?",
+      "zh": "加权和或局部移动看不见哪些解？",
+      "orientation": "Separate the objective, feasible set and paths. A winner among all positive prices need not optimize a nonlinear score; the existence of a second good endpoint does not give a safe path between endpoints."
+    },
+    "permutation-geometry": {
+      "question": "Which global features of an ordering can local constraints recover?",
+      "zh": "局部约束能否确定整体排列？",
+      "orientation": "Choose between two fixed endpoints, a family of all linear extensions, and a random permutation before using a result. Windows, shared precedence, budget and adjacency impose different restrictions."
+    },
+    "algebra-and-topology": {
+      "question": "What changes when a fixed object is lifted, completed or viewed over another field?",
+      "zh": "换底域、提升或完备化会改变哪些性质？",
+      "orientation": "Follow a specified matrix, configuration, group action or family of curves throughout. Integral and rational results, local and global lifts, and finite and finite-dimensional sources answer different questions."
+    },
+    "benchmark-evidence": {
+      "question": "When does a measured improvement survive a change of workload?",
+      "zh": "局部提速什么时候能体现在整套程序上？",
+      "orientation": "Check which input exercised the edit, which executable actually ran and which denominator was measured. Here the useful evidence is often a failed control, not a faster number."
+    },
+    "lossless-compression": {
+      "question": "Why can a better LZ77 parse make a DEFLATE stream larger or slower?",
+      "zh": "为何 LZ77 分词减少，DEFLATE 文件反而更大或更慢？",
+      "orientation": "Length and distance choices affect both the symbol alphabet and later parse decisions. Compare actual emitted bytes and full encoder time; then inspect whether the proof certifies legality, identical output, or optimality."
+    },
+    "floating-point-and-kernels": {
+      "question": "When is a fast floating-point implementation bit-for-bit equivalent?",
+      "zh": "浮点快捷路径何时逐位保持结果？",
+      "orientation": "Decide which observable matters: a real expression, an IEEE word including signed zero and NaN payload, a lane ordering, or full-model time. A result about one does not automatically transfer to another."
+    },
+    "exact-integer-arithmetic": {
+      "question": "How many products fit before a packed integer accumulator overflows?",
+      "zh": "整数乘积如何打包累加，什么时候溢出？",
+      "orientation": "Use the input bounds, signedness and limb widths in the proof. Low-word products, signed high limbs and a final conversion back to a floating-point word each have their own obligations."
+    },
+    "additive-and-extremal-combinatorics": {
+      "question": "Which finite witnesses settle an extremal question, and which merely suggest a family?",
+      "zh": "有限见证能证明哪些极值性质？",
+      "orientation": "Check the quantifiers first. Maximal under addition is not maximum size. A certificate for one graph or interval does not give an asymptotic bound without an argument for the family."
+    },
+    "binomial-primes-and-intervals": {
+      "question": "When must two binomial coefficients have a common large prime divisor?",
+      "zh": "两个二项式系数何时必有共同大素因子？",
+      "orientation": "For a fixed row n, pin the lower indices i<j and the threshold p≥i. Complete index ranges, cutoffs in n−i and conditional analytic tails have different coverage. Related interval and product results below have their own hypotheses."
+    },
+    "series-and-density": {
+      "question": "When do local recurrences or periodic densities predict the global object?",
+      "zh": "局部递推或周期密度可以决定整体性质吗？",
+      "orientation": "Check the initial terms of a recurrence and the activation threshold of a residue class. Small boundary corrections can invalidate attractive factorizations or finite-harmonic comparisons."
+    }
+  },
+  "units": {
+    "poset-facet-gap": {
+      "topic": "poset-polytopes",
+      "primary": "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/notes/poset-facet-gap.md",
+        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md"
+      ],
+      "title": "An eight-element counterexample to the upper bound in Theorem 10 of Bhandari et al. (2025)",
+      "zh": "偏序多面体面数差 · 定理 10 上界的八元素反例",
+      "question": "Must a maximal antichain meet every maximal chain in the facet-gap bound?",
+      "answer": "A maximum antichain can miss maximal chains. An eight-element graded poset has facet gap 2 where the published upper estimate gives 1.",
+      "summary_zh": "最大反链仍可能漏掉极大链；八元素例子的实际面数差为 2，文献给出的上界为 1。",
+      "scope": "Only the right inequality of Theorem 10 is refuted; neither global minimality nor discovery priority is claimed.",
+      "check": "Count covers and maximal chains. Run the linked verifier; compare the repair and Fourier’s independent local formula.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/maximal-antichains-and-facet-bounds.md": "The Chinese source includes the original 426-label context and the smaller eight-element induced witness. Minimality by vertex deletion is not a global smallest-example claim."
+      }
+    },
+    "simple-vertices-order-chain-polytopes": {
+      "topic": "poset-polytopes",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/ehrhart-counts-and-simple-vertices.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/ehrhart-counts-and-simple-vertices.md"
+      ],
+      "title": "Ehrhart equivalence and simple vertices",
+      "zh": "具有相同 Ehrhart 计数的凸体可以有不同的简单顶点",
+      "question": "Ehrhart equivalence and simple vertices",
+      "answer": "For a chain-polytope vertex indexed by an antichain, the excess number of incident facets is the sum of L(v)R(v)−1 over its elements. Only elements on a unique maximal chain can occur in a simple vertex.",
+      "summary_zh": "链多胞形的简单顶点只能用恰好位于一条极大链上的元素；Ehrhart 等价没有保证面格相同。",
+      "scope": "Count actual facets, not faces of a triangulation. The separate observations about all 24 posets apply only to that panel.",
+      "check": "Use upward/downward saturated-chain counts to compute L and R at each vertex; compare the order-polytope ideal formula in the source."
+    },
+    "scalarization": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md",
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md",
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/tangent-price-loss.md"
+      ],
+      "title": "Supported points and the worst loss of scalarization",
+      "zh": "正线性标量化会遗漏多少最优值？",
+      "question": "Can linear scalarization miss unsupported efficient solutions even when every tie is retained?",
+      "answer": "Even retaining all tied positive weighted-sum winners misses a nonlinear optimum. The sharp loss is 8.213927409252… raw units in one bounded model, not a universal scalarization constant.",
+      "summary_zh": "即使保留全部正线性权重的并列获胜者，也可能漏掉非线性目标最优解。8.213927… 仅属于此模型。",
+      "scope": "Distinguish the full continuum of prices from a finite grid and from prices tangent to a particular reference.",
+      "check": "Use the bounded construction and the upper bound in the primary note; consult the grid and tangent papers only for their different price contracts.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md": "A fixed finite grid of prices is not the continuum of all prices. The asymptotic result concerns a continuous relaxation; it does not certify integer instance realizability.",
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/tangent-price-loss.md": "Tangent pricing at a supplied parent and pricing over the whole positive family optimize different menus. Parent quality and inclusion of tied winners change the loss bound."
+      }
+    },
+    "local-projections": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/notes/local-projections.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/notes/local-projections.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/local-marginals-and-synchronization.md"
+      ],
+      "title": "All 63-coordinate patterns occur, yet one move must flip 125 bits",
+      "zh": "局部投影 · 63、64、65 位能看见多大的障碍？",
+      "question": "All 63-coordinate patterns occur, yet one move must flip 125 bits",
+      "answer": "In a 250-bit set all 63-coordinate patterns occur, but any path between the two uniform words needs a Hamming jump of 125.",
+      "summary_zh": "任意 63 位投影完整，并不保证能用小步连接两个端点。",
+      "scope": "Pattern membership is observed, not a joint probability distribution; conclusions are worst-case.",
+      "check": "Count ones in the two groups and compare the distances from either endpoint to the middle layer.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/local-marginals-and-synchronization.md": "Projection tests say only which patterns occur on each restricted support. Full two-coordinate coverage can conceal a compulsory simultaneous change involving many coordinates."
+      }
+    },
+    "synchronized-moves": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/notes/synchronized-moves.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/notes/synchronized-moves.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/projection-width-and-synchronous-moves.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/pair-interactions-and-extendability.md"
+      ],
+      "title": "A sharp Hamming connectivity bound from projection width",
+      "zh": "局部可扩展性与同步步幅锐界",
+      "question": "A sharp Hamming connectivity bound from projection width",
+      "answer": "A projection-width bound controls the largest necessary Hamming jump when quality and penalty are affine on a hard-feasible binary cube. Pairwise interactions require different bounds.",
+      "summary_zh": "局部可扩展性可以约束同步步幅，但仿射前提不可省略。",
+      "scope": "The sharpness construction, main paper argument and specific Lean declarations have separate scopes.",
+      "check": "Identify the hard-feasible cube, write the two affine functions and match the quantified threshold to the linked theorem.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/projection-width-and-synchronous-moves.md": "The affine-cube proof assumes every hard corner is feasible. It does not authorize applying the same step bound after deleting arbitrary corners with an extra budget.",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/pair-interactions-and-extendability.md": "A single mixed edge and a triangle can change synchronous step bounds differently. Interaction structure, not just the count of visible pairs, matters."
+      }
+    },
+    "nested-window-barriers": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/nested-window-transition-barriers.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/nested-window-transition-barriers.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/integer-path-interpolation.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/energy-barriers-beyond-fixed-slots.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/budget-constrained-peak-separation.md",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/fixed-slot-seam-certificates.md"
+      ],
+      "title": "Barriers in nested position windows",
+      "zh": "嵌套区间窗与路径上的必经障碍",
+      "question": "Barriers in nested position windows",
+      "answer": "In fixed nested-window constructions, detours can still be forced below endpoint value. In a separate panel of 433 endpoint pairs, 212 had a barrier and one seam certified its depth in 164 of the 212.",
+      "summary_zh": "构造中的必经低谷与 433 对端点的回顾性接缝统计，是两种不同的证据。",
+      "scope": "A certificate on a fixed-slot subspace need not survive new slots or a changed budget. The panel is not a prevalence estimate for unseen inputs.",
+      "check": "Pin the paths and threshold first; compare the full-domain construction, fixed-slot certificates and counterfactuals in the respective sources.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/integer-path-interpolation.md": "A continuous interpolation certificate does not itself produce a path of feasible integer orders: discrete component size and boundary losses require separate estimates.",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/energy-barriers-beyond-fixed-slots.md": "A seam certificate found within a fixed slot family may or may not remain valid outside it. Averaged histograms do not determine the attainable path minimum.",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/budget-constrained-peak-separation.md": "In the nested-window tree construction a hard budget can double the minimum number of bad seams simultaneously present. Counting seams is not measuring the depth of a score valley.",
+        "combinatorics-and-discrete-optimization/mathematics/reconfiguration/fixed-slot-seam-certificates.md": "Of 433 preselected pairs, 212 had a fixed-slot barrier. The study distinguishes proving that a drop must occur from certifying its exact depth."
+      }
+    },
+    "strict-peaks-and-collective-block-moves": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/extremal-local-peak-sets.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/extremal-local-peak-sets.md",
+        "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/collective-improvement-with-no-improving-subset.md",
+        "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/extremal-interaction-amplitude.md"
+      ],
+      "title": "Extremal strict peak sets",
+      "zh": "受限交互图上的严格局部极大点",
+      "question": "Extremal strict peak sets",
+      "answer": "With k binary block switches and path-interaction graph F, the sharp peak-count bound in the specified model is 2^(k−α) times binomial(α, floor(α/2)), where α is the independence number of F.",
+      "summary_zh": "相邻块相互作用会改变单翻严格峰的上限；“只有全体一起翻才改善”是另一个极值问题。",
+      "scope": "Every cube corner is hard-feasible and positive, and peaks are compared against single flips; not a result for unrestricted move graphs.",
+      "check": "Recover F from nonzero mixed boundary differences, then compare counts and equality constructions; use the two companion studies for collective changes.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/collective-improvement-with-no-improving-subset.md": "With binary changes on disjoint contiguous blocks, every nonempty proper subcollection can lose while changing all blocks improves. The adjacency pattern matters to the attainable order.",
+        "combinatorics-and-discrete-optimization/mathematics/discrete-extremes/extremal-interaction-amplitude.md": "The all-block improvement has a separate attained extremum under the stated integral and positivity conditions. An interaction amplitude is not the number of local peaks."
+      }
+    },
+    "shared-input-rank-stability": {
+      "topic": "optimization-and-reconfiguration",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/two-parameter-winner-stability.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/two-parameter-winner-stability.md",
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/shared-input-ranking-stability.md"
+      ],
+      "title": "Two-parameter winner stability",
+      "zh": "两个控制变量下，四角何时足以认证赢家？",
+      "question": "Two-parameter winner stability",
+      "answer": "For the fixed-menu positive-quality score and budget in the note, a single feasible winner shared by all four corners of the prescribed rectangle stays best throughout it.",
+      "summary_zh": "同一可行赢家若占据参数矩形四角，可在这套目标下控制内部；不同候选不能分别选最坏输入。",
+      "scope": "The hypotheses concern one shared input and the specific score. Neither nominal equality nor isolated one-field responses determines general joint sensitivity.",
+      "check": "Mark the same winner at all four corners; inspect the archived missing-corner examples and joint perturbation counterexamples.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/shared-input-ranking-stability.md": "Separate perturbations of single fields do not reveal every interaction of simultaneous integer changes on the same input; independent worst cases cannot be added blindly."
+      }
+    },
+    "window-feasible-permutation-paths": {
+      "topic": "permutation-geometry",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/shortest-adjacent-transpositions.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/shortest-adjacent-transpositions.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/failure-of-prefix-basis-exchange.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/position-windows-and-linear-extensions.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-feasibility-by-cut-quotas.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/slot-and-edge-support.md"
+      ],
+      "title": "Shortest adjacent-transposition paths",
+      "zh": "何时存在沿途合法的最短相邻换位链？",
+      "question": "Shortest adjacent-transposition paths",
+      "answer": "Between two orders, the unconstrained adjacent-swap distance counts disagreeing pairs. Shared precedence characterizes the possible intermediate linear extensions without extra restrictions; position windows and endpoint-slot support are stricter.",
+      "summary_zh": "最短换位路径、位置窗和双亲原槽是不同约束，不能用其中一个替代另外两个。",
+      "scope": "Budget and adjacency objectives are not automatically preserved. The quota test in the companion records is for a specified prefix and two endpoint schedules.",
+      "check": "Fix the endpoints and compare each proposed intermediate with the common precedences, its window and, if requested, original slots and supported arcs.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/failure-of-prefix-basis-exchange.md": "An explicit family of feasible prefixes fails basis exchange. A proof that uses a matroid exchange step must establish that axiom for its own feasible sets.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/position-windows-and-linear-extensions.md": "Choosing only between two original slots per label yields a binary variable for each alternating component. Allowing positions between the endpoints admits a different feasible set.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-feasibility-by-cut-quotas.md": "The prefix criterion combines downward closure with left/right slot quotas. It checks a prescribed prefix, not the additional integer cost or adjacency score.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/slot-and-edge-support.md": "A word made only of original slots need not use only original adjacency edges. Their intersection is characterized with a sentinel and common precedence, before any independent budget test."
+      }
+    },
+    "cycle-recombination-and-interlacement": {
+      "topic": "permutation-geometry",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/cycle-recombination.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/cycle-recombination.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/transposition-chord-costs.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/circular-cuts-and-reversals.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/mixed-differences-of-insertion-distance.md"
+      ],
+      "title": "Interlacement graphs and single-cycle recombination",
+      "zh": "环交错图与单路拼接计数",
+      "question": "Interlacement graphs and single-cycle recombination",
+      "answer": "Relative cycle lengths constrain successor recombinations. For fixed circular order the interlacement graph controls how many cycles each switch mask produces. Many geometrically valid cycles can leave only two budget-feasible choices.",
+      "summary_zh": "重组所得单环与满足预算的单环不是同一集合；弦次序和物理槽约束也不可互换。",
+      "scope": "The extremal example with 2^249 single cycles fixes 500 tasks and a particular budget. Separate studies measure chord interactions, circular cuts and insertion distance.",
+      "check": "Inspect the endpoint permutations and cycle masks; count successor cycles before applying the independent budget test.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/transposition-chord-costs.md": "For disjoint exchanges with fully alternating endpoints and matched gap totals, flipping each pair once can avoid exceeding the larger endpoint cost. An unmatched gap can invalidate this.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/circular-cuts-and-reversals.md": "Changing a circular cut or reversing direction is not the same operation as moving labels while keeping slots fixed; rankings depend on which operation and budget are imposed.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/mixed-differences-of-insertion-distance.md": "In the specified two-parent model on at most 500 labels, the mixed insertion-distance difference lies between −228 and 91. Different witnesses attain the two ends."
+      }
+    },
+    "permutation-variance-and-local-statistics": {
+      "topic": "permutation-geometry",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/adjacency-and-pairwise-cost-variance.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/adjacency-and-pairwise-cost-variance.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/perturbation-autocorrelation.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/short-cycles-conditioned-on-orbits.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/two-chain-interleavings.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/variance-of-fixed-order-differences.md",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-transport-and-pairwise-cost.md"
+      ],
+      "title": "Projecting pairwise order costs onto local adjacency statistics",
+      "zh": "局部邻接统计对全序费用的解释率",
+      "question": "Projecting pairwise order costs onto local adjacency statistics",
+      "answer": "Under a uniform permutation of 500 labels the specified quadratic adjacency projection explains at most 2.38086% of the nonconstant ordering-cost variance.",
+      "summary_zh": "固定分布、固定投影族上的低解释度，不等于邻接关系不含信息。",
+      "scope": "Changing the distribution or perturbation changes the claim. Exact displacement identities and conditional orbit counts answer distinct questions.",
+      "check": "Start from the uniform projection calculation; compare the two-chain and random-insertion controls before transferring it to a new order distribution.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-transport-and-pairwise-cost.md": "A change in pairwise cost can be written by counting reversed pairs or by moving prefix mass. The identity concerns already supplied permutations.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/perturbation-autocorrelation.md": "Preservation of cost correlations under insertion and under block reordering are not the same statistic; the comparison even depends on the perturbation law.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/short-cycles-conditioned-on-orbits.md": "Conditioning on relative cycle lengths leaves more randomness than conditioning on the actual circular color order. Short-cycle frequencies in 145 retained pairs are not a universal null law.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/two-chain-interleavings.md": "The two-chain interleaving model separates inversions from adjacent switches. At equal chain length 250, the supplied linear relation explains only 2.32485% under its assumptions.",
+        "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/variance-of-fixed-order-differences.md": "For two preselected orders under the specified independent row model, rank displacement and inversion distance enter as separate terms in the variance of their cost difference."
+      }
+    },
+    "identifiability-from-marginals": {
+      "topic": "permutation-geometry",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/inverse-problems/identifiability-from-edge-marginals.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/inverse-problems/identifiability-from-edge-marginals.md",
+        "combinatorics-and-discrete-optimization/mathematics/inverse-problems/identifiability-from-order-readouts.md"
+      ],
+      "title": "Identifiability from edge marginals",
+      "zh": "逐时完整边分布仍可能丢失路径事件",
+      "question": "Identifiability from edge marginals",
+      "answer": "Even knowing the full state distribution at every single date can leave cross-time events unidentified in the fixed nested-window family. Pairing transitions to states carries additional information.",
+      "summary_zh": "知道每一帧的状态边际仍可能不知道哪条轨迹经过哪两帧。",
+      "scope": "This is nonidentification from the stated observations, not a failure of every possible measurement; order, ratio and value readouts preserve different information.",
+      "check": "Compare the two witnessed trajectory laws on exactly the recorded marginals and then on their cross-time event.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/inverse-problems/identifiability-from-order-readouts.md": "Equal scalar readouts, proportional readouts and the same rankings encode different equivalence relations. Fix which permutations were observed before deducing identifiability."
+      }
+    },
+    "graded-semigroup-holes-and-triangulations": {
+      "topic": "algebra-and-topology",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/triangulations-and-initial-ideals.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/triangulations-and-initial-ideals.md",
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/conductor-strata-and-local-holes.md",
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/normalization-holes-and-depth.md",
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/minimal-graded-resolution.md"
+      ],
+      "title": "Triangulations versus initial ideals",
+      "zh": "正则三角剖分与不同首项理想",
+      "question": "Triangulations versus initial ideals",
+      "answer": "In the fixed 247-column graded configuration, ten generic monomial initial ideals give only six triangulations; all six are regular. Removing one redundant precedence arrow changes the algebra even when it leaves the order unchanged.",
+      "summary_zh": "固定列构型中有十个首项理想、六种剖分；相同偏序不保证相同半群代数。",
+      "scope": "These counts and the associated conductor, lattice holes and minimal resolution concern the supplied column matrices, not arbitrary semigroups.",
+      "check": "Compare initial ideals with their radicals, then check the two configurations against the relation bases and graded counts in the linked evidence.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/conductor-strata-and-local-holes.md": "The conductor has three minimal monomial generators in the 246-arrow model versus nine in the 247-arrow model. Its strata localize the nonnormality, rather than simply counting holes.",
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/normalization-holes-and-depth.md": "Deleting a transitively implied arrow does not preserve the semigroup: compare holes at each degree relative to that configuration’s own saturation. The ambient lattice is the same.",
+        "combinatorics-and-discrete-optimization/mathematics/affine-semigroups/minimal-graded-resolution.md": "The bare configuration’s minimal free resolution has ranks 1,5,6,2. Its graded numerator is independently checked against the relation syzygies and lattice-hole counts."
+      }
+    },
+    "real-gonality-fixed-zeta-curves": {
+      "topic": "algebra-and-topology",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/real-gonality-of-curves.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/real-gonality-of-curves.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/integral-isometry-centralizers.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/intrinsic-minimal-pencils.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/nonconstant-maps-and-common-covers.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/real-forms-and-branch-values.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/reflection-splitting-fields.md",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/zeta-functions-of-fixed-components.md"
+      ],
+      "title": "Real gonality of curves without real points",
+      "zh": "无实点曲线的实映射次数",
+      "question": "Real gonality of curves without real points",
+      "answer": "Two of the eight real forms of the first fixed zeta curve have real gonality 12; the other six have real gonality 6. Absence of real points alone does not determine the minimum real degree.",
+      "summary_zh": "同一复曲线的实形式可有不同实映射次数。没有实点本身不足以判定实 gonality。",
+      "scope": "The three studied curves come from explicit toral systems; this is not a classification of arbitrary real curves.",
+      "check": "Identify the unique complex pencil, then test descent of its base conic to the split real projective line. Consult the companion source for branch values and the defining curves.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/integral-isometry-centralizers.md": "The centralizer lives on the specified integral lattice, not just on a rational splitting. The paper separates free rank from the additional phase compatibility imposed by the lattice.",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/intrinsic-minimal-pencils.md": "The three complex minimum pencil degrees are 6, 2178 and 6534. Not every symmetry visible on the base branch locus lifts to a curve automorphism.",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/nonconstant-maps-and-common-covers.md": "The three fixed curves have no nonconstant direct maps between distinct members in either direction, yet admit a connected common cover. These are different notions of relatedness.",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/real-forms-and-branch-values.md": "Among the real forms computed here, each nonempty real locus consists of two circles. Counts of real branch values concern the real pencil, not just complex branch points.",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/reflection-splitting-fields.md": "Two explicit trees, with 33 and 41 vertices, give different integral reflections. The finite prime and factor calculations are certificates for their polynomials, not generic tree behavior.",
+        "combinatorics-and-discrete-optimization/mathematics/algebraic-geometry/zeta-functions-of-fixed-components.md": "A fixed connected component of a torus endomorphism need not be a point: the zeta construction counts components of each fixed locus, not individual points."
+      }
+    },
+    "pencil-arrangement-complements": {
+      "topic": "algebra-and-topology",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/wedge-versus-product-complements.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/wedge-versus-product-complements.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-direction-whitehead-model.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/cross-ratio-and-simultaneous-minima.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-exceptions-for-each-inner-product.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/incompatible-pencil-minima.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/linking-classes-on-rank-strata.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/recovering-real-ramification.md",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/critical-complement-and-spherical-classes.md"
+      ],
+      "title": "Wedge versus product in fixed complements",
+      "zh": "补空间的楔和型与乘积型",
+      "question": "Wedge versus product in fixed complements",
+      "answer": "For the two named pencils deleted from the positive-metric space, the complement in one net has the homotopy type of a wedge of two 991-spheres, and in the other a product.",
+      "summary_zh": "两个固定铅笔网的补空间一个是球面的楔和、另一个是球面乘积。",
+      "scope": "Deleting the union of the minima is not deleting their intersection. Both conclusions depend on the two explicit nets and their rank strata.",
+      "check": "Use the two indicated pencil parameters −1 and +1; compare transverse intersections, linking data and the role of the chosen directions.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-direction-whitehead-model.md": "The Whitehead model studies the complement of the union of minimum loci for a finite set of directions in one of two fixed nets. An infinite direction set changes the problem.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/cross-ratio-and-simultaneous-minima.md": "Taking the minimum Lie dimension separately for two pencil directions does not supply one metric that realizes both. The cross-ratio criterion imposes a shared positive metric.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-exceptions-for-each-inner-product.md": "The exceptional-branch estimate fixes the metric first. Its bound 58,261 is an upper bound, not a measured number of exceptions or an asserted equality case.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/incompatible-pencil-minima.md": "In the specified nets, a metric attaining the individual minimum of a pencil avoiding F cannot also attain the individual minimum for any pencil through F.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/linking-classes-on-rank-strata.md": "For the fixed single-pencil complements the first nonzero homotopy degrees can be 3 and 124247. Genericity of good metrics alone does not give the complement’s topology.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/recovering-real-ramification.md": "Make a graph by asking which pairs of through-point pencils attain the minimum together. Its unique finite component is K26 in net 01 and K18 in net 03.",
+        "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/critical-complement-and-spherical-classes.md": "Deleting just the critical directions gives a distinct complement from deleting a prescribed pair. Consult the full integral homotopy claim rather than treating equal homology as equivalence."
+      }
+    },
+    "analog-category-c120": {
+      "topic": "algebra-and-topology",
+      "primary": "combinatorics-and-discrete-optimization/notes/analog-category-c120.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/notes/analog-category-c120.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/equivariant-k-index-tests.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/first-nontrivial-families.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/graph-skeleta-and-components.md",
+        "combinatorics-and-discrete-optimization/notes/c120-integral-tate.zh.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/prime-components-and-extension-data.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/pro-two-rank-of-homotopy-fixed-spaces.md",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md"
+      ],
+      "title": "The analog category of C120 and three equivariant mapping thresholds",
+      "zh": "循环群 C₁₂₀ 的模拟范畴与三种源空间",
+      "question": "The analog category of C120 and three equivariant mapping thresholds",
+      "answer": "For the cyclic group of order 120, the proposed support threshold depends on which kind of contractible source is quantified over. The integral comparison is presented for independent review.",
+      "summary_zh": "C₁₂₀ 的候选结果有多个不同的源空间量词；不能把已发表下界当成整条上界证明。",
+      "scope": "The archived argument is not a peer-reviewed confirmation. Keep the cited published bounds separate from the proposed integral construction.",
+      "check": "Follow the dependency map from the established lower estimate to the Tate lift and skeleton compatibility. Compare the separate prime and fundamental group computations.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md": "For the regular C120 action, distinguish an unrestricted free contractible source from a finite or finite-dimensional contractible one. The source-quantifier changes the threshold.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/equivariant-k-index-tests.md": "An equivariant representation-ring index is an obstruction test; vanishing of one obstruction is not a constructed equivariant map.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md": "Compare the claimed threshold 24 for some finite-dimensional contractible source with the ordinary EG claim. Finite dimension need not mean finitely many cells.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/first-nontrivial-families.md": "Existence of a map is not a description of the whole mapping space. The archived Postnikov discussion distinguishes components from the first nonzero higher families.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/graph-skeleta-and-components.md": "For skeleton levels 16 through 23, the graph-skeleton calculation concerns the fundamental group of the mapping space, not the lower threshold for map existence.",
+        "combinatorics-and-discrete-optimization/notes/c120-integral-tate.zh.md": "The integral Tate construction is a dependency of the archived equivariant-map argument. It concerns these skeleta and must not be cited as a general map-existence principle.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/prime-components-and-extension-data.md": "The companion calculation identifies low Postnikov products. Merely listing homotopy groups would not rule out a nontrivial action or twisting class.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/pro-two-rank-of-homotopy-fixed-spaces.md": "The group identified in the specified low levels is the underlying abstract group of a free pro-2 group of countably infinite rank, not a discrete free group of countable rank.",
+        "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md": "The subgroup table has separate columns for ordinary EG, some finite-dimensional contractible source, and a finite contractible source. Read the support cutoff with the chosen column."
+      }
+    },
+    "invariant-planes": {
+      "topic": "algebra-and-topology",
+      "primary": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/lifting-invariant-planes-to-all-levels.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/lifting-invariant-planes-to-all-levels.md",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/complementary-decompositions-in-characteristic-two.md",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-idempotent-scheme.md",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-double-centralizer.md"
+      ],
+      "title": "Lifting invariant subspaces modulo powers of two",
+      "zh": "模二的幂时不变子空间的提升与相容",
+      "question": "Lifting invariant subspaces modulo powers of two",
+      "answer": "For one pair of integer matrices, 803 invariant binary planes do not lift uniformly: seven lift to modulus four, and five to modulus eight. Remembering a complement is a different problem.",
+      "summary_zh": "对给定矩阵对，803 个模二不变平面中只有七个升到模四、五个升到模八。",
+      "scope": "A finite-level check is not an all-level argument; the original construction supplies the separate compatibility reasoning.",
+      "check": "Use the fixed matrix pair, distinguish the invariant-subspace scheme from the idempotent scheme, and inspect the compatible lift criterion.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/complementary-decompositions-in-characteristic-two.md": "There are 1,024 mod-two complementary decompositions of the fixed module. Existence of an invariant summand does not imply an invariant complement lifts.",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md": "A single affine chart does not exhaust a Grassmannian. The finite-field and higher-modulus counts use all charts of the specified 12-dimensional example.",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md": "Forgetting the choice of an invariant complement changes what can lift. Stable subspaces and stable pairs are distinct moduli problems.",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-idempotent-scheme.md": "A count over fields cannot detect all idempotent-scheme structure over nonreduced rings. The archived statement is for a fixed adjacency/degree matrix pair.",
+        "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-double-centralizer.md": "The integral centralizer and its reduction are not interchangeable: the highlighted rational equality coexists with a nontrivial 2-primary additive lattice quotient."
+      }
+    },
+    "monotone-calibration": {
+      "topic": "benchmark-evidence",
+      "primary": "combinatorics-and-discrete-optimization/engineering/benchmarking/monotone-calibration-counterexample.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/engineering/benchmarking/monotone-calibration-counterexample.md"
+      ],
+      "title": "When a finite benchmark cannot be recalibrated",
+      "zh": "正权重与单调校准的反例",
+      "question": "When a finite benchmark cannot be recalibrated",
+      "answer": "Among 21 implementations one pair reverses the target ordering on all six local coordinates. No shared coordinatewise nondecreasing rule can reproduce every strict ranking in that panel.",
+      "summary_zh": "六个坐标同时逆序的见证，排除了该面板上的共同单调校准。",
+      "scope": "One fixed empirical panel, not a general impossibility of predictive benchmarking.",
+      "check": "Compare the two rows with the same orientation on all coordinates and compare them again on the independent target."
+    },
+    "replay-clock-and-causal-ablation": {
+      "topic": "benchmark-evidence",
+      "primary": "combinatorics-and-discrete-optimization/engineering/performance-engineering/replay-clock-versus-wall-clock.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/engineering/performance-engineering/replay-clock-versus-wall-clock.md",
+        "combinatorics-and-discrete-optimization/engineering/benchmarking/ablation-baseline-drift.md",
+        "combinatorics-and-discrete-optimization/engineering/benchmarking/discovery-versus-endpoint.md",
+        "combinatorics-and-discrete-optimization/engineering/correctness/whole-process-budget-validation.md",
+        "combinatorics-and-discrete-optimization/engineering/implementation-contracts/snapshot-validity-and-scope.md",
+        "combinatorics-and-discrete-optimization/engineering/reproducibility/identity-and-replay.md"
+      ],
+      "title": "Replay clocks versus wall-clock execution",
+      "zh": "时钟回放、固定工作量和自然运行",
+      "question": "Replay clocks versus wall-clock execution",
+      "answer": "Two programs can agree under replayed external clock readings and stop at different states in an ordinary timed run. The replay tests decisions conditioned on a clock, not live runtime.",
+      "summary_zh": "重放时钟下等价，不等于自然计时下相同。核对最终产物、基线、缓存有效期与资源实际读数。",
+      "scope": "The controls apply to the specified binaries and protocol. A matching hash, lower BSS or a repaired candidate does not alone demonstrate the claimed end-to-end behavior.",
+      "check": "Compare the paths under the same clock inputs, then run each unchanged binary under natural timing; retain final-output validity and independent repeats.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/engineering/benchmarking/ablation-baseline-drift.md": "A nominally disabled treatment also disabled length selection, contaminating the control. A re-test fixes that particular confound, not every source of measurement error.",
+        "combinatorics-and-discrete-optimization/engineering/benchmarking/discovery-versus-endpoint.md": "A representation that reconstructs an answer after seeing it need not discover it from a blind input, and the overhead of discovering it can erase the eventual gain.",
+        "combinatorics-and-discrete-optimization/engineering/correctness/whole-process-budget-validation.md": "An internal repaired state is not the output contract: independently verify the actual emitted permutation, windows and DAG, and recompute the full integer cost.",
+        "combinatorics-and-discrete-optimization/engineering/implementation-contracts/snapshot-validity-and-scope.md": "Equal endpoint outputs can mask a stale cache. The reuse argument has to cover the entire interval over which all inputs to the cached quantity stay fixed.",
+        "combinatorics-and-discrete-optimization/engineering/reproducibility/identity-and-replay.md": "A hash identifies bytes. It does not establish the original compiler configuration, the branch executed or the cause of a score difference."
+      }
+    },
+    "binary64": {
+      "topic": "floating-point-and-kernels",
+      "primary": "combinatorics-and-discrete-optimization/engineering/numerical-reliability/rounding-cell-certificates.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/engineering/numerical-reliability/rounding-cell-certificates.md"
+      ],
+      "title": "Certifying a rounding collision",
+      "zh": "浮点数舍入碰撞 · 同一 binary64 不等于同一真值",
+      "question": "Certifying a rounding collision",
+      "answer": "Two distinct real expressions round to the same binary64 word 4058fffcb90a146c. Rational intervals can certify a common rounding cell even when decimal printing cannot.",
+      "summary_zh": "两个真值不同仍舍入为同一组比特；用有理包围而非重算 double 作证。",
+      "scope": "This is a witness for two specified expressions, not a statement about all comparable formulas.",
+      "check": "Bound the two expressions separately and compare each enclosure to the midpoints around the observed word."
+    },
+    "review": {
+      "topic": "benchmark-evidence",
+      "primary": "combinatorics-and-discrete-optimization/notes/review.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/notes/review.md"
+      ],
+      "title": "Evidence and literature review",
+      "zh": "文献与证据边界",
+      "question": "Evidence and literature review",
+      "answer": "A reading guide distinguishes explicit counterexamples, finite reruns, named Lean declarations and arguments still awaiting independent review.",
+      "summary_zh": "这是证据指南，不是又一条数学定理。",
+      "scope": "Inclusion is not a priority claim or a complete formal check.",
+      "check": "Follow the result-specific primary evidence rather than citing this overview as a proof."
+    },
+    "observer-overhead-and-core-affinity": {
+      "topic": "benchmark-evidence",
+      "primary": "Miner/engineering/benchmarking/measurement-observer-effect.md",
+      "sources": [
+        "Miner/engineering/benchmarking/measurement-observer-effect.md",
+        "Miner/engineering/benchmarking/compile-real-caller-before-attribution.md",
+        "Miner/engineering/benchmarking/coverage-and-frozen-confirmation.md",
+        "Miner/engineering/benchmarking/isolating-runner-affinity.md",
+        "Miner/engineering/research-methods/evidence-driven-search.md",
+        "Miner/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md"
+      ],
+      "title": "Performance observation changes the measured workload",
+      "zh": "性能观察器效应：插桩比例不等于可回收时间",
+      "question": "Performance observation changes the measured workload",
+      "answer": "Element-by-element instrumentation inflated two FloatLib workloads by about 8× and 4.69×. A requested CPU pin was also not the affinity of the measured child: the driver and the worker were different processes.",
+      "summary_zh": "插桩会改变整项成本；驱动器的 CPU 亲和性也不能证明被测进程绑核成功。",
+      "scope": "Observed perturbations are workload-specific. Report uninstrumented whole-run time, identify the measured process, input and reachable branch; do not read the added overhead as an optimization opportunity.",
+      "check": "Compare instrumented versus untouched binaries; use the worker PID and executable identity rather than the launcher. Look up the frozen source and block-level measurements.",
+      "reading_notes": {
+        "Miner/engineering/benchmarking/compile-real-caller-before-attribution.md": "Inspect release assembly at the actual caller: a vectorized reduction was already present and removing two checked increments changed only a panic-position symbol.",
+        "Miner/engineering/benchmarking/coverage-and-frozen-confirmation.md": "All 3,600 singleton outputs in one test had m=1 and missed the intended B-cache path. Nonempty tests need not cover the edited branch.",
+        "Miner/engineering/benchmarking/isolating-runner-affinity.md": "A CPU0 request left the actual engine allowed on CPUs 0–3. Binding a measurement to the launcher PID cannot certify worker placement.",
+        "Miner/engineering/research-methods/evidence-driven-search.md": "Separate a plausible mechanism from its actual code path, output and complete cost. A minimal discriminating experiment is methodological evidence, not a proof of an optimal research policy.",
+        "Miner/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md": "A successful package label does not bind an extracted executable to a theorem or to measured timings. Compare exact source, proof and run receipts."
+      }
+    },
+    "pareto-score-nonmonotonicity": {
+      "topic": "benchmark-evidence",
+      "primary": "Miner/mathematics/multiobjective/nonmonotone-pareto-reward.md",
+      "sources": [
+        "Miner/mathematics/multiobjective/nonmonotone-pareto-reward.md",
+        "Miner/engineering/benchmarking/nonlinear-score-aggregate.md",
+        "Miner/engineering/benchmarking/paired-ratio-domain-transfer.md"
+      ],
+      "title": "A faster point can lose reward in a moving-neighbor Pareto score",
+      "zh": "移动邻居的非单调分数：更快或更小不保证奖励增加",
+      "question": "A faster point can lose reward in a moving-neighbor Pareto score",
+      "answer": "On fixed snapshot 30183, improving the time coordinate from 0.45 to 0.42 at fixed size reduced the neighbor-based reward from about 8.49% to 0.887%. The former neighbor no longer made the same contribution.",
+      "summary_zh": "真实坐标更优，随前沿邻居变化的评分反而可降；先平均坐标再打分也不等于平均分。",
+      "scope": "This refutes monotonicity of that scoring rule on its frozen comparison set, not Pareto dominance itself. Timing noise and cross-family calibration are separate effects.",
+      "check": "Recompute each coordinate against the same frozen frontier; score the actual blocks separately before aggregating.",
+      "reading_notes": {
+        "Miner/engineering/benchmarking/nonlinear-score-aggregate.md": "For a nonlinear frontier scorer, scoring the average coordinate may invent a favorable window that no individual block reached. Score the blocks before summarizing them.",
+        "Miner/engineering/benchmarking/paired-ratio-domain-transfer.md": "Ratios calibrated on one algorithm family overpredicted another. Same-runner matched reference ratios reduce one confound, without proving transfer."
+      }
+    },
+    "lz77-token-count-encoded-size": {
+      "topic": "lossless-compression",
+      "primary": "Miner/engineering/compression/encoded-size-and-token-count.md",
+      "sources": [
+        "Miner/engineering/compression/encoded-size-and-token-count.md",
+        "Miner/engineering/compression/hash-chain-search-tradeoffs.md",
+        "Miner/engineering/compression/memory-layout-and-range-cache.md",
+        "Miner/engineering/compression/price-aware-parser-planning.md",
+        "Miner/engineering/compression/producer-selector-visibility.md"
+      ],
+      "title": "Token count is not encoded size or total encoder time",
+      "zh": "更少 token 不等于更少字节或更少编码时间",
+      "question": "Why can fewer LZ77 tokens make a compressed file larger?",
+      "answer": "A fourth-byte match key selected longer matches and fewer tokens yet added 3,485 bytes to the archived output. In another test, fewer tokens and fewer bytes still cost more encoding time.",
+      "summary_zh": "LZ77 token 数、最终 DEFLATE 字节数与完整编码耗时是三个量；减少其中一个不保证另外两个下降。",
+      "scope": "A parser cost estimate is not the final compressed bitstream. The finite tests neither rank all parsers nor rule out price-aware parsing.",
+      "check": "Compare baseline and candidate on the same files and full encoder, recording token sequence, output bytes and elapsed time. Inspect downstream symbol alphabets and tree-building costs.",
+      "reading_notes": {
+        "Miner/engineering/compression/hash-chain-search-tradeoffs.md": "Match-chain depth 1→2 improved the recorded size by 0.300287 percentage points but added 0.86–1.22% time on the fixed files.",
+        "Miner/engineering/compression/memory-layout-and-range-cache.md": "Packing the chain-node representation saved about 27.7% of logical words yet was 1.4456% slower in the comparison. Count actual data movement and maintenance costs.",
+        "Miner/engineering/compression/price-aware-parser-planning.md": "One price-aware same-end adjustment saved six bytes with roughly 0.25% additional total time. A DP price is not the whole encoded stream cost.",
+        "Miner/engineering/compression/producer-selector-visibility.md": "Changing a selector has no effect on matches the producer never exposes. Two follow-on variants preserved output and tokens across the 28-file panel."
+      }
+    },
+    "lz77-match-witness-and-dp-owner": {
+      "topic": "lossless-compression",
+      "primary": "Miner/mathematics/lossless-compression/lz77-overlap-invariant.md",
+      "sources": [
+        "Miner/mathematics/lossless-compression/lz77-overlap-invariant.md",
+        "Miner/mathematics/lossless-compression/dp-owner-recovery.md"
+      ],
+      "title": "An inherited LZ77 match is a length–distance pair, not two independent values",
+      "zh": "LZ77 继承重叠匹配的长度距离不变量及反例",
+      "question": "An inherited LZ77 match is a length–distance pair, not two independent values",
+      "answer": "Extending an LZ77 match requires the same source offset and matching added byte; a length and distance cannot be chosen independently. In the specified dynamic program a winning length can recover its owner from the first covering record.",
+      "summary_zh": "一个匹配见证是长度和距离这一对；动态规划能否省去 owner 数组还取决于填表顺序。",
+      "scope": "The first-cover rule depends on writing only newly reached lengths. Inherited, odd, tail or fallback routes are not automatically covered.",
+      "check": "Check the shifted source range and preceding byte at overlap boundaries; trace the first record reaching the chosen length before changing cache representation.",
+      "reading_notes": {
+        "Miner/mathematics/lossless-compression/dp-owner-recovery.md": "Choose the first cached record whose stop covers the winning length, only when new records write newly reached lengths. This is an owner argument, not an optimality proof."
+      }
+    },
+    "legal-compression-is-not-optimal-parsing": {
+      "topic": "lossless-compression",
+      "primary": "Miner/engineering/formal-verification/totality-is-not-optimality.md",
+      "sources": [
+        "Miner/engineering/formal-verification/totality-is-not-optimality.md",
+        "Miner/engineering/compression/proof-preserving-pipeline.md",
+        "Miner/engineering/formal-verification/verification-cost-and-dead-proof-dependencies.md"
+      ],
+      "title": "Proof interface scope: totality, legal output and semantic equivalence",
+      "zh": "证明接口边界：总性、合法性不等于语义等价或最优性",
+      "question": "Proof interface scope: totality, legal output and semantic equivalence",
+      "answer": "The inspected parser specification certifies valid LZ77 output and length bounds, not an optimal or decision-identical parse. Separately, byte-preserving pipeline variants measured roughly 1.7% and 1.0% lower whole time in their respective paired comparisons.",
+      "summary_zh": "解析输出合法、与旧版本字节相同、以及整套编码器更快，需要分别证明或测量。",
+      "scope": "A totality postcondition can be vacuous about optimality. Historical comparisons use different numbers of runners and blocks; proof time across machines is not a speed ratio.",
+      "check": "Inspect the actual postconditions and implementation hashes; compare bytes before treating timing results as an equivalence-preserving speedup.",
+      "reading_notes": {
+        "Miner/engineering/compression/proof-preserving-pipeline.md": "The pipeline preserved output on the measured panel. The first saved timing comparison used four paired blocks on two runners, not an all-machine bound.",
+        "Miner/engineering/formal-verification/verification-cost-and-dead-proof-dependencies.md": "Removing 104 unreachable proof declarations left the executable Rust bytes unchanged. Two validation times on different machines do not constitute a speed ratio."
+      }
+    },
+    "binary32-boundaries-and-rounding-cells": {
+      "topic": "floating-point-and-kernels",
+      "primary": "Miner/mathematics/certified-numerics/rounding-cells-power-boundaries.md",
+      "sources": [
+        "Miner/mathematics/certified-numerics/rounding-cells-power-boundaries.md",
+        "Miner/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md",
+        "Miner/mathematics/floating-point/bounded-product-rounding.md",
+        "Miner/mathematics/floating-point/exact-dyadic-decode.md",
+        "Miner/mathematics/floating-point/exponent-gap-absorption.md",
+        "Miner/mathematics/floating-point/finite-and-nonnan-word-guards.md"
+      ],
+      "title": "Exact quotient rounding cells at power-of-two boundaries",
+      "zh": "二次幂目标的精确有理舍入 cell：half / quarter 守卫",
+      "question": "Exact quotient rounding cells at power-of-two boundaries",
+      "answer": "Immediately below an ordinary normal power of two, the neighbor spacing is finer than immediately above it. In the quotient test the lower-side guard can be 4g≤D where the upper-side guard uses 2g≤D.",
+      "summary_zh": "二次幂两侧舍入格不对称；最小正规数的边界还需单独处理。",
+      "scope": "The formulas assume the specified integer quotient representation, full-width gap and ties-to-even. Other rules, subnormal boundaries, NaNs and word overflow must not silently pass.",
+      "check": "Use exact ordered integers on both sides of the proposed target. Inspect the low-side and minimum-normal cases before replacing division or rounding tests.",
+      "reading_notes": {
+        "Miner/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md": "For bounded normal significands and the stated exponent range a rounding carry can be absorbed in exponent packing. This is not an identity for arbitrary bit patterns.",
+        "Miner/mathematics/floating-point/bounded-product-rounding.md": "A pair of 24-bit significands has fewer than 48 product bits. Replacing a leading-bit search with one comparison requires the normal-product range, not just any 48-bit input.",
+        "Miner/mathematics/floating-point/exact-dyadic-decode.md": "The signed integer significand times a power of two represents a normal binary32 word exactly. Exponent-zero and exponent-all-ones patterns require different handling.",
+        "Miner/mathematics/floating-point/exponent-gap-absorption.md": "A 26-exponent gap suffices in the bounded, guarded adder described. Opposite-sign subtraction at a power-of-two boundary and exceptional words require the original conditions.",
+        "Miner/mathematics/floating-point/finite-and-nonnan-word-guards.md": "In the specified unsigned predicate, subtracting one from zero wraps. It selects both signed zeros as well as a stated normal exponent range; non-NaN is not finite."
+      }
+    },
+    "binned-roundoff-in-ordered-dot-products": {
+      "topic": "floating-point-and-kernels",
+      "primary": "Miner/mathematics/certified-numerics/binade-binned-error-bound.md",
+      "sources": [
+        "Miner/mathematics/certified-numerics/binade-binned-error-bound.md",
+        "Miner/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md"
+      ],
+      "title": "Count-binned absolute error improves a uniform power-of-two radius",
+      "zh": "按 binade 分组的绝对误差锐化及 2720 单位反例",
+      "question": "Count-binned absolute error improves a uniform power-of-two radius",
+      "answer": "Grouping prefix errors by binade sharpens the archived uniform radius to less than one third for the stated exact-product model. A 512-term witness rules out a blanket one-quarter bound.",
+      "summary_zh": "按累加位置的 binade 分组可缩紧误差界，但不能擅自缩到四分之一。",
+      "scope": "The sharpened estimate is for n≤2^L, L≤30 and strict power-of-two bounds on the terms; exact representability and the rounding order matter.",
+      "check": "Sum absolute half-ULP bounds over the dyadic groups and check the exact 512-term witness. Read the baseline enclosure before applying the sharper model.",
+      "reading_notes": {
+        "Miner/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md": "The binary64 enclosure uses exact products of finite binary32 inputs and bounds every prefix in the specified order. It does not assume arbitrary real products are representable."
+      }
+    },
+    "ordered-float-nan-and-parity": {
+      "topic": "floating-point-and-kernels",
+      "primary": "Miner/mathematics/floating-point/fixed-binade-parity-composition.md",
+      "sources": [
+        "Miner/mathematics/floating-point/fixed-binade-parity-composition.md",
+        "Miner/mathematics/floating-point/nan-payload-signaling-and-replay.md",
+        "Miner/mathematics/floating-point/native-arithmetic-result-guards.md"
+      ],
+      "title": "A two-state composition law for ordered nearest-even sums inside a binade",
+      "zh": "固定 binade 的 RN-even 两状态组合律与前缀证书",
+      "question": "A two-state composition law for ordered nearest-even sums inside a binade",
+      "answer": "Within one fixed rounding grid, an ordered ties-to-even step depends on the parity of the accumulator index; two parity cases compose. A raw FloatLib sum containing signaling NaNs instead has payload-order obligations.",
+      "summary_zh": "固定 binade 中可按奇偶两态复合；跨格或出现特殊值时不能照搬。",
+      "scope": "The grid must stay fixed for the whole block. Value equality up to NaN, payload equality and equality after reassociation are different contracts.",
+      "check": "Compare the updates starting at an even and an odd grid point. Test boundary crossings and a late signaling NaN using the reference word semantics.",
+      "reading_notes": {
+        "Miner/mathematics/floating-point/nan-payload-signaling-and-replay.md": "A dot of quiesced multiplication results has different signaling-NaN provenance from a raw-word sum. Compare payload bits rather than treating every NaN as one value.",
+        "Miner/mathematics/floating-point/native-arithmetic-result-guards.md": "A terminal result guard is tied to the exact ordered arithmetic and fallback. It does not permit reassociation or discarding the NaN payload."
+      }
+    },
+    "exact-normalization-denominator": {
+      "topic": "floating-point-and-kernels",
+      "primary": "Miner/mathematics/certified-numerics/normalization-positive-finite-denominator.md",
+      "sources": [
+        "Miner/mathematics/certified-numerics/normalization-positive-finite-denominator.md",
+        "Miner/engineering/numeric-kernels/normalization-guard-proof-and-cost.md"
+      ],
+      "title": "A positive finite-normal denominator bound for exact normalization",
+      "zh": "精确 RMS / LayerNorm 的正规正分母界",
+      "question": "A positive finite-normal denominator bound for exact normalization",
+      "answer": "For the exact-squares RMS or centered-variance contract on finite binary32 inputs, positive finite epsilon keeps the rounded denominator positive, finite and normal.",
+      "summary_zh": "精确方差与正有限 epsilon 保证分母为正规正数；这不是对任意浮点方差程序的保证。",
+      "scope": "n must be nonzero; intermediate rounding or a different reduction order changes the proof. Integration and validation cost were measured separately.",
+      "check": "Use the largest finite magnitude to bound the rational variance, then bound the square root before applying the final binary32 rounding.",
+      "reading_notes": {
+        "Miner/engineering/numeric-kernels/normalization-guard-proof-and-cost.md": "A full twelve-operator proof gate and a quick model run certify different things. Neither predicts independent standard-run throughput without the actual timing control."
+      }
+    },
+    "vectorizing-independent-dot-products": {
+      "topic": "floating-point-and-kernels",
+      "primary": "Miner/mathematics/matrix-semantics/independent-lanes-and-ordered-dot.md",
+      "sources": [
+        "Miner/mathematics/matrix-semantics/independent-lanes-and-ordered-dot.md",
+        "Miner/engineering/numeric-kernels/exact-model-native-dot-cost.md",
+        "Miner/engineering/numeric-kernels/float32-helper-vs-whole-program.md",
+        "Miner/engineering/numeric-kernels/sparse-support-shared-gather.md",
+        "Miner/mathematics/matrix-semantics/machine-word-array-addressing.md",
+        "Miner/mathematics/matrix-semantics/singleton-reuse-and-preparation.md",
+        "Miner/mathematics/matrix-semantics/streamed-matrix-output.md",
+        "Miner/mathematics/matrix-semantics/underflow-zero-certificate.md"
+      ],
+      "title": "Independent lane projections for exact tiled dot products",
+      "zh": "独立 lane 投影与保持舍入顺序的分块点积",
+      "question": "Independent lane projections for exact tiled dot products",
+      "answer": "Tiling distinct output lanes can preserve each scalar dot’s operation order. The archived complete-model implementation matched 1,800 paired checksums, but shape changed performance: recorded time ratios range from 0.4646 on ResNet to 1.1902 on MLP.",
+      "summary_zh": "跨独立输出并行允许保留点积顺序；局部提速、有限校验与全输入逐位等价不能混称。",
+      "scope": "The checksum and performance panel is finite and specific to the reported prototype. Lane-level proofs must also establish addresses, tails, fallback and output order.",
+      "check": "Trace a single valid lane through each scalar step; compare all actually written words, including edge shapes, before measuring the unchanged whole workload.",
+      "reading_notes": {
+        "Miner/engineering/numeric-kernels/exact-model-native-dot-cost.md": "Whole-model and per-shape ratios answer different questions. Matching all 1,800 paired checksums is finite evidence, not an all-input equivalence proof.",
+        "Miner/engineering/numeric-kernels/float32-helper-vs-whole-program.md": "In one packing variant the BMM submeasurement dropped 22.9% yet the overall package slowed about 2%. Optimizing a subroutine and improving the program are different outcomes.",
+        "Miner/engineering/numeric-kernels/sparse-support-shared-gather.md": "For supports of sizes a,b and overlap t, sharing permits at most t fewer weight gathers per column but still uses a+b arithmetic steps. Preprocessing must pay for itself.",
+        "Miner/mathematics/matrix-semantics/machine-word-array-addressing.md": "Replacing natural tensor indices by fixed machine words requires non-wrapping addresses and getter equality. Odd final rows, inactive lanes and empty shapes need independent checks.",
+        "Miner/mathematics/matrix-semantics/singleton-reuse-and-preparation.md": "At a singleton dot the decoded row may be reused only if the stored words and exception behavior match the original. A test with a single row may not exercise B reuse at all.",
+        "Miner/mathematics/matrix-semantics/streamed-matrix-output.md": "A streaming output invariant concerns both prefix length and the value at every already written position; merely comparing final tensor shapes is too weak.",
+        "Miner/mathematics/matrix-semantics/underflow-zero-certificate.md": "A zero shortcut must certify the exponent and mantissa bound throughout the required input, not infer it from a few sampled products; output sign and fallback semantics still apply."
+      }
+    },
+    "split-accumulator-overflow": {
+      "topic": "exact-integer-arithmetic",
+      "primary": "Miner/mathematics/exact-integer-arithmetic/overlap-32-accumulator.md",
+      "sources": [
+        "Miner/mathematics/exact-integer-arithmetic/overlap-32-accumulator.md",
+        "Miner/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md",
+        "Miner/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md"
+      ],
+      "title": "Sharp length limits for a two-register 32/32-bit split accumulator",
+      "zh": "32/32 位分割两寄存器累加的精确长度上界",
+      "question": "Sharp length limits for a two-register 32/32-bit split accumulator",
+      "answer": "For signed 64-bit summands split as q·2^32+r, a signed Q limb and unsigned R limb hold up to 2^32 terms; a length-2^32+1 counterexample overflows this representation.",
+      "summary_zh": "32/32 拆分累加器最多统一保证 2^32 项；单边无符号偏移、15 位配对乘法另有各自的界。",
+      "scope": "This is sharp for these limb widths and signedness, not a universal accumulation limit. Reconstruction requires wider arithmetic.",
+      "check": "For sharpness repeat −2^63+1 exactly 2^32+1 times symbolically, compare the exact high limb with its signed range, and inspect the offset and packed-product examples separately.",
+      "reading_notes": {
+        "Miner/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md": "A one-sided unsigned offset recovers an exact dot by subtracting the offset times the shared row sum. The low product can exceed signed-64 range even when it fits unsigned.",
+        "Miner/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md": "Two 15-bit signed products can be packed into one low 64-bit multiplication using separate coefficient lanes; the no-cross-digit-carry bounds justify the extraction."
+      }
+    },
+    "signed-winograd-block-length": {
+      "topic": "exact-integer-arithmetic",
+      "primary": "Miner/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md",
+      "sources": [
+        "Miner/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md",
+        "Miner/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md"
+      ],
+      "title": "Sharp signed-64 block length for split spatial Winograd products",
+      "zh": "空间 Winograd 25 位分割的 14 项锐界与 15 通道反例",
+      "question": "Sharp signed-64 block length for split spatial Winograd products",
+      "answer": "Under the specified scaling and 25-bit split, the high-product bound H satisfies 14H<2^63<15H. Fourteen terms fit uniformly, while the documented sharpness construction defeats a 15-term signed-64 block.",
+      "summary_zh": "指定 Winograd 变换的输入界与拆位规则下，统一安全的块长是 14，而不是 15。",
+      "scope": "Do not transfer the bound to other scales or signedness. Bias rescaling and final sign recovery have independent preconditions.",
+      "check": "Check the L1 transform bounds and the high- and low-limb products; replay the extremal aligned input at the fifteenth term.",
+      "reading_notes": {
+        "Miner/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md": "Rescaling by two binary exponents requires multiplying the bias numerator by four as well; boundary exponents 0/1 and the sign of zero cannot be silently discarded."
+      }
+    },
+    "maximal-strong-sidon-set-513": {
+      "topic": "additive-and-extremal-combinatorics",
+      "primary": "lean-math-lab/results/additive-combinatorics/maximal-sidon-513.md",
+      "sources": [
+        "lean-math-lab/results/additive-combinatorics/maximal-sidon-513.md"
+      ],
+      "title": "A certified 17-point maximal strong Sidon set in [1,513]",
+      "zh": "区间 [1,513] 上 17 点极大强 Sidon 集的有限证书",
+      "question": "Can 17 integers block every addition to a strong Sidon set up to 513?",
+      "answer": "A 17-integer set in [1,513] is a maximal strong Sidon set: allowing a repeated summand, unordered pair sums are unique and no unused integer can be added.",
+      "summary_zh": "闭区间 [1,513] 中有 17 元极大强 Sidon 集；极大指不可再加点，不是基数最大或最小。",
+      "scope": "Two independent 40,320-case sweeps are not a joint 40,320² search. No infinite family, minimum cardinality or asymptotic constant follows.",
+      "check": "The pinned independent_p7.py builds the fixed witness. Test all sums including doubles and try each missing point; 314+314=455+173 explains the last exclusion."
+    },
+    "paired-sidon-lifts-and-holes": {
+      "topic": "additive-and-extremal-combinatorics",
+      "primary": "lean-math-lab/results/additive-combinatorics/paired-sidon-lift.md",
+      "sources": [
+        "lean-math-lab/results/additive-combinatorics/paired-sidon-lift.md",
+        "lean-math-lab/results/additive-combinatorics/random-singer-lift-holes.md",
+        "lean-math-lab/results/additive-combinatorics/small-maximal-sidon-conditional.md"
+      ],
+      "title": "When does a two-point integer lift preserve a strong Sidon set?",
+      "zh": "成对整数提升保持强 Sidon 性的充要条件",
+      "question": "When does a two-point integer lift preserve a strong Sidon set?",
+      "answer": "Starting from distinct modular strong Sidon bases, a two-layer integer lift preserves the strong Sidon property exactly when the chosen within-fiber gaps are pairwise distinct under the stated bounds.",
+      "summary_zh": "成对提升的间隔互异可以保证强 Sidon，但不能直接保证极大；随机种子还会留下可加点。",
+      "scope": "A completion size bound assumes few nonbase holes; a suitable seed for every large p has not been established. The random single-layer estimate uses independent uniform choices.",
+      "check": "Separate the same-residue and cross-residue pair sums; then inspect the random and conditional completion arguments under their own assumptions.",
+      "reading_notes": {
+        "lean-math-lab/results/additive-combinatorics/paired-sidon-lift.md": "With exactly two layers per base residue, distinct gaps characterize the strong Sidon property in this construction. They do not imply that no further point can be added.",
+        "lean-math-lab/results/additive-combinatorics/random-singer-lift-holes.md": "Independent random single-layer Singer lifts leave addable points under the stated distribution. Failure of this seed family does not exclude correlated or deliberately chosen seeds.",
+        "lean-math-lab/results/additive-combinatorics/small-maximal-sidon-conditional.md": "The small-completion estimate assumes at most Kp nonbase holes. Existence of suitably sparse seeds at all required scales remains open."
+      }
+    },
+    "common-large-prime-binomial-coefficients": {
+      "topic": "binomial-primes-and-intervals",
+      "primary": "lean-math-lab/results/arithmetic-combinatorics/binomial-index-coverage.md",
+      "sources": [
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-index-coverage.md",
+        "lean-math-lab/results/arithmetic-combinatorics/asymmetric-pade-height.md",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-coprime-cofactors.md",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-finite-height.md",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-slope-four.md",
+        "lean-math-lab/results/arithmetic-combinatorics/bounded-rows-to-seven-indices.md",
+        "lean-math-lab/results/arithmetic-combinatorics/smooth-window-simultaneous-prime.md",
+        "lean-math-lab/results/proof-engineering/portable-binomial-replay.md"
+      ],
+      "title": "Common large binomial primes: complete index ranges",
+      "zh": "公共大素因子：哪些指标对全部合法 n,j 已验收",
+      "question": "When do two binomial coefficients in the same row share a large prime divisor?",
+      "answer": "For 1≤i<j≤floor(n/2), the archived acceptance chain supplies a common prime p≥i dividing both binomial coefficients for i in {1,2,11,29} or [35,30000], for every legal n,j at each such i.",
+      "summary_zh": "同一素数需同时整除两个二项式系数。整指标范围不是 [1,30000]；高度截断、纸证和重新打包验收要分开。",
+      "scope": "This does not settle all indices. Separate paper-supported indices are not automatically part of that kernel-accepted set. The portable package independently completed all five stages only for {1,2}.",
+      "check": "Use the pinned acceptance records to distinguish a whole index from a bound on n−i, a single slope or a smooth-row hypothesis. Inspect each source’s proof status before combining coverage.",
+      "reading_notes": {
+        "lean-math-lab/results/arithmetic-combinatorics/asymmetric-pade-height.md": "Absolute height estimates from Padé constraints are not exhaustive exclusions below those heights. Keep the affected indices and checked coverage separate.",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-coprime-cofactors.md": "Coprime cofactors in two nearby prime-power representations supply a sufficient criterion with strict size and prime assumptions. Not all rows admit those representations.",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-finite-height.md": "A separate high-index statement requires i≥4883 and n−i<122568684. It does not extend the collection of indices solved for every height.",
+        "lean-math-lab/results/arithmetic-combinatorics/binomial-slope-four.md": "The n=4j family uses external results and exact certificates in the cited paper argument. Its conclusion is not a Lean statement for arbitrary slopes.",
+        "lean-math-lab/results/arithmetic-combinatorics/bounded-rows-to-seven-indices.md": "Seven whole-index results (17,23,26,27,30,32,33) have separate computational-paper evidence. They are not automatically part of the kernel-accepted collection.",
+        "lean-math-lab/results/arithmetic-combinatorics/smooth-window-simultaneous-prime.md": "In the smooth four-term window the same prime works for the indicated lower indices at fixed n,j; it need not be uniform across all j.",
+        "lean-math-lab/results/proof-engineering/portable-binomial-replay.md": "In the portable repackage only the {1,2} leaf cleared all five acceptance stages. Failure to replay another package neither proves it false nor validates it using the earlier receipt."
+      }
+    },
+    "chebyshev-prime-power-increments": {
+      "topic": "binomial-primes-and-intervals",
+      "primary": "lean-math-lab/results/prime-distribution/local-chebyshev-prime-powers.md",
+      "sources": [
+        "lean-math-lab/results/prime-distribution/local-chebyshev-prime-powers.md",
+        "lean-math-lab/results/prime-distribution/certified-short-prime-interval.md",
+        "lean-math-lab/results/prime-distribution/conditional-chebyshev-to-binomial.md"
+      ],
+      "title": "Local growth of ψ−θ from higher prime powers",
+      "zh": "短区间内 ψ−θ 的素数幂增量上界",
+      "question": "Local growth of ψ−θ from higher prime powers",
+      "answer": "The archived bound on growth of ψ−θ controls contributions of higher prime powers. A finite prime-gap certificate covers 10,000,000≤y<122,568,684; neither supplies the missing unbounded ψ estimate for the conditional high-index binomial route.",
+      "summary_zh": "有界素数链、ψ−θ 的界与无界 ψ 差分预算是三个不同输入。",
+      "scope": "The prime certificate has a strict right endpoint. The conditional route does not extend unconditional complete binomial index coverage.",
+      "check": "Separate primes from their higher powers; check the asserted argument ranges and the explicit missing hypotheses in the consumer theorem.",
+      "reading_notes": {
+        "lean-math-lab/results/prime-distribution/certified-short-prime-interval.md": "The certified interval guarantees a prime strictly above every integer y in [10000000,122568684) with relative gap ≤1/4095. It is an exact finite statement, not a sampled heuristic.",
+        "lean-math-lab/results/prime-distribution/conditional-chebyshev-to-binomial.md": "The high-index deduction consumes both a genuine unbounded ψ estimate and the corresponding finite bridge. A proof of the implication does not deliver the missing inputs."
+      }
+    },
+    "equal-lcm-disjoint-intervals": {
+      "topic": "binomial-primes-and-intervals",
+      "primary": "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-difference-window.md",
+      "sources": [
+        "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-difference-window.md",
+        "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md",
+        "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-small-height.md",
+        "lean-math-lab/results/arithmetic-combinatorics/prime-power-anchors-and-span.md"
+      ],
+      "title": "An equal interval LCM divides a short difference-window LCM",
+      "zh": "等长不交区间的公共最小公倍数整除差值窗 LCM",
+      "question": "An equal interval LCM divides a short difference-window LCM",
+      "answer": "Two disjoint equal-length consecutive integer intervals with the same LCM would have that LCM divide the LCM of the difference window [m−n+1−k,m−n+k−1]. A separate bounded certificate excludes collisions for m<89693.",
+      "summary_zh": "两段等长不交整数区间若最小公倍数相同，必满足差值窗口整除条件；有限高度排除不是无界结论。",
+      "scope": "The divisor test is necessary, not sufficient; some infinite-region exclusions assume an external short-prime input.",
+      "check": "Check k>0 and n+k≤m, then test the exact endpoints of the difference window. Use the bounded and conditional results only in their stated regimes.",
+      "reading_notes": {
+        "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md": "Two infinite noncollision regions use a short-prime assertion as an explicit input. A conditional Lean proof does not supply an unconditional short-prime theorem.",
+        "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-small-height.md": "The independent bounded result excludes equal LCMs for k>0, n+k≤m<89693. The right endpoint is strict.",
+        "lean-math-lab/results/arithmetic-combinatorics/prime-power-anchors-and-span.md": "The anchor/span obstruction is sufficient to rule out a collision. A window that fails the hypothesis is not an example of equal LCMs."
+      }
+    },
+    "consecutive-products-in-ratio-four": {
+      "topic": "binomial-primes-and-intervals",
+      "primary": "lean-math-lab/results/arithmetic-combinatorics/fixed-gap-consecutive-products.md",
+      "sources": [
+        "lean-math-lab/results/arithmetic-combinatorics/fixed-gap-consecutive-products.md",
+        "lean-math-lab/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md",
+        "lean-math-lab/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md"
+      ],
+      "title": "A fixed excess gap leaves finitely many ratio-four product triples",
+      "zh": "连续乘积比为四时，固定额外间隙只剩有限三元组",
+      "question": "A fixed excess gap leaves finitely many ratio-four product triples",
+      "answer": "Write Pₖ(n)=(n+1)…(n+k). With k≥2, n+k≤m and Pₖ(m)=4Pₖ(n), a fixed excess gap h=m−n−k gives only finitely many solutions and h must be at least 8.",
+      "summary_zh": "两个连续乘积相差四倍时，固定超额间隔仅有有限解；不是统一排除所有间隔。",
+      "scope": "The reflected-sum obstruction and two-prime cofactor theorem have different hypotheses and different evidence status; the latter is a paper argument not independently replayed.",
+      "check": "Fix h before using the finiteness argument. For the prime-power exclusion check the shape of S=m+n+k+1 in the archived Lean artifact.",
+      "reading_notes": {
+        "lean-math-lab/results/arithmetic-combinatorics/reflected-sum-twice-prime-power.md": "For the stated ratio-four equation, the reflected sum m+n+k+1 cannot have the shape 2pᵃ. This does not eliminate other shapes of the sum.",
+        "lean-math-lab/results/arithmetic-combinatorics/two-prime-cofactor-finiteness.md": "With the two selected primes fixed and a remaining cofactor controlled polynomially in k, the cited paper gives subfamily finiteness. No unrestricted finiteness or independent replay is asserted."
+      }
+    },
+    "pade-projective-factor-bound": {
+      "topic": "binomial-primes-and-intervals",
+      "primary": "lean-math-lab/results/arithmetic-combinatorics/projective-directions-degree-bound.md",
+      "sources": [
+        "lean-math-lab/results/arithmetic-combinatorics/projective-directions-degree-bound.md"
+      ],
+      "title": "A projective-direction check bounds high-degree factors in a fixed interpolation system",
+      "zh": "固定插值源空间中的高次不可约因子数上界",
+      "question": "A projective-direction check bounds high-degree factors in a fixed interpolation system",
+      "answer": "For a polynomial satisfying one fixed 21-condition Hasse interpolation system, the number of rational irreducible factors of X-degree at least three, counted with multiplicity, is at most six under the recorded degree bounds.",
+      "summary_zh": "模 11 的有限方向计数约束特定插值源的高次因子数；不是一般因式分解算法。",
+      "scope": "Assumes X-degree≤110 and weighted degree≤305 plus the specified source equations. The result neither counts all nonvertical factors nor closes the binomial problem.",
+      "check": "Compare the 177,156 normalized projective directions to the factor-degree lemma and the exact source equations. Do not extrapolate a sample count to all rational polynomials."
+    },
+    "sparse-halves-clebsch-blowups": {
+      "topic": "additive-and-extremal-combinatorics",
+      "primary": "lean-math-lab/results/extremal-graph-theory/clebsch-half-gram.md",
+      "sources": [
+        "lean-math-lab/results/extremal-graph-theory/clebsch-half-gram.md",
+        "lean-math-lab/results/extremal-graph-theory/triangle-free-half-density.md",
+        "lean-math-lab/results/extremal-graph-theory/whole-neighborhood-barrier.md"
+      ],
+      "title": "An integer Gram certificate for the sparsest Clebsch half",
+      "zh": "Clebsch 图最稀疏半集的整数 Gram 证书",
+      "question": "An integer Gram certificate for the sparsest Clebsch half",
+      "answer": "The sparsest eight vertices of the 16-vertex Clebsch graph induce four edges. In its uniform independent t-blowup the optimum is exactly 4t²; forcing a whole neighborhood costs at least 6t².",
+      "summary_zh": "Clebsch 图的稀疏半集可由整数 Gram 证书定值；强行保留整邻域则损失。",
+      "scope": "A theorem on this graph family does not settle the 1/50 conjecture for all triangle-free graphs. The general bound in the companion paper remains above 1/50.",
+      "check": "Check the integer identity MᵀM=8M with M=2A+6I−J and a half attaining equality. In the blowup use cluster occupancies, not an extrapolation from enumerated t.",
+      "reading_notes": {
+        "lean-math-lab/results/extremal-graph-theory/triangle-free-half-density.md": "The explicit general triangle-free bound is about 0.0263662 N², above N²/50. Do not extrapolate the Clebsch half optimum to arbitrary graphs.",
+        "lean-math-lab/results/extremal-graph-theory/whole-neighborhood-barrier.md": "In the same blowups, every full-neighborhood template already incurs at least 6t² edges. This refutes the restriction on the template, not the sparse-half target."
+      }
+    },
+    "hypercomb-recurrence-boundary": {
+      "topic": "series-and-density",
+      "primary": "lean-math-lab/results/enumerative-combinatorics/continuant-boundary-correction.md",
+      "sources": [
+        "lean-math-lab/results/enumerative-combinatorics/continuant-boundary-correction.md",
+        "lean-math-lab/results/enumerative-combinatorics/recurrence-factorization-error.md",
+        "lean-math-lab/results/enumerative-combinatorics/sector-route-to-unimodality.md"
+      ],
+      "title": "A boundary correction for the hypercomb continuant",
+      "zh": "超梳递推的边界修正与连续子式闭式",
+      "question": "A boundary correction for the hypercomb continuant",
+      "answer": "A continuant identity accounts for the initial terms of the hypercomb recurrence. An older proposed factorization differs by b²z₀; this invalidates that algebraic step, not the conjectured unimodality.",
+      "summary_zh": "超梳递推的边界项可精确核对；整个根扇区与单峰性证明链仍有未形式化部分。",
+      "scope": "Separate the exact ring identities from the proposed root-sector argument. The Galvin–Sharpe v5 recurrence is distinct from earlier withdrawn reasoning.",
+      "check": "Expand both expressions symbolically, check the two base terms, then test their recurrence. For unimodality, follow the candidate dependencies independently.",
+      "reading_notes": {
+        "lean-math-lab/results/enumerative-combinatorics/recurrence-factorization-error.md": "Expanding the two proposed expressions gives a difference b²z₀. This counterexample to an identity is not a counterexample to hypercomb unimodality.",
+        "lean-math-lab/results/enumerative-combinatorics/sector-route-to-unimodality.md": "Local algebra and positivity have checks; the hypergraph interpretation, root continuity and convolution are not an end-to-end Lean proof. Preserve the candidate status."
+      }
+    },
+    "paired-index-matrix-determinant": {
+      "topic": "series-and-density",
+      "primary": "lean-math-lab/results/linear-algebra/paired-index-determinant.md",
+      "sources": [
+        "lean-math-lab/results/linear-algebra/paired-index-determinant.md"
+      ],
+      "title": "Determinant of the A071999 paired-index matrix",
+      "zh": "用配对分块求 A071999 整数矩阵的行列式",
+      "question": "Determinant of the A071999 paired-index matrix",
+      "answer": "With diagonal entries one, the sparse A071999 matrix breaks into paired 2×2 blocks and singleton indices. Its determinant is the product of 1−h(n−h) over 1≤h≤floor((n−1)/2).",
+      "summary_zh": "配对分块给出 A071999 的已知行列式恒等式；包括 n=0 的空积。",
+      "scope": "The matrix is indexed from zero and the diagonal entry takes precedence; this is an existing identity formalized in a library module, not a new universal determinant formula.",
+      "check": "Construct the pairs i+j+2=n, collect the nontrivial 2×2 blocks, and compare the finite product with the pinned Lean library statement."
+    },
+    "logarithmic-density-forbidden-residues": {
+      "topic": "series-and-density",
+      "primary": "lean-math-lab/results/logarithmic-density/finite-integer-centers.md",
+      "sources": [
+        "lean-math-lab/results/logarithmic-density/finite-integer-centers.md",
+        "lean-math-lab/results/logarithmic-density/finite-harmonic-majorant.md",
+        "lean-math-lab/results/logarithmic-density/finite-modulus-budget.md",
+        "lean-math-lab/results/logarithmic-density/first-kill-tower.md",
+        "lean-math-lab/results/logarithmic-density/head-excess-extraction.md",
+        "lean-math-lab/results/logarithmic-density/zero-centering-harmonic-counterexample.md"
+      ],
+      "title": "Logarithmic density for forbidden residues with finitely many centers",
+      "zh": "有限个整数中心保证剩余集的对数密度存在",
+      "question": "Logarithmic density for forbidden residues with finitely many centers",
+      "answer": "For rows with distinct increasing moduli, one forbidden residue active from its modulus onward, a fixed finite set of integer centers suffices for logarithmic density of the survivors to exist.",
+      "summary_zh": "有限个整数中心时剩余集的对数密度存在；去掉这一前提的全称问题仍未解。",
+      "scope": "A finite harmonic counterexample to zero-centering need not disprove the proposed finite majorant, much less construct an infinite oscillating system.",
+      "check": "At cutoff 24 compare classes (2,0),(3,0),(5,2) with their zero-centered version: the difference is 1/7+1/17−1/5=1/595 despite equal periodic density. Then inspect the distinct finite-center theorem.",
+      "reading_notes": {
+        "lean-math-lab/results/logarithmic-density/finite-harmonic-majorant.md": "The proposed uniform finite-harmonic inequality would suffice for the infinite question, but has not been proved. A related modulus-budget inequality has a different left side.",
+        "lean-math-lab/results/logarithmic-density/finite-modulus-budget.md": "For distinct finite moduli ≤M with one residue per modulus, the sum of reciprocals is at most the periodic union density times H_M. This does not bound every activated truncation directly.",
+        "lean-math-lab/results/logarithmic-density/first-kill-tower.md": "A tower obstructs charging first deletions by final density alone; it is not an infinite counterexample to existence of logarithmic density.",
+        "lean-math-lab/results/logarithmic-density/head-excess-extraction.md": "Strict limsup excess over the limit for finite heads would permit extraction of an oscillating subsystem; the antecedent has not been exhibited.",
+        "lean-math-lab/results/logarithmic-density/zero-centering-harmonic-counterexample.md": "Equal periodic densities (11/15) coexist with a difference of 1/595 at the finite cutoff 24. What fails is local maximization by zero-centering."
+      }
+    },
+    "static-bss-versus-peak-resident-memory": {
+      "topic": "benchmark-evidence",
+      "primary": "combinatorics-and-discrete-optimization/engineering/performance-engineering/static-footprint-versus-peak-rss.md",
+      "sources": [
+        "combinatorics-and-discrete-optimization/engineering/performance-engineering/static-footprint-versus-peak-rss.md"
+      ],
+      "title": "A smaller static workspace does not guarantee lower peak resident memory",
+      "zh": "静态工作区缩小，不等于进程峰值内存下降",
+      "question": "Can shrinking an ELF BSS segment predict lower peak RSS?",
+      "answer": "Overlaying two workspaces with disjoint lifetimes removed 8,323,072 bytes of BSS. Yet the peak resident set differences had opposite signs in the ordinary run and the fixed-work diagnostic.",
+      "summary_zh": "复用不同阶段的存储，静态 BSS 确实减少了约 8.3 MB；普通运行与固定工作量诊断的 RSS 差值方向相反。",
+      "scope": "An ELF segment and pages actually resident in a process measure different things. The static saving is established; a stable runtime saving of that size is not.",
+      "check": "Compare the reported 55,897,600 and 47,574,528 BSS bytes. Then compare the two process-level measurement protocols on the same input; keep their disagreement visible.",
+      "reading_notes": {
+        "combinatorics-and-discrete-optimization/engineering/performance-engineering/static-footprint-versus-peak-rss.md": "Overlaying buffers reduced ELF .bss by 8,323,072 bytes. That fact is a static footprint measurement, not a guaranteed decrease of the same size in peak resident memory."
+      }
+    }
+  },
+  "index_only": {
+    "combinatorics-and-discrete-optimization/mathematics/formal/README.md": {
+      "topic": "benchmark-evidence",
+      "reason": "Index only: project map of preserved Lean proof modules, not an independent theorem."
+    },
+    "combinatorics-and-discrete-optimization/mathematics/model-and-notation.md": {
+      "topic": "permutation-geometry",
+      "reason": "Index only: notation and definitions inherited by ordering results, not a new result."
+    }
+  }
+}

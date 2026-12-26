@@ -1,0 +1,137 @@
+{
+  "id": "pencil-arrangement-complements",
+  "topic": "algebra-and-topology",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/algebra-and-topology/",
+  "title": "Wedge versus product in fixed complements",
+  "title_zh": "补空间的楔和型与乘积型",
+  "question": "Wedge versus product in fixed complements",
+  "answer": "For the two named pencils deleted from the positive-metric space, the complement in one net has the homotopy type of a wedge of two 991-spheres, and in the other a product.",
+  "summary_zh": "两个固定铅笔网的补空间一个是球面的楔和、另一个是球面乘积。",
+  "status": "Mathematical note",
+  "scope": "Deleting the union of the minima is not deleting their intersection. Both conclusions depend on the two explicit nets and their rank strata.",
+  "verification": "Use the two indicated pencil parameters −1 and +1; compare transverse intersections, linking data and the role of the chosen directions.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/wedge-versus-product-complements.md",
+      "title": "Wedge versus product in fixed complements",
+      "zh": "补空间的楔和型与乘积型",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/wedge-versus-product-complements.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-sum-difference-wedge-product.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-direction-whitehead-model.md",
+      "title": "A Whitehead model for finite direction complements",
+      "zh": "有限方向族补空间的 Whitehead 模型",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/finite-direction-whitehead-model.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-finite-direction-whitehead-model.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/cross-ratio-and-simultaneous-minima.md",
+      "title": "Cross-ratios and simultaneous pencil minima",
+      "zh": "交比与过点线性系的同时极小化",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/cross-ratio-and-simultaneous-minima.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-two-minima-crossratio.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-exceptions-for-each-inner-product.md",
+      "title": "Exceptional branches for a fixed positive definite metric",
+      "zh": "正定内积的例外分支有限性",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/finite-exceptions-for-each-inner-product.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-every-metric-finite-exceptions.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/incompatible-pencil-minima.md",
+      "title": "Incompatible minima of a pair of pencils",
+      "zh": "两个线性系的极小值为何不相容",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/incompatible-pencil-minima.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-mixed-minima-impossible.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/linking-classes-on-rank-strata.md",
+      "title": "Linking classes on rank strata",
+      "zh": "秩分层上的环绕类",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/linking-classes-on-rank-strata.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-through-strata-linking.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/recovering-real-ramification.md",
+      "title": "Recovering real ramification from an incidence relation",
+      "zh": "由关联关系恢复实分歧点",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/recovering-real-ramification.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-real-ramification-from-one-relation.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/critical-complement-and-spherical-classes.md",
+      "title": "Spherical classes in the critical complement",
+      "zh": "临界补空间中可由球面表示的同调类",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/arrangement-topology/critical-complement-and-spherical-classes.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/net-critical-complement-wedge.zh.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/real-gonality-fixed-zeta-curves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-direction-whitehead-model.md": "The Whitehead model studies the complement of the union of minimum loci for a finite set of directions in one of two fixed nets. An infinite direction set changes the problem.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/cross-ratio-and-simultaneous-minima.md": "Taking the minimum Lie dimension separately for two pencil directions does not supply one metric that realizes both. The cross-ratio criterion imposes a shared positive metric.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/finite-exceptions-for-each-inner-product.md": "The exceptional-branch estimate fixes the metric first. Its bound 58,261 is an upper bound, not a measured number of exceptions or an asserted equality case.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/incompatible-pencil-minima.md": "In the specified nets, a metric attaining the individual minimum of a pencil avoiding F cannot also attain the individual minimum for any pencil through F.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/linking-classes-on-rank-strata.md": "For the fixed single-pencil complements the first nonzero homotopy degrees can be 3 and 124247. Genericity of good metrics alone does not give the complement’s topology.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/recovering-real-ramification.md": "Make a graph by asking which pairs of through-point pencils attain the minimum together. Its unique finite component is K26 in net 01 and K18 in net 03.",
+    "combinatorics-and-discrete-optimization/mathematics/arrangement-topology/critical-complement-and-spherical-classes.md": "Deleting just the critical directions gives a distinct complement from deleting a prescribed pair. Consult the full integral homotopy claim rather than treating equal homology as equivalence."
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "nested-window-barriers",
+  "topic": "optimization-and-reconfiguration",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/",
+  "title": "Barriers in nested position windows",
+  "title_zh": "嵌套区间窗与路径上的必经障碍",
+  "question": "Barriers in nested position windows",
+  "answer": "In fixed nested-window constructions, detours can still be forced below endpoint value. In a separate panel of 433 endpoint pairs, 212 had a barrier and one seam certified its depth in 164 of the 212.",
+  "summary_zh": "构造中的必经低谷与 433 对端点的回顾性接缝统计，是两种不同的证据。",
+  "status": "Mathematical note",
+  "scope": "A certificate on a fixed-slot subspace need not survive new slots or a changed budget. The panel is not a prevalence estimate for unseen inputs.",
+  "verification": "Pin the paths and threshold first; compare the full-domain construction, fixed-slot certificates and counterfactuals in the respective sources.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/nested-window-transition-barriers.md",
+      "title": "Barriers in nested position windows",
+      "zh": "嵌套区间窗与路径上的必经障碍",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/nested-window-transition-barriers.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/nested-barriers.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://doi.org/10.1016/j.jda.2005.06.004",
+        "https://www.stat.berkeley.edu/~mossel/publications/mix_ising.pdf",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/Barrier.lean",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/seam-amplitude/tree/RESULT.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/ternary.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/ternary.json"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/integer-path-interpolation.md",
+      "title": "Continuous interpolation versus integer paths",
+      "zh": "端点之间的连续插值与逐位整数路径",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/integer-path-interpolation.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/interpolation.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/geometry-review/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/energy-barriers-beyond-fixed-slots.md",
+      "title": "Energy barriers beyond a fixed-slot subspace",
+      "zh": "从固定槽位放宽到完整可行域后，屏障还在吗？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/energy-barriers-beyond-fixed-slots.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/full-domain-barriers.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/window-rigidity/extended/margins.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/window-rigidity/extended/PIVOT-PREDICTIONS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/certificates.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/window-rigidity/extended/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/budget-constrained-peak-separation.md",
+      "title": "Hard budgets and peak separation",
+      "zh": "硬预算可以加倍峰间必付的接缝数",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/budget-constrained-peak-separation.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/nested-budget.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/comb-8.in",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/comb-10.in",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/fixtures.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/dense.in",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/anchor-434.in",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/anchor.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/chain.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/nested-budget/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/reconfiguration/fixed-slot-seam-certificates.md",
+      "title": "Seam certificates in a fixed-slot space",
+      "zh": "单条接缝能否认证全域路径低谷？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/reconfiguration/fixed-slot-seam-certificates.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/slot-barriers.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/PREDICTIONS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/observed.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/valleys.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/certificates.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/crosscheck/five.in",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/crosscheck/HP-PREDICTIONS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/crosscheck/holdout.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/joint.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/other-family/PLAN.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/selection/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/other-family/conditional.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/other-family/calibration.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/local-projections/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/strict-peaks-and-collective-block-moves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/reconfiguration/integer-path-interpolation.md": "A continuous interpolation certificate does not itself produce a path of feasible integer orders: discrete component size and boundary losses require separate estimates.",
+    "combinatorics-and-discrete-optimization/mathematics/reconfiguration/energy-barriers-beyond-fixed-slots.md": "A seam certificate found within a fixed slot family may or may not remain valid outside it. Averaged histograms do not determine the attainable path minimum.",
+    "combinatorics-and-discrete-optimization/mathematics/reconfiguration/budget-constrained-peak-separation.md": "In the nested-window tree construction a hard budget can double the minimum number of bad seams simultaneously present. Counting seams is not measuring the depth of a score valley.",
+    "combinatorics-and-discrete-optimization/mathematics/reconfiguration/fixed-slot-seam-certificates.md": "Of 433 preselected pairs, 212 had a fixed-slot barrier. The study distinguishes proving that a drop must occur from certifying its exact depth."
+  }
+}

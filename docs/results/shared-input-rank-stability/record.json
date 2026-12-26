@@ -1,0 +1,80 @@
+{
+  "id": "shared-input-rank-stability",
+  "topic": "optimization-and-reconfiguration",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/",
+  "title": "Two-parameter winner stability",
+  "title_zh": "两个控制变量下，四角何时足以认证赢家？",
+  "question": "Two-parameter winner stability",
+  "answer": "For the fixed-menu positive-quality score and budget in the note, a single feasible winner shared by all four corners of the prescribed rectangle stays best throughout it.",
+  "summary_zh": "同一可行赢家若占据参数矩形四角，可在这套目标下控制内部；不同候选不能分别选最坏输入。",
+  "status": "Mathematical note",
+  "scope": "The hypotheses concern one shared input and the specific score. Neither nominal equality nor isolated one-field responses determines general joint sensitivity.",
+  "verification": "Mark the same winner at all four corners; inspect the archived missing-corner examples and joint perturbation counterexamples.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/two-parameter-winner-stability.md",
+      "title": "Two-parameter winner stability",
+      "zh": "两个控制变量下，四角何时足以认证赢家？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/two-parameter-winner-stability.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/budget-background-stability.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/records/bills.json.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/records/budget-background/stability-certificates.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/records/budget-background/reentrant-146-certificates.tar.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/records/budget-background/pure-curvature-certificates.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/shared-input-ranking-stability.md",
+      "title": "Ranking reversal under a shared input perturbation",
+      "zh": "共享扰动下的排名翻转半径",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/shared-input-ranking-stability.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/route-stability.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/scoring-dominance.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/PROTOCOL.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/spectrum.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/spectrum-audit.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/casebook.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/fixed.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/controlled-reconnection/landing-mechanisms/helm/evidence",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/exchange/README.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/local-projections/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/strict-peaks-and-collective-block-moves/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/shared-input-ranking-stability.md": "Separate perturbations of single fields do not reveal every interaction of simultaneous integer changes on the same input; independent worst cases cannot be added blindly."
+  }
+}

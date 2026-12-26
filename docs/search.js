@@ -1,22 +1,28 @@
 "use strict";
-const box = document.querySelector("#q");
-const group = document.querySelector("#field");
-const statusLine = document.querySelector("#count");
-const normalize = text => text.normalize("NFKC").toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const rows = Array.from(document.querySelectorAll(".records li"), node =>
-  ({node, field:node.dataset.field, content:normalize(node.innerText+" "+node.dataset.search)}));
-function filterRows() {
-  const terms = normalize(box.value).split(/\s+/);
-  let count = 0;
-  for (const row of rows) {
-    const keep = (!group.value || group.value === row.field) && terms.every(term => row.content.includes(term));
-    row.node.hidden = !keep;
-    if (keep) count++;
-  }
-  statusLine.textContent = count ? count+" / "+rows.length+" records · 条目" : "No matches · 请减少关键词或选择全部领域";
+// Progressive enhancement: every destination and every record is already in the HTML.
+(() => {
+const box = document.getElementById("q"), group = document.getElementById("field"),
+      status = document.getElementById("count"), list = document.querySelector(".records");
+const stop = new Set("a an and are as at be been by can could did do does down for from has have how i if in into is it its me my of on or than that the them they this to under what when where which while why will with without would".split(" "));
+const words = x => x.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim().split(/\s+/).filter(Boolean);
+const stem = w => w.length>4 && w.endsWith("ies") ? w.slice(0,-3)+"y" : w.length>3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0,-1) : w;
+const norm = x => words(x).map(stem);
+const rows=Array.from(list.children,(node,i)=>{
+ const title=node.querySelector("a"), strong=norm(title.textContent), all=norm(node.textContent+" "+node.dataset.search);
+ return {node,i,strong:new Set(strong),all:new Set(all),raw:all.join(" "),field:node.dataset.field};
+});
+function hits(row,word) {return row.all.has(word) || (/\p{Script=Han}/u.test(word) && row.raw.includes(word));}
+function update(){
+ const q=[...new Set(norm(box.value).filter(w=>!stop.has(w)))], idf=q.map(w=>Math.log(1+rows.length/(1+rows.filter(r=>hits(r,w)).length)));
+ let count=0;
+ const ranked=rows.map(r=>{
+  let n=0,score=0; q.forEach((w,i)=>{if(hits(r,w)){n++;score+=idf[i]*(r.strong.has(w)?3:1);}});
+  const visible=(!group.value||r.field===group.value) && (!q.length || n>=Math.max(q.length>1?2:1,Math.ceil(q.length*.60)));
+  r.node.hidden=!visible;if(visible)count++;return {r,score,n};
+ }).sort((a,b)=>b.n-a.n || b.score-a.score || a.r.i-b.r.i);
+ const frag=document.createDocumentFragment();ranked.forEach(v=>frag.append(v.r.node));list.append(frag);
+ status.textContent=count+" / "+rows.length+" entries"+(count?" · 条目":" · No matching entry; try a shorter phrase / 无匹配");
 }
-box.addEventListener("input",filterRows);
-group.addEventListener("change",filterRows);
-box.value = new URLSearchParams(location.search).get("q") || "";
-filterRows();
+box.addEventListener("input",update);group.addEventListener("change",update);
+box.value=new URLSearchParams(location.search).get("q")||"";update();
+})();

@@ -1,0 +1,153 @@
+{
+  "id": "binary32-boundaries-and-rounding-cells",
+  "topic": "floating-point-and-kernels",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/floating-point-and-kernels/",
+  "title": "Exact quotient rounding cells at power-of-two boundaries",
+  "title_zh": "二次幂目标的精确有理舍入 cell：half / quarter 守卫",
+  "question": "Exact quotient rounding cells at power-of-two boundaries",
+  "answer": "Immediately below an ordinary normal power of two, the neighbor spacing is finer than immediately above it. In the quotient test the lower-side guard can be 4g≤D where the upper-side guard uses 2g≤D.",
+  "summary_zh": "二次幂两侧舍入格不对称；最小正规数的边界还需单独处理。",
+  "status": "Counterexample",
+  "scope": "The formulas assume the specified integer quotient representation, full-width gap and ties-to-even. Other rules, subnormal boundaries, NaNs and word overflow must not silently pass.",
+  "verification": "Use exact ordered integers on both sides of the proposed target. Inspect the low-side and minimum-normal cases before replacing division or rounding tests.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/certified-numerics/rounding-cells-power-boundaries.md",
+      "title": "Exact quotient rounding cells at power-of-two boundaries",
+      "zh": "二次幂目标的精确有理舍入 cell：half / quarter 守卫",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/rounding-cells-power-boundaries.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/development-scalar/quotient-boundary/GAP-BOUNDARY.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/development-scalar/quotient-boundary/gap-boundary-model.py",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/development-scalar/quotient-boundary/gap-boundary-model.json"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md",
+      "title": "Rounding carry as exact exponent packing addition",
+      "zh": "正规数乘法舍入进位可由指数打包加法表达",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round6h-20261027T211247Z/research/wordcarry-review/PAPER-PROOF.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/floating-point/bounded-product-rounding.md",
+      "title": "Bounded integer products and exact binary32 rounding shortcuts",
+      "zh": "24×24 位乘积边界与精确舍入捷径",
+      "status": "Historical formal proof and scoped partial results",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/bounded-product-rounding.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round40m-20261028T142626Z/development-math/NEXT-MUL-INTERFACE.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L38",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L54",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L56",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L13",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r6-web-lowguards/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r6-normal-mul-proof1/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r23-dev-outline-public1/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round40m-20261028T142626Z/development-probe2-accepted.json"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/floating-point/exact-dyadic-decode.md",
+      "title": "Exact dyadic decoding of binary32 normal words",
+      "zh": "正规数二进制精确解码与机字往返",
+      "status": "Historical formal proof and scoped partial results",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/exact-dyadic-decode.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/materials/20261022/R2-W03/FloatLib-R2-W03/analysis/MATH_AUDIT.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L40",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L49",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L114",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L115",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L134",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L15",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L16",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d2-checked-floatarray/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d2-checked-floatarray/manifest.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/materials/20261022/R2-W03/FloatLib-R2-W03/R2-W03-report.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/materials/20261022/R2-W04/R2-W04/R2-W04.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r17-dev-u32-roundtrip-repair2/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r17-dev-u64-roundtrip-repair1/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r17-dev-u64-lowering1/Kernel.lean"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/floating-point/exponent-gap-absorption.md",
+      "title": "When exponent separation absorbs a smaller float addend",
+      "zh": "正规浮点加法指数差吸收条件",
+      "status": "Historical formal proof and scoped partial results",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/exponent-gap-absorption.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/deepseek-20261025/word-add-boundary-check.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L58",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L18",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r6-web-absorption26-proof2/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/deepseek-20261025/SUMMARY.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/floating-point/finite-and-nonnan-word-guards.md",
+      "title": "Exact bit-field guards for finite and non-NaN binary32 values",
+      "zh": "binary32 有限性、非 NaN 与原字守卫",
+      "status": "Historical formal proof and scoped partial results",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/floating-point/finite-and-nonnan-word-guards.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L35",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L39",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L52",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L53",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L117",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md#L127",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d6-bits-proof2/Kernel.lean",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-r6-normal-add-proof1/Kernel.lean"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/ordered-float-nan-and-parity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/vectorizing-independent-dot-products/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/mathematics/exact-integer-arithmetic/normal-mul-exponent-carry.md": "For bounded normal significands and the stated exponent range a rounding carry can be absorbed in exponent packing. This is not an identity for arbitrary bit patterns.",
+    "Miner/mathematics/floating-point/bounded-product-rounding.md": "A pair of 24-bit significands has fewer than 48 product bits. Replacing a leading-bit search with one comparison requires the normal-product range, not just any 48-bit input.",
+    "Miner/mathematics/floating-point/exact-dyadic-decode.md": "The signed integer significand times a power of two represents a normal binary32 word exactly. Exponent-zero and exponent-all-ones patterns require different handling.",
+    "Miner/mathematics/floating-point/exponent-gap-absorption.md": "A 26-exponent gap suffices in the bounded, guarded adder described. Opposite-sign subtraction at a power-of-two boundary and exceptional words require the original conditions.",
+    "Miner/mathematics/floating-point/finite-and-nonnan-word-guards.md": "In the specified unsigned predicate, subtracting one from zero wraps. It selects both signed zeros as well as a stated normal exponent range; non-NaN is not finite."
+  }
+}

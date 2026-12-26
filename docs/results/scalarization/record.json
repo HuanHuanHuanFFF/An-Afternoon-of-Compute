@@ -1,0 +1,149 @@
+{
+  "id": "scalarization",
+  "topic": "optimization-and-reconfiguration",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/",
+  "title": "Supported points and the worst loss of scalarization",
+  "title_zh": "正线性标量化会遗漏多少最优值？",
+  "question": "Can linear scalarization miss unsupported efficient solutions even when every tie is retained?",
+  "answer": "Even retaining all tied positive weighted-sum winners misses a nonlinear optimum. The sharp loss is 8.213927409252… raw units in one bounded model, not a universal scalarization constant.",
+  "summary_zh": "即使保留全部正线性权重的并列获胜者，也可能漏掉非线性目标最优解。8.213927… 仅属于此模型。",
+  "status": "Mathematical note",
+  "scope": "Distinguish the full continuum of prices from a finite grid and from prices tangent to a particular reference.",
+  "verification": "Use the bounded construction and the upper bound in the primary note; consult the grid and tangent papers only for their different price contracts.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md",
+      "title": "Supported points and the worst loss of scalarization",
+      "zh": "正线性标量化会遗漏多少最优值？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/supported-points-and-worst-case-loss.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/price-loss.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/upper.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/attain.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/extreme-audit/equality/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/transfer/two-support/README.md",
+        "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1570-15.pdf",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/bounds.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/TAIL.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/tail-check/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/physical/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/physical/staircase.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/INVERSE.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/inverse-check/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/inverse-check/MENUS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/cut-law/transfer/THEOREM.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/panel-identification/transfer/general/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/angular/contact-edge/FRONTIER.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/angular/contact-edge/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/transfer/FRONTIER.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/ratio-gap/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/inverse-check/universal/low-cut/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/few/native/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/sparse/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/endpoints/four/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/price-rank/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/ratio-gap/ATTAIN.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/fan/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/transfer/two-support/axes/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/transfer/two-support/axes/EXTREMES.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/alternates/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/reserve/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/reserve/ALL.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/perturbation/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/cone/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/height/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/height/MARGIN.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/cone/precision/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/discrete-net/window/cone/precision/readback/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/bounds.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/certificate.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/PLAN.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md",
+      "title": "Finite-price grids and oscillating asymptotics",
+      "zh": "有限价格网格的指数收敛与振荡前因子",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/finite-prices.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/phase-review/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/phase-review/NEXT.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/WAVE.md",
+        "https://link.springer.com/article/10.1007/s00224-021-10066-5"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/tangent-price-loss.md",
+      "title": "Loss under tangent scalarization",
+      "zh": "以固定参考点作切线定价，一次比较能损失多少？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/multiobjective-optimization/tangent-price-loss.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/parent-prices.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/score-audit.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/tangent-1.in.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/tangent-1000.in.gz",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/tangent.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/tangent.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/records/SCOPE.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/CHAIN.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/PLAN.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/parents.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/parents.py"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/local-projections/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/synchronized-moves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/nested-window-barriers/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/strict-peaks-and-collective-block-moves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/shared-input-rank-stability/"
+  ],
+  "papers": [
+    {
+      "title": "The Power of the Weighted Sum Scalarization for Approximating Multiobjective Optimization Problems",
+      "authors": "Cristina Bazgan, Stefan Ruzika, Clemens Thielen and Daniel Vanderpooten",
+      "url": "https://arxiv.org/abs/1908.01181",
+      "relation": "Background on what supported solutions approximate in an objective vector; this is different from an additive raw-score loss in one fixed model.",
+      "identifiers": [
+        "arXiv:1908.01181"
+      ],
+      "results": [
+        "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/"
+      ]
+    }
+  ],
+  "note_markdown": "**多目标优化与线性标量化**　即使尝试所有严格正权重，并且保留所有并列第一，仍可能遗漏非线性目标的唯一最优解。\n\nFix the feasible permutations of a single instance. For each strictly positive triple a, b, c, keep every maximizer of aG − bC − cR. Evaluate this union by the original nonlinear score. Let V denote its best value and P the best value over all feasible permutations.\n\n## A model-specific extremum\n\nThe archived derivation gives **max(P − V) ≈ 8.213927409252** in the unrounded raw units of this bounded model. In the 500-task construction, the best raw value is about 21.77455 and the best supported value about 13.56062. Searching a finer grid of prices cannot make an unsupported point win a linear comparison.\n\nThe proof studies adjacent supported points, the price lattice and the restrictions that make the extremal configuration realizable. The numerical value depends on the allowed inputs and normalization. The formula was numerically re-evaluated when preparing this index. That check alone does not validate the optimality proof.\n\n[Model and notation](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/model-and-notation.md) · [Upper bound](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/upper.md) · [Attainment](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/chords/rigidity/attain.md) · [Independent audit](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/price-loss/extreme-audit/equality/README.md)\n\nFor related work on approximation guarantees see [The Power of the Weighted Sum Scalarization for Approximating Multiobjective Optimization Problems](https://arxiv.org/abs/1908.01181). Distinguish approximation of the objective vector from the additive loss in this single score.",
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/finite-price-grid-asymptotics.md": "A fixed finite grid of prices is not the continuum of all prices. The asymptotic result concerns a continuous relaxation; it does not certify integer instance realizability.",
+    "combinatorics-and-discrete-optimization/mathematics/multiobjective-optimization/tangent-price-loss.md": "Tangent pricing at a supplied parent and pricing over the whole positive family optimize different menus. Parent quality and inclusion of tied winners change the loss bound."
+  }
+}

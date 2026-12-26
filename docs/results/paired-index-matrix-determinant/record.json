@@ -1,0 +1,52 @@
+{
+  "id": "paired-index-matrix-determinant",
+  "topic": "series-and-density",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/series-and-density/",
+  "title": "Determinant of the A071999 paired-index matrix",
+  "title_zh": "用配对分块求 A071999 整数矩阵的行列式",
+  "question": "Determinant of the A071999 paired-index matrix",
+  "answer": "With diagonal entries one, the sparse A071999 matrix breaks into paired 2×2 blocks and singleton indices. Its determinant is the product of 1−h(n−h) over 1≤h≤floor((n−1)/2).",
+  "summary_zh": "配对分块给出 A071999 的已知行列式恒等式；包括 n=0 的空积。",
+  "status": "Lean-checked · library module",
+  "scope": "The matrix is indexed from zero and the diagonal entry takes precedence; this is an existing identity formalized in a library module, not a new universal determinant formula.",
+  "verification": "Construct the pairs i+j+2=n, collect the nontrivial 2×2 blocks, and compare the finite product with the pinned Lean library statement.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/linear-algebra/paired-index-determinant.md",
+      "title": "Determinant of the A071999 paired-index matrix",
+      "zh": "用配对分块求 A071999 整数矩阵的行列式",
+      "status": "Lean-checked · library module",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/linear-algebra/paired-index-determinant.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Math/A071999.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Tests/A071999Audit.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Examples/ReusingA071999.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/F1-A071999/README.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/"
+  ],
+  "papers": []
+}

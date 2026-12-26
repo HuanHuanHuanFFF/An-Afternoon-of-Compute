@@ -1,0 +1,114 @@
+{
+  "id": "invariant-planes",
+  "topic": "algebra-and-topology",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/algebra-and-topology/",
+  "title": "Lifting invariant subspaces modulo powers of two",
+  "title_zh": "模二的幂时不变子空间的提升与相容",
+  "question": "Lifting invariant subspaces modulo powers of two",
+  "answer": "For one pair of integer matrices, 803 invariant binary planes do not lift uniformly: seven lift to modulus four, and five to modulus eight. Remembering a complement is a different problem.",
+  "summary_zh": "对给定矩阵对，803 个模二不变平面中只有七个升到模四、五个升到模八。",
+  "status": "Mathematical note",
+  "scope": "A finite-level check is not an all-level argument; the original construction supplies the separate compatibility reasoning.",
+  "verification": "Use the fixed matrix pair, distinguish the invariant-subspace scheme from the idempotent scheme, and inspect the compatible lift criterion.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/lifting-invariant-planes-to-all-levels.md",
+      "title": "Lifting invariant subspaces modulo powers of two",
+      "zh": "模二的幂时不变子空间的提升与相容",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/lifting-invariant-planes-to-all-levels.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-grassmann-all-levels.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/complementary-decompositions-in-characteristic-two.md",
+      "title": "Complementary decompositions in characteristic two",
+      "zh": "特征二中的互补不变直和分解",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/complementary-decompositions-in-characteristic-two.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-matrix-mod-two.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md",
+      "title": "Counting invariant subspaces across Grassmannian charts",
+      "zh": "Grassmann 图册中的不变子空间计数",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-grassmann-five-components.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md",
+      "title": "Forgetting an invariant complement",
+      "zh": "遗忘不变补空间后的提升障碍",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-single-subspace-grassmann.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-idempotent-scheme.md",
+      "title": "Idempotent schemes and obstructed lifts",
+      "zh": "幂等元概形与模二分解的提升障碍",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/integral-idempotent-scheme.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-idempotent-scheme.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-double-centralizer.md",
+      "title": "Integral double centralizers and failure to lift modulo four",
+      "zh": "整数双中心化子与模四提升失败",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/integral-double-centralizer.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-twelve-matrix-double-centralizer.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/real-gonality-fixed-zeta-curves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/"
+  ],
+  "papers": [],
+  "note_markdown": "**整数提升与相容性**　同一对整数矩阵在模 2 下有 803 个共同不变的秩六平面。其中 7 个可以提升到模 4，5 个可以提升到模 8。\n\nTake the adjacency and degree matrices of the fixed twelve-vertex graph in the linked study. The object being lifted is a common invariant rank-six direct summand. No invariant complement is specified.\n\n## Two distinct counts\n\nStart with the **803** planes over the binary field. Ask how many of these starting planes have at least one lift. The archive reports **7** at modulus 4 and **5** at modulus 8.\n\nNow count every plane at the higher modulus, including distinct lifts of the same starting point. The paper argument gives **2,560** at each modulus 2ᵏ for k ≥ 3. A stable count alone cannot tell which points survive in a compatible tower. The source treats this further question using an integral tangent calculation and control of the quadratic remainder.\n\nAll figures refer to the specific matrix pair. This note directs readers to its derivation. There was no independent rebuild of the all-level proof for this edition.\n\n[Forgetting the complement](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md) · [Grassmannian charts](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md) · [The integral double centralizer](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/integral-linear-algebra/integral-double-centralizer.md)",
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/complementary-decompositions-in-characteristic-two.md": "There are 1,024 mod-two complementary decompositions of the fixed module. Existence of an invariant summand does not imply an invariant complement lifts.",
+    "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/invariant-subspaces-across-charts.md": "A single affine chart does not exhaust a Grassmannian. The finite-field and higher-modulus counts use all charts of the specified 12-dimensional example.",
+    "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/forgetting-the-invariant-complement.md": "Forgetting the choice of an invariant complement changes what can lift. Stable subspaces and stable pairs are distinct moduli problems.",
+    "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-idempotent-scheme.md": "A count over fields cannot detect all idempotent-scheme structure over nonreduced rings. The archived statement is for a fixed adjacency/degree matrix pair.",
+    "combinatorics-and-discrete-optimization/mathematics/integral-linear-algebra/integral-double-centralizer.md": "The integral centralizer and its reduction are not interchangeable: the highlighted rational equality coexists with a nontrivial 2-primary additive lattice quotient."
+  }
+}

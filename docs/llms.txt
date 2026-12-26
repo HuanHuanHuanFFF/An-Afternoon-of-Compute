@@ -1,0 +1,9 @@
+# An Afternoon of Compute
+
+45 reading units (including the evidence guide); 11 question hubs; 166 pinned source records. English and Chinese. Public reading requires no JavaScript, login, API, or full repository download.
+
+1. Fetch https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/index.jsonl. Each line names a question-oriented unit: stable id, topic, title, zh, lead-source status, summary, md and json. Resolve relative paths against https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/.
+2. Fetch just the matching Markdown for reading or JSON for its stated scope, verification instructions, related units, literature, authorship and source records. Each linked record keeps its own proof status. Revisions name the editions inspected, not a new proof check.
+3. Follow the pinned original or verifier for the actual argument. For all original record IDs, https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/coverage.jsonl gives each primary, merged or index-only assignment; https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/catalog.jsonl preserves the complete upstream index.
+
+Topic headings: https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics.json. Literature: https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/papers/ and https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/papers.json. Readable HTML: https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/. Snapshot and reuse: https://github.com/HuanHuanHuanFFF/An-Afternoon-of-Compute/blob/main/ARCHIVING.md

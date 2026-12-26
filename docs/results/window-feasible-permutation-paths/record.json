@@ -1,0 +1,115 @@
+{
+  "id": "window-feasible-permutation-paths",
+  "topic": "permutation-geometry",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/permutation-geometry/",
+  "title": "Shortest adjacent-transposition paths",
+  "title_zh": "何时存在沿途合法的最短相邻换位链？",
+  "question": "Shortest adjacent-transposition paths",
+  "answer": "Between two orders, the unconstrained adjacent-swap distance counts disagreeing pairs. Shared precedence characterizes the possible intermediate linear extensions without extra restrictions; position windows and endpoint-slot support are stricter.",
+  "summary_zh": "最短换位路径、位置窗和双亲原槽是不同约束，不能用其中一个替代另外两个。",
+  "status": "Mathematical note",
+  "scope": "Budget and adjacency objectives are not automatically preserved. The quota test in the companion records is for a specified prefix and two endpoint schedules.",
+  "verification": "Fix the endpoints and compare each proposed intermediate with the common precedences, its window and, if requested, original slots and supported arcs.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/window-feasible-permutation-paths/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/window-feasible-permutation-paths/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/window-feasible-permutation-paths/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/window-feasible-permutation-paths/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/shortest-adjacent-transpositions.md",
+      "title": "Shortest adjacent-transposition paths",
+      "zh": "何时存在沿途合法的最短相邻换位链？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/shortest-adjacent-transpositions.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/braid.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/problem/MODEL.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/braid/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/braid/certificate.txt",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-stability/braid-review/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/braid/Column.lean"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/failure-of-prefix-basis-exchange.md",
+      "title": "Failure of basis exchange for feasible prefixes",
+      "zh": "可行前缀不满足拟阵基交换：两个固定反例",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/failure-of-prefix-basis-exchange.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-prefix-exchange/PREFIX-BASE-EXCHANGE.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/position-windows-and-linear-extensions.md",
+      "title": "Position windows and linear extensions",
+      "zh": "端点位置窗与线性扩张计数",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/position-windows-and-linear-extensions.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/window-rigidity.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/feasibility.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/window-rigidity/SlotClosure.lean",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/window-rigidity/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-feasibility-by-cut-quotas.md",
+      "title": "Prefix feasibility from two sets of date quotas",
+      "zh": "两组日期配额刻画给定切口的前缀可行性",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/prefix-feasibility-by-cut-quotas.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/geometry/parent-cut-quotas/CUT-QUOTAS.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/slot-and-edge-support.md",
+      "title": "Slot support versus adjacency support",
+      "zh": "槽位支撑与邻边支撑何时等价？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/slot-and-edge-support.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/dual-support.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/intersection-small.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/bridge-review/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/joint.tsv",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/joint.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interpolation/INTERSECTION.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/cycle-recombination-and-interlacement/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/permutation-variance-and-local-statistics/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/identifiability-from-marginals/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/failure-of-prefix-basis-exchange.md": "An explicit family of feasible prefixes fails basis exchange. A proof that uses a matroid exchange step must establish that axiom for its own feasible sets.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/position-windows-and-linear-extensions.md": "Choosing only between two original slots per label yields a binary variable for each alternating component. Allowing positions between the endpoints admits a different feasible set.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-feasibility-by-cut-quotas.md": "The prefix criterion combines downward closure with left/right slot quotas. It checks a prescribed prefix, not the additional integer cost or adjacency score.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/slot-and-edge-support.md": "A word made only of original slots need not use only original adjacency edges. Their intersection is characterized with a sentinel and common precedence, before any independent budget test."
+  }
+}

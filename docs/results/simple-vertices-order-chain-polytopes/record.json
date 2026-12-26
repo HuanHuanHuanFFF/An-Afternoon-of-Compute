@@ -1,0 +1,62 @@
+{
+  "id": "simple-vertices-order-chain-polytopes",
+  "topic": "poset-polytopes",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/poset-polytopes/",
+  "title": "Ehrhart equivalence and simple vertices",
+  "title_zh": "具有相同 Ehrhart 计数的凸体可以有不同的简单顶点",
+  "question": "Ehrhart equivalence and simple vertices",
+  "answer": "For a chain-polytope vertex indexed by an antichain, the excess number of incident facets is the sum of L(v)R(v)−1 over its elements. Only elements on a unique maximal chain can occur in a simple vertex.",
+  "summary_zh": "链多胞形的简单顶点只能用恰好位于一条极大链上的元素；Ehrhart 等价没有保证面格相同。",
+  "status": "Mathematical note",
+  "scope": "Count actual facets, not faces of a triangulation. The separate observations about all 24 posets apply only to that panel.",
+  "verification": "Use upward/downward saturated-chain counts to compute L and R at each vertex; compare the order-polytope ideal formula in the source.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/poset-polytopes/ehrhart-counts-and-simple-vertices.md",
+      "title": "Ehrhart equivalence and simple vertices",
+      "zh": "具有相同 Ehrhart 计数的凸体可以有不同的简单顶点",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/poset-polytopes/ehrhart-counts-and-simple-vertices.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-24-poset-simple-face.md",
+        "https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf",
+        "https://arxiv.org/abs/1208.4029"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/"
+  ],
+  "papers": [
+    {
+      "title": "Two poset polytopes",
+      "authors": "Richard P. Stanley",
+      "url": "https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf",
+      "relation": "The defining inequalities and facet counts give an independent way to check the witness. Equal Ehrhart polynomials are not equality of faces.",
+      "identifiers": [],
+      "results": [
+        "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/",
+        "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/"
+      ]
+    }
+  ]
+}

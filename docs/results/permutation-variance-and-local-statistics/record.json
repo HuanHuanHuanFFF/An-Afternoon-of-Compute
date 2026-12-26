@@ -1,0 +1,157 @@
+{
+  "id": "permutation-variance-and-local-statistics",
+  "topic": "permutation-geometry",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/permutation-geometry/",
+  "title": "Projecting pairwise order costs onto local adjacency statistics",
+  "title_zh": "局部邻接统计对全序费用的解释率",
+  "question": "Projecting pairwise order costs onto local adjacency statistics",
+  "answer": "Under a uniform permutation of 500 labels the specified quadratic adjacency projection explains at most 2.38086% of the nonconstant ordering-cost variance.",
+  "summary_zh": "固定分布、固定投影族上的低解释度，不等于邻接关系不含信息。",
+  "status": "Mathematical note",
+  "scope": "Changing the distribution or perturbation changes the claim. Exact displacement identities and conditional orbit counts answer distinct questions.",
+  "verification": "Start from the uniform projection calculation; compare the two-chain and random-insertion controls before transferring it to a new order distribution.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/permutation-variance-and-local-statistics/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/permutation-variance-and-local-statistics/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/permutation-variance-and-local-statistics/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/permutation-variance-and-local-statistics/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/adjacency-and-pairwise-cost-variance.md",
+      "title": "Projecting pairwise order costs onto local adjacency statistics",
+      "zh": "局部邻接统计对全序费用的解释率",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-statistics/adjacency-and-pairwise-cost-variance.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/route-moments.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/problem/MODEL.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/global-models/whiteboard-lab/fee-stencil-spectrum/reconstructed/LAG-SPECTRUM.zh.md",
+        "https://arxiv.org/pdf/1905.10852",
+        "https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-moments/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/perturbation-autocorrelation.md",
+      "title": "Autocorrelation under permutation perturbations",
+      "zh": "扰动的方式如何改变排列统计量的记忆？",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-statistics/perturbation-autocorrelation.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/route-spectrum.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/search-history.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/global-pricing.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-spectrum/limits.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/global-models/whiteboard-lab/fee-stencil-spectrum/reconstructed/LAG-SPECTRUM.zh.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-spectrum/witness.json",
+        "https://arxiv.org/pdf/1509.08580",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-spectrum/nonuniform/biased.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/route-spectrum/README.md",
+        "https://www.bioinf.uni-leipzig.de/~studla/Publications/ABSTRACTS/92-01-003abs.html",
+        "https://arxiv.org/abs/1109.4875",
+        "https://doi.org/10.1016/j.aim.2017.10.034"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/short-cycles-conditioned-on-orbits.md",
+      "title": "Conditional orbit statistics of short cycles",
+      "zh": "已知环结构后，短环的条件期望",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-statistics/short-cycles-conditioned-on-orbits.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/orbit-statistics.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/parent-circles/history.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/receipt-audit/circle-review/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/README.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/receipt-audit/circle-review/results.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/orbit-statistics/colors.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/orbit-statistics/SHIFTS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/orbit-statistics/unit.json",
+        "https://arxiv.org/pdf/2612.04448#page=9",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/orbit-statistics/null.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/parent-circles/conditional.cpp",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/orbit-statistics/README.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/two-chain-interleavings.md",
+      "title": "Inversions and descents of two-chain interleavings",
+      "zh": "两链交织：逆序统计与换链统计",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-statistics/two-chain-interleavings.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/interleaving-law.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/global-pricing.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/problem/MODEL.md",
+        "https://arxiv.org/pdf/1701.07915#page=4",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interleaving-law/PREDICTIONS.md",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interleaving-law/finite.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/interleaving-law/README.md",
+        "https://www2.math.upenn.edu/~pemantle/papers/rectangles.pdf",
+        "https://www.math.drexel.edu/~eschmutz/PAPERS/jct.pdf"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/variance-of-fixed-order-differences.md",
+      "title": "Variance of the cost difference between two fixed orders",
+      "zh": "两个固定排列的费用差方差",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-statistics/variance-of-fixed-order-differences.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/path-selection.md#%E7%94%A8%E5%AE%9E%E9%99%85%E6%94%B9%E8%BE%B9%E5%92%8C%E4%BD%8D%E7%A7%BB%E8%A1%A1%E9%87%8F%E4%B8%80%E6%AC%A1%E6%90%9C%E7%B4%A2%E8%B7%B3%E8%B7%83",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/search-dynamics/path-selection.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-transport-and-pairwise-cost.md",
+      "title": "Prefix transport and pairwise ordering cost",
+      "zh": "前缀搬运量与成对先后费用",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/permutation-geometry/prefix-transport-and-pairwise-cost.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/knowledge/prefix-transport.md",
+        "https://codeforces.com/contest/2291/problem/A",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/controlled-reconnection/landing-mechanisms/REPLAY-PACK.zip",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/prefix-transport/archive.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/prefix-transport/envelope.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/prefix-transport/joint.json",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/prefix-transport/README.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/window-feasible-permutation-paths/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/cycle-recombination-and-interlacement/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/identifiability-from-marginals/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/permutation-geometry/prefix-transport-and-pairwise-cost.md": "A change in pairwise cost can be written by counting reversed pairs or by moving prefix mass. The identity concerns already supplied permutations.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/perturbation-autocorrelation.md": "Preservation of cost correlations under insertion and under block reordering are not the same statistic; the comparison even depends on the perturbation law.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/short-cycles-conditioned-on-orbits.md": "Conditioning on relative cycle lengths leaves more randomness than conditioning on the actual circular color order. Short-cycle frequencies in 145 retained pairs are not a universal null law.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/two-chain-interleavings.md": "The two-chain interleaving model separates inversions from adjacent switches. At equal chain length 250, the supplied linear relation explains only 2.32485% under its assumptions.",
+    "combinatorics-and-discrete-optimization/mathematics/permutation-statistics/variance-of-fixed-order-differences.md": "For two preselected orders under the specified independent row model, rank displacement and inversion distance enter as separate terms in the variance of their cost difference."
+  }
+}

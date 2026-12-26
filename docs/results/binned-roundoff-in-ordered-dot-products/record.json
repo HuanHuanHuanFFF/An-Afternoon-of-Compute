@@ -1,0 +1,69 @@
+{
+  "id": "binned-roundoff-in-ordered-dot-products",
+  "topic": "floating-point-and-kernels",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/floating-point-and-kernels/",
+  "title": "Count-binned absolute error improves a uniform power-of-two radius",
+  "title_zh": "按 binade 分组的绝对误差锐化及 2720 单位反例",
+  "question": "Count-binned absolute error improves a uniform power-of-two radius",
+  "answer": "Grouping prefix errors by binade sharpens the archived uniform radius to less than one third for the stated exact-product model. A 512-term witness rules out a blanket one-quarter bound.",
+  "summary_zh": "按累加位置的 binade 分组可缩紧误差界，但不能擅自缩到四分之一。",
+  "status": "Mathematical derivation (not fully formalized)",
+  "scope": "The sharpened estimate is for n≤2^L, L≤30 and strict power-of-two bounds on the terms; exact representability and the rounding order matter.",
+  "verification": "Sum absolute half-ULP bounds over the dyadic groups and check the exact 512-term witness. Read the baseline enclosure before applying the sharper model.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/certified-numerics/binade-binned-error-bound.md",
+      "title": "Count-binned absolute error improves a uniform power-of-two radius",
+      "zh": "按 binade 分组的绝对误差锐化及 2720 单位反例",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/binade-binned-error-bound.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/fp-proof/follow-on/BINADE-ONE-THIRD-BOUND.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/fp-proof/follow-on/WRONG-ACCEPT-718.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/fp-cost/POWER-ENDPOINT-PRODUCER.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/MATHEMATICS-RESULTS.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md",
+      "title": "Deterministic binary64 fold enclosure for exact binary32 products",
+      "zh": "binary32 精确乘积的 binary64 有序累加误差界",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/research/rounding-review/notes/F64-ENCLOSURE-REVIEW.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/ordered-float-nan-and-parity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/vectorizing-independent-dot-products/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/mathematics/certified-numerics/strict-dyadic-binary64-enclosure.md": "The binary64 enclosure uses exact products of finite binary32 inputs and bounds every prefix in the specified order. It does not assume arbitrary real products are representable."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "signed-winograd-block-length",
+  "topic": "exact-integer-arithmetic",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/exact-integer-arithmetic/",
+  "title": "Sharp signed-64 block length for split spatial Winograd products",
+  "title_zh": "空间 Winograd 25 位分割的 14 项锐界与 15 通道反例",
+  "question": "Sharp signed-64 block length for split spatial Winograd products",
+  "answer": "Under the specified scaling and 25-bit split, the high-product bound H satisfies 14H<2^63<15H. Fourteen terms fit uniformly, while the documented sharpness construction defeats a 15-term signed-64 block.",
+  "summary_zh": "指定 Winograd 变换的输入界与拆位规则下，统一安全的块长是 14，而不是 15。",
+  "status": "Counterexample",
+  "scope": "Do not transfer the bound to other scales or signedness. Bias rescaling and final sign recovery have independent preconditions.",
+  "verification": "Check the L1 transform bounds and the high- and low-limb products; replay the extremal aligned input at the fifteenth term.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/signed-winograd-block-length/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/signed-winograd-block-length/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/signed-winograd-block-length/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/signed-winograd-block-length/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md",
+      "title": "Sharp signed-64 block length for split spatial Winograd products",
+      "zh": "空间 Winograd 25 位分割的 14 项锐界与 15 通道反例",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/winograd-signed-block-bound.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/winograd-bounds/BLOCK-BOUND.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/MATHEMATICS-RESULTS.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md",
+      "title": "Dyadic rescaling and terminal signed recovery for exact Winograd transforms",
+      "zh": "Winograd 整数域四倍重标度与模 128 终点恢复",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/winograd-bounds/REBASE-NOT-DIVIDE.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/winograd-bounds/MODULAR-CLOSURE.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/winograd-bounds/BLOCK-BOUND.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/split-accumulator-overflow/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/mathematics/exact-integer-arithmetic/winograd-dyadic-rescaling-and-mod128.md": "Rescaling by two binary exponents requires multiplying the bias numerator by four as well; boundary exponents 0/1 and the sign of zero cannot be silently discarded."
+  }
+}

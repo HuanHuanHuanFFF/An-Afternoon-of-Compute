@@ -1,0 +1,71 @@
+{
+  "id": "exact-normalization-denominator",
+  "topic": "floating-point-and-kernels",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/floating-point-and-kernels/",
+  "title": "A positive finite-normal denominator bound for exact normalization",
+  "title_zh": "精确 RMS / LayerNorm 的正规正分母界",
+  "question": "A positive finite-normal denominator bound for exact normalization",
+  "answer": "For the exact-squares RMS or centered-variance contract on finite binary32 inputs, positive finite epsilon keeps the rounded denominator positive, finite and normal.",
+  "summary_zh": "精确方差与正有限 epsilon 保证分母为正规正数；这不是对任意浮点方差程序的保证。",
+  "status": "Mathematical derivation (not fully formalized)",
+  "scope": "n must be nonzero; intermediate rounding or a different reduction order changes the proof. Integration and validation cost were measured separately.",
+  "verification": "Use the largest finite magnitude to bound the rational variance, then bound the square root before applying the final binary32 rounding.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/certified-numerics/normalization-positive-finite-denominator.md",
+      "title": "A positive finite-normal denominator bound for exact normalization",
+      "zh": "精确 RMS / LayerNorm 的正规正分母界",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/certified-numerics/normalization-positive-finite-denominator.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/research/scalar/notes/STABLE-DENOMINATOR-BOUND.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round7h-20261028T203856Z/research/scalar/notes/CERTIFIED-RATIONAL-ROUNDING.md"
+      ]
+    },
+    {
+      "id": "Miner/engineering/numeric-kernels/normalization-guard-proof-and-cost.md",
+      "title": "Exact normalization guards and integration cost",
+      "zh": "归一化 guard26 的精确义务与完整成本",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/numeric-kernels/normalization-guard-proof-and-cost.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r25-90m-20261029T064916Z/README.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/README.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/README.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/MATHEMATICS-RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/evidence/41119180001/exact-source-proof-confirmation-binding.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/ordered-float-nan-and-parity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/vectorizing-independent-dot-products/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/engineering/numeric-kernels/normalization-guard-proof-and-cost.md": "A full twelve-operator proof gate and a quick model run certify different things. Neither predicts independent standard-run throughput without the actual timing control."
+  }
+}

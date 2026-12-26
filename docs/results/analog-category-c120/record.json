@@ -1,0 +1,187 @@
+{
+  "id": "analog-category-c120",
+  "topic": "algebra-and-topology",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/algebra-and-topology/",
+  "title": "The analog category of C120 and three equivariant mapping thresholds",
+  "title_zh": "循环群 C₁₂₀ 的模拟范畴与三种源空间",
+  "question": "The analog category of C120 and three equivariant mapping thresholds",
+  "answer": "For the cyclic group of order 120, the proposed support threshold depends on which kind of contractible source is quantified over. The integral comparison is presented for independent review.",
+  "summary_zh": "C₁₂₀ 的候选结果有多个不同的源空间量词；不能把已发表下界当成整条上界证明。",
+  "status": "For review",
+  "scope": "The archived argument is not a peer-reviewed confirmation. Keep the cited published bounds separate from the proposed integral construction.",
+  "verification": "Follow the dependency map from the established lower estimate to the Tate lift and skeleton compatibility. Compare the separate prime and fundamental group computations.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/notes/analog-category-c120.md",
+      "title": "The analog category of C120 and three equivariant mapping thresholds",
+      "zh": "循环群 C₁₂₀ 的模拟范畴与三种源空间",
+      "status": "For review",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/analog-category-c120.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://doi.org/10.2140/agt.2026.26.1585",
+        "https://arxiv.org/abs/2411.14958",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-actual-full-map-classification-v5.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md",
+      "title": "Analog category of the cyclic group C120",
+      "zh": "循环群 C120 的模拟范畴与同伦不动点阈值",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-homotopy-fixed-threshold.zh.md",
+        "https://doi.org/10.2140/agt.2026.26.1585"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/equivariant-k-index-tests.md",
+      "title": "Equivariant K-index tests for a cyclic action",
+      "zh": "循环群作用的等变 K 指标测试",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/equivariant-k-index-tests.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-eight-sixteen-twentyfour.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md",
+      "title": "Finite-dimensional versus finite contractible sources",
+      "zh": "有限维可缩源与有限可缩源的差异",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-finite-dimensional-source-boundary.zh.md",
+        "https://doi.org/10.2140/agt.2026.26.1585",
+        "https://msp.org/agt/2026/26-4/agt-v26-n4-p12-s.pdf"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/first-nontrivial-families.md",
+      "title": "First nontrivial families of homotopy fixed points",
+      "zh": "同伦不动点的首个非平凡高阶族",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/first-nontrivial-families.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-homotopy-fixed-first-family.zh.md",
+        "https://people.math.rochester.edu/faculty/doug/otherpapers/sullivan-gtop.pdf",
+        "https://msp.org/agt/2026/26-4/agt-v26-n4-p12-s.pdf"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/graph-skeleta-and-components.md",
+      "title": "Graph skeleta and nonabelian fundamental groups",
+      "zh": "图骨架与非交换基本群",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/graph-skeleta-and-components.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-homotopy-fixed-graph-levels.zh.md",
+        "https://link.springer.com/book/10.1007/978-3-540-38117-4",
+        "https://msp.org/gt/2019/23-3/gt-v23-n3-p03-p.pdf"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/notes/c120-integral-tate.zh.md",
+      "title": "Integral Tate construction for cyclic simplex skeleta",
+      "zh": "循环群作用下的整 Tate 提升与骨架映射",
+      "status": "Proof source",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/c120-integral-tate.zh.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-actual-full-map-classification-v5.tar.gz"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/prime-components-and-extension-data.md",
+      "title": "Prime components and extension data",
+      "zh": "同伦不动点的素数分解与扩张数据",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/prime-components-and-extension-data.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-homotopy-fixed-first-products.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/pro-two-rank-of-homotopy-fixed-spaces.md",
+      "title": "Pro-2 rank of fixed homotopy spaces",
+      "zh": "固定同伦空间的自由 pro-2 秩",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/pro-two-rank-of-homotopy-fixed-spaces.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-homotopy-fixed-countable-rank.zh.md"
+      ]
+    },
+    {
+      "id": "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md",
+      "title": "Thresholds for cyclic subgroups of C120",
+      "zh": "C120 的循环子群与三类临界阈值",
+      "status": "Mathematical note",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-subgroup-thresholds.zh.md",
+        "https://doi.org/10.2140/agt.2026.26.1585",
+        "https://msp.org/agt/2026/26-4/agt-v26-n4-p12-s.pdf"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/graded-semigroup-holes-and-triangulations/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/real-gonality-fixed-zeta-curves/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pencil-arrangement-complements/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/invariant-planes/"
+  ],
+  "papers": [
+    {
+      "title": "On the analog category of finite groups",
+      "authors": "Ben Knudsen and Shmuel Weinberger",
+      "url": "https://doi.org/10.2140/agt.2026.26.1585",
+      "relation": "Published finite-group bounds supply an input, not independent validation of the archive’s proposed sharper C120 result.",
+      "identifiers": [
+        "arXiv:2411.14958",
+        "10.2140/agt.2026.26.1585"
+      ],
+      "results": [
+        "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/"
+      ]
+    }
+  ],
+  "note_markdown": "**Research claim for independent review · Equivariant topology**  \n循环群 C₁₂₀ 的模拟范畴。三种源空间对应三个不同问题，本文整理原证明的依赖关系。最值得复核的是整 Tate 提升与不同骨架上的映射如何相容。\n\nLet G be cyclic of order 120 acting regularly on the vertices of a simplex. Let Kₘ be its (m−1)-skeleton, so each point has support at most m. How small can m be for a continuous G-map from a contractible G-CW complex to Kₘ?\n\n| Source condition | Minimum m claimed in the archive | Critical step |\n| --- | ---: | --- |\n| A free contractible source EG of unrestricted dimension | 16 | Integral Tate argument and a finite Postnikov tower argument at each truncation |\n| Some finite-dimensional contractible source, allowing stabilizers | 24 | Smith theory and an action on a tree |\n| Some contractible source with finitely many cells | 120 | Lefschetz fixed point theorem applied to a generator |\n\n## What the literature supplies\n\n[Knudsen and Weinberger, *On the analog category of finite groups*](https://doi.org/10.2140/agt.2026.26.1585), [arXiv:2411.14958](https://arxiv.org/abs/2411.14958), Proposition 2.1, Proposition 4.3 and Theorem 1.2 give the convention and bounds used here. The largest Sylow subgroup has order 8 and is normal and proper. Thus 16 ≤ acat(C₁₂₀) + 1 ≤ 24. The archive proposes equality at the lower end, **acat(C₁₂₀) = 15**.\n\n## Where the proposed improvement enters\n\n1. In the [archived integral construction](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/c120-integral-tate.zh.md), specialize to j = 17. The only divisor of both 17 and 120 is 1, and 17 exceeds twice each Sylow order. Sections 1 and 2 are the critical argument for an equivariant self-map of K₁₆ which is null-homotopic after forgetting the action. The [v5 source bundle](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/given-routes/fixed-window120-actual-full-map-classification-v5.tar.gz) includes the classification and arithmetic checks.\n2. Postcompose with the self-map before extending over the next free cell orbits. This provides a map on each finite skeleton individually. Compatibility across the whole tower needs a separate argument.\n3. The [Postnikov argument](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md) uses finite positive-degree group cohomology with finitely generated coefficients. The nonempty finite sets of homotopy classes of truncated sections have a compatible branch. The proof then passes to the homotopy limit.\n4. Compare the [finite-dimensional case](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md) and [cyclic subgroup calculations](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md). For 16 ≤ m < 24 the C₈-fixed graph is the complete graph on 15 vertices with a residual C₁₅ action. The finite-dimensional source hypothesis matters in the fixed-set argument.\n\n**Review boundary.** The numerical bounds from the cited paper and the arithmetic at j = 17 are directly checkable. The construction of continuous maps and the inverse-limit step remain paper proofs in this archive. No Lean verification, journal endorsement or priority is claimed. A useful independent review would check the extension over stabilizer strata and the integral transfer argument first.",
+  "source_annotations": {
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/analog-category-of-the-cyclic-group-c120.md": "For the regular C120 action, distinguish an unrestricted free contractible source from a finite or finite-dimensional contractible one. The source-quantifier changes the threshold.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/equivariant-k-index-tests.md": "An equivariant representation-ring index is an obstruction test; vanishing of one obstruction is not a constructed equivariant map.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/finite-dimensional-versus-finite-sources.md": "Compare the claimed threshold 24 for some finite-dimensional contractible source with the ordinary EG claim. Finite dimension need not mean finitely many cells.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/first-nontrivial-families.md": "Existence of a map is not a description of the whole mapping space. The archived Postnikov discussion distinguishes components from the first nonzero higher families.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/graph-skeleta-and-components.md": "For skeleton levels 16 through 23, the graph-skeleton calculation concerns the fundamental group of the mapping space, not the lower threshold for map existence.",
+    "combinatorics-and-discrete-optimization/notes/c120-integral-tate.zh.md": "The integral Tate construction is a dependency of the archived equivariant-map argument. It concerns these skeleta and must not be cited as a general map-existence principle.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/prime-components-and-extension-data.md": "The companion calculation identifies low Postnikov products. Merely listing homotopy groups would not rule out a nontrivial action or twisting class.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/pro-two-rank-of-homotopy-fixed-spaces.md": "The group identified in the specified low levels is the underlying abstract group of a free pro-2 group of countably infinite rank, not a discrete free group of countable rank.",
+    "combinatorics-and-discrete-optimization/mathematics/equivariant-topology/thresholds-for-cyclic-subgroups.md": "The subgroup table has separate columns for ordinary EG, some finite-dimensional contractible source, and a finite contractible source. Read the support cutoff with the chosen column."
+  }
+}

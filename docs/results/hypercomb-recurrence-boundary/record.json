@@ -1,0 +1,93 @@
+{
+  "id": "hypercomb-recurrence-boundary",
+  "topic": "series-and-density",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/series-and-density/",
+  "title": "A boundary correction for the hypercomb continuant",
+  "title_zh": "超梳递推的边界修正与连续子式闭式",
+  "question": "A boundary correction for the hypercomb continuant",
+  "answer": "A continuant identity accounts for the initial terms of the hypercomb recurrence. An older proposed factorization differs by b²z₀; this invalidates that algebraic step, not the conjectured unimodality.",
+  "summary_zh": "超梳递推的边界项可精确核对；整个根扇区与单峰性证明链仍有未形式化部分。",
+  "status": "Lean-checked · research artifact",
+  "scope": "Separate the exact ring identities from the proposed root-sector argument. The Galvin–Sharpe v5 recurrence is distinct from earlier withdrawn reasoning.",
+  "verification": "Expand both expressions symbolically, check the two base terms, then test their recurrence. For unimodality, follow the candidate dependencies independently.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/enumerative-combinatorics/continuant-boundary-correction.md",
+      "title": "A boundary correction for the hypercomb continuant",
+      "zh": "超梳递推的边界修正与连续子式闭式",
+      "status": "Lean-checked · research artifact",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/continuant-boundary-correction.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/lean/Continuant.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/verification.json",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/README.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/enumerative-combinatorics/recurrence-factorization-error.md",
+      "title": "A missing term in a second-order recurrence factorization",
+      "zh": "旧递推分解式遗漏的边界项",
+      "status": "Counterexample · restricted claim",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/recurrence-factorization-error.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/AlgebraAudit.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/verification.json",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/README.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/enumerative-combinatorics/sector-route-to-unimodality.md",
+      "title": "From a root sector to hypercomb unimodality: candidate route",
+      "zh": "由复根扇区到超梳单峰性的候选论证",
+      "status": "Candidate paper proof · partial Lean",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/enumerative-combinatorics/sector-route-to-unimodality.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/proof-draft.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/lean/BoundaryElimination.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/SectorCertificate.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/M1-Hypercomb/independent/verification.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/"
+  ],
+  "papers": [
+    {
+      "title": "Independent set sequence of some linear hypertrees",
+      "authors": "David Galvin and Courtney Sharpe",
+      "url": "https://academicweb.nd.edu/~dgalvin1/pdf/journal/linear-hyperpaths_J.pdf",
+      "relation": "Section 2.5 gives the hypercomb recurrence context. The archive records an algebraic boundary check, not a published proof of the full sector conjecture.",
+      "identifiers": [],
+      "results": [
+        "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/"
+      ]
+    }
+  ],
+  "source_annotations": {
+    "lean-math-lab/results/enumerative-combinatorics/recurrence-factorization-error.md": "Expanding the two proposed expressions gives a difference b²z₀. This counterexample to an identity is not a counterexample to hypercomb unimodality.",
+    "lean-math-lab/results/enumerative-combinatorics/sector-route-to-unimodality.md": "Local algebra and positivity have checks; the hypergraph interpretation, root continuity and convolution are not an end-to-end Lean proof. Preserve the candidate status."
+  }
+}

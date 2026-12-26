@@ -1,0 +1,54 @@
+{
+  "id": "binary64",
+  "topic": "floating-point-and-kernels",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/floating-point-and-kernels/",
+  "title": "Certifying a rounding collision",
+  "title_zh": "浮点数舍入碰撞 · 同一 binary64 不等于同一真值",
+  "question": "Certifying a rounding collision",
+  "answer": "Two distinct real expressions round to the same binary64 word 4058fffcb90a146c. Rational intervals can certify a common rounding cell even when decimal printing cannot.",
+  "summary_zh": "两个真值不同仍舍入为同一组比特；用有理包围而非重算 double 作证。",
+  "status": "Engineering study",
+  "scope": "This is a witness for two specified expressions, not a statement about all comparable formulas.",
+  "verification": "Bound the two expressions separately and compare each enclosure to the midpoints around the observed word.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary64/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "combinatorics-and-discrete-optimization",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Original research writing: CC BY 4.0; covered code: MIT; external works excluded",
+      "rights": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "combinatorics-and-discrete-optimization/engineering/numerical-reliability/rounding-cell-certificates.md",
+      "title": "Certifying a rounding collision",
+      "zh": "浮点数舍入碰撞 · 同一 binary64 不等于同一真值",
+      "status": "Engineering study",
+      "url": "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/rounding-cell-certificates.md",
+      "revision": "f8117b24ab5a227a58b6228d5b68fe432c19644b",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/fixed-binary64-witness.py",
+        "https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/archive/competition/evidence/validation/relay-verification-20261220/original-math/identifiability/two_words_rounding.py"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binary32-boundaries-and-rounding-cells/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/binned-roundoff-in-ordered-dot-products/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/ordered-float-nan-and-parity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/exact-normalization-denominator/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/vectorizing-independent-dot-products/"
+  ],
+  "papers": [],
+  "note_markdown": "**一个可复算的舍入碰撞**　两个分数的精确值不同，却会舍入成完全相同的双精度数。增加打印的小数位数无法把它们分开。\n\nLet B = 250000000000001. Compare 100 exp(−x) for two inputs.\n\n| Word | Input x |\n| --- | --- |\n| AB | 500060001 / B |\n| BA | 60001 / B + 1 / 500000 |\n\nSubtract the inputs over a common denominator. The log ratio of the two exact scores is **1 / (500000 B)**, strictly positive. Yet both rounded results have the hexadecimal bit pattern **4058fffcb90a146c**.\n\n## How to certify a collision\n\nFor 0 < x < 1 the alternating cubic and quartic Taylor polynomials enclose exp(−x). Compute the endpoints as rational numbers, multiply by 100 and propose a binary64 candidate. Form the two exact midpoints between the candidate and its immediate neighbours. In both cases the entire enclosure lies strictly inside the same rounding cell. Tie handling never enters the proof.\n\nThis checks the two nearest binary64 values independently of the platform implementation of exp. It makes no promise about how a particular library evaluates the expression.\n\nRun the following in the combinatorics repository. The witness has no external dependencies.\n\n```sh\npython3 engineering/numerical-reliability/fixed-binary64-witness.py\n```\n\n[Independent verifier](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/numerical-reliability/fixed-binary64-witness.py) · [Related benchmark counterexample](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/engineering/benchmarking/monotone-calibration-counterexample.md)"
+}

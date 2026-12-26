@@ -1,0 +1,81 @@
+{
+  "id": "sparse-halves-clebsch-blowups",
+  "topic": "additive-and-extremal-combinatorics",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/additive-and-extremal-combinatorics/",
+  "title": "An integer Gram certificate for the sparsest Clebsch half",
+  "title_zh": "Clebsch 图最稀疏半集的整数 Gram 证书",
+  "question": "An integer Gram certificate for the sparsest Clebsch half",
+  "answer": "The sparsest eight vertices of the 16-vertex Clebsch graph induce four edges. In its uniform independent t-blowup the optimum is exactly 4t²; forcing a whole neighborhood costs at least 6t².",
+  "summary_zh": "Clebsch 图的稀疏半集可由整数 Gram 证书定值；强行保留整邻域则损失。",
+  "status": "Paper proof · AI-reviewed",
+  "scope": "A theorem on this graph family does not settle the 1/50 conjecture for all triangle-free graphs. The general bound in the companion paper remains above 1/50.",
+  "verification": "Check the integer identity MᵀM=8M with M=2A+6I−J and a half attaining equality. In the blowup use cluster occupancies, not an extrapolation from enumerated t.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/extremal-graph-theory/clebsch-half-gram.md",
+      "title": "An integer Gram certificate for the sparsest Clebsch half",
+      "zh": "Clebsch 图最稀疏半集的整数 Gram 证书",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/clebsch-half-gram.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/results/proofs/CLEBSCH_CERTIFICATE.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b128-delivery/REVIEW.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b128-delivery/clebsch.json"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/extremal-graph-theory/triangle-free-half-density.md",
+      "title": "An explicit sparse-half bound for triangle-free graphs",
+      "zh": "无三角图稀疏半集的显式边数上界",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/triangle-free-half-density.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/results/proofs/GENERAL_BOUND_REFINED.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/results/proofs/GENERAL_BOUND.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b128-delivery/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/extremal-graph-theory/whole-neighborhood-barrier.md",
+      "title": "Keeping an entire neighborhood obstructs a sparse-half template",
+      "zh": "保留整邻域的模板为何达不到稀疏半集阈值",
+      "status": "Counterexample · restricted claim",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/extremal-graph-theory/whole-neighborhood-barrier.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/results/proofs/CLEBSCH_CERTIFICATE.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/results/FAILURE_BOUNDARIES.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B128-SparseHalf/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b128-delivery/REVIEW.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "lean-math-lab/results/extremal-graph-theory/triangle-free-half-density.md": "The explicit general triangle-free bound is about 0.0263662 N², above N²/50. Do not extrapolate the Clebsch half optimum to arbitrary graphs.",
+    "lean-math-lab/results/extremal-graph-theory/whole-neighborhood-barrier.md": "In the same blowups, every full-neighborhood template already incurs at least 6t² edges. This refutes the restriction on the template, not the sparse-half target."
+  }
+}

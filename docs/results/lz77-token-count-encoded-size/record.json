@@ -1,0 +1,117 @@
+{
+  "id": "lz77-token-count-encoded-size",
+  "topic": "lossless-compression",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/lossless-compression/",
+  "title": "Token count is not encoded size or total encoder time",
+  "title_zh": "更少 token 不等于更少字节或更少编码时间",
+  "question": "Why can fewer LZ77 tokens make a compressed file larger?",
+  "answer": "A fourth-byte match key selected longer matches and fewer tokens yet added 3,485 bytes to the archived output. In another test, fewer tokens and fewer bytes still cost more encoding time.",
+  "summary_zh": "LZ77 token 数、最终 DEFLATE 字节数与完整编码耗时是三个量；减少其中一个不保证另外两个下降。",
+  "status": "Counterexample",
+  "scope": "A parser cost estimate is not the final compressed bitstream. The finite tests neither rank all parsers nor rule out price-aware parsing.",
+  "verification": "Compare baseline and candidate on the same files and full encoder, recording token sequence, output bytes and elapsed time. Inspect downstream symbol alphabets and tree-building costs.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-token-count-encoded-size/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-token-count-encoded-size/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-token-count-encoded-size/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-token-count-encoded-size/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/engineering/compression/encoded-size-and-token-count.md",
+      "title": "Token count is not encoded size or total encoder time",
+      "zh": "更少 token 不等于更少字节或更少编码时间",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/encoded-size-and-token-count.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round13.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round25.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round25/cost-confirm-a-vs-combo.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round25/sparse-offline-replay.json"
+      ]
+    },
+    {
+      "id": "Miner/engineering/compression/hash-chain-search-tradeoffs.md",
+      "title": "LZ77 hash-chain depth, table size and skip trade-offs",
+      "zh": "LZ77 哈希链深度、扩表与跳步的质量/时间交换",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/hash-chain-search-tradeoffs.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round01.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round02.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round03.md"
+      ]
+    },
+    {
+      "id": "Miner/engineering/compression/memory-layout-and-range-cache.md",
+      "title": "Match-cache and range-minimum layouts: count reductions without speedups",
+      "zh": "匹配缓存、范围最小值与布局优化的真实成本",
+      "status": "Negative experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/memory-layout-and-range-cache.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round10.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-a/cycle-a12-screen-feedback.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-a/cycle-a13-feedback.json"
+      ]
+    },
+    {
+      "id": "Miner/engineering/compression/price-aware-parser-planning.md",
+      "title": "Price-aware LZ77 parsing: dynamic programming versus complete encoded cost",
+      "zh": "LZ77 价感知规划：局部价格与实际编码成本",
+      "status": "Negative experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/price-aware-parser-planning.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round05.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round07.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round09.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round7/block-cost-diagnostic.json"
+      ]
+    },
+    {
+      "id": "Miner/engineering/compression/producer-selector-visibility.md",
+      "title": "Candidate production versus selection and output visibility in compression",
+      "zh": "压缩候选生成与选择：生产门槛、可见性和输出",
+      "status": "Negative experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/compression/producer-selector-visibility.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round27/price-output-feedback.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round27/producer-route-predeclaration.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/b14-discarded-feedback.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/b15-discarded-feedback.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/lz77-match-witness-and-dp-owner/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/legal-compression-is-not-optimal-parsing/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/engineering/compression/hash-chain-search-tradeoffs.md": "Match-chain depth 1→2 improved the recorded size by 0.300287 percentage points but added 0.86–1.22% time on the fixed files.",
+    "Miner/engineering/compression/memory-layout-and-range-cache.md": "Packing the chain-node representation saved about 27.7% of logical words yet was 1.4456% slower in the comparison. Count actual data movement and maintenance costs.",
+    "Miner/engineering/compression/price-aware-parser-planning.md": "One price-aware same-end adjustment saved six bytes with roughly 0.25% additional total time. A DP price is not the whole encoded stream cost.",
+    "Miner/engineering/compression/producer-selector-visibility.md": "Changing a selector has no effect on matches the producer never exposes. Two follow-on variants preserved output and tokens across the 28-file panel."
+  }
+}

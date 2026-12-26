@@ -51,3 +51,11 @@ Only one of the eight inclusion-maximal antichains violates the upper bound. The
 [Ghislain Fourier, *On facet gaps of order and chain polytopes*](https://arxiv.org/abs/2608.19989) gives a local formula and a classification for gap two. This note claims neither of those results. It documents a specific witness and a repair to the published inequality. It is an independent note, with no claim of endorsement by the authors or journal.
 
 [Download the two-page note](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/notes/poset-facet-gap.pdf) · [Research index](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/README.md) · [Reuse and attribution](https://github.com/HuanHuanHuanFFF/combinatorics-and-discrete-optimization/blob/f8117b24ab5a227a58b6228d5b68fe432c19644b/LICENSE.md)
+
+## Reading this witness alongside the two papers
+
+The [published Theorem 10](https://link.springer.com/article/10.1007/s00026-025-00776-9) quantifies over **any inclusion-maximal antichain**. The sentence immediately before it counts chains by their intersections with that antichain. Our witness is even maximum by cardinality, so changing “maximal” to “maximum” does not resolve the issue. The lower inequality is not at stake.
+
+[Fourier, arXiv:2608.19989, Theorem 2.1 and Corollary 3.1](https://arxiv.org/pdf/2608.19989) resolves the earlier questions about a local formula and the gap-two classification. In the upward orientation, take the number of maximal chains ending at an element and its number of upper covers (using the paper’s endpoint convention). For this witness vertex 1 contributes $(2-1)(3-1)=2$; the other vertices contribute zero. This is the single-star, weight-two case of that classification. It checks the value of the gap **without selecting an antichain**. By contrast the defect identity above depends on the chosen antichain and counts precisely what it misses. Compare the two statements rather than claiming that the local formula or gap-two class originates here.
+
+The published article and Fourier preprint were checked for this edition. This targeted comparison is not a proof of publication priority or an exhaustive search for errata. The DOI identifies **Bhandari et al.’s paper**, not this archive note.

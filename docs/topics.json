@@ -1,0 +1,135 @@
+{
+  "poset-polytopes": {
+    "question": "Can two polytopes count the same lattice points but have different faces?",
+    "zh": "偏序多胞形：格点计数相同，面结构也相同吗？",
+    "orientation": "Start with the eight-element Hasse diagram to test the antichain inequality. Then compare vertex incidence: Ehrhart equivalence is not an identification of face lattices.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/poset-polytopes/",
+    "results": [
+      "poset-facet-gap",
+      "simple-vertices-order-chain-polytopes"
+    ]
+  },
+  "optimization-and-reconfiguration": {
+    "question": "What is invisible to linear objectives and local moves?",
+    "zh": "加权和或局部移动看不见哪些解？",
+    "orientation": "Separate the objective, feasible set and paths. A winner among all positive prices need not optimize a nonlinear score; the existence of a second good endpoint does not give a safe path between endpoints.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/optimization-and-reconfiguration/",
+    "results": [
+      "scalarization",
+      "local-projections",
+      "synchronized-moves",
+      "nested-window-barriers",
+      "strict-peaks-and-collective-block-moves",
+      "shared-input-rank-stability"
+    ]
+  },
+  "permutation-geometry": {
+    "question": "Which global features of an ordering can local constraints recover?",
+    "zh": "局部约束能否确定整体排列？",
+    "orientation": "Choose between two fixed endpoints, a family of all linear extensions, and a random permutation before using a result. Windows, shared precedence, budget and adjacency impose different restrictions.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/permutation-geometry/",
+    "results": [
+      "window-feasible-permutation-paths",
+      "cycle-recombination-and-interlacement",
+      "permutation-variance-and-local-statistics",
+      "identifiability-from-marginals"
+    ]
+  },
+  "algebra-and-topology": {
+    "question": "What changes when a fixed object is lifted, completed or viewed over another field?",
+    "zh": "换底域、提升或完备化会改变哪些性质？",
+    "orientation": "Follow a specified matrix, configuration, group action or family of curves throughout. Integral and rational results, local and global lifts, and finite and finite-dimensional sources answer different questions.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/algebra-and-topology/",
+    "results": [
+      "graded-semigroup-holes-and-triangulations",
+      "real-gonality-fixed-zeta-curves",
+      "pencil-arrangement-complements",
+      "analog-category-c120",
+      "invariant-planes"
+    ]
+  },
+  "benchmark-evidence": {
+    "question": "When does a measured improvement survive a change of workload?",
+    "zh": "局部提速什么时候能体现在整套程序上？",
+    "orientation": "Check which input exercised the edit, which executable actually ran and which denominator was measured. Here the useful evidence is often a failed control, not a faster number.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/benchmark-evidence/",
+    "results": [
+      "monotone-calibration",
+      "replay-clock-and-causal-ablation",
+      "review",
+      "observer-overhead-and-core-affinity",
+      "pareto-score-nonmonotonicity",
+      "static-bss-versus-peak-resident-memory"
+    ]
+  },
+  "lossless-compression": {
+    "question": "Why can a better LZ77 parse make a DEFLATE stream larger or slower?",
+    "zh": "为何 LZ77 分词减少，DEFLATE 文件反而更大或更慢？",
+    "orientation": "Length and distance choices affect both the symbol alphabet and later parse decisions. Compare actual emitted bytes and full encoder time; then inspect whether the proof certifies legality, identical output, or optimality.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/lossless-compression/",
+    "results": [
+      "lz77-token-count-encoded-size",
+      "lz77-match-witness-and-dp-owner",
+      "legal-compression-is-not-optimal-parsing"
+    ]
+  },
+  "floating-point-and-kernels": {
+    "question": "When is a fast floating-point implementation bit-for-bit equivalent?",
+    "zh": "浮点快捷路径何时逐位保持结果？",
+    "orientation": "Decide which observable matters: a real expression, an IEEE word including signed zero and NaN payload, a lane ordering, or full-model time. A result about one does not automatically transfer to another.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/floating-point-and-kernels/",
+    "results": [
+      "binary64",
+      "binary32-boundaries-and-rounding-cells",
+      "binned-roundoff-in-ordered-dot-products",
+      "ordered-float-nan-and-parity",
+      "exact-normalization-denominator",
+      "vectorizing-independent-dot-products"
+    ]
+  },
+  "exact-integer-arithmetic": {
+    "question": "How many products fit before a packed integer accumulator overflows?",
+    "zh": "整数乘积如何打包累加，什么时候溢出？",
+    "orientation": "Use the input bounds, signedness and limb widths in the proof. Low-word products, signed high limbs and a final conversion back to a floating-point word each have their own obligations.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/exact-integer-arithmetic/",
+    "results": [
+      "split-accumulator-overflow",
+      "signed-winograd-block-length"
+    ]
+  },
+  "additive-and-extremal-combinatorics": {
+    "question": "Which finite witnesses settle an extremal question, and which merely suggest a family?",
+    "zh": "有限见证能证明哪些极值性质？",
+    "orientation": "Check the quantifiers first. Maximal under addition is not maximum size. A certificate for one graph or interval does not give an asymptotic bound without an argument for the family.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/additive-and-extremal-combinatorics/",
+    "results": [
+      "maximal-strong-sidon-set-513",
+      "paired-sidon-lifts-and-holes",
+      "sparse-halves-clebsch-blowups"
+    ]
+  },
+  "binomial-primes-and-intervals": {
+    "question": "When must two binomial coefficients have a common large prime divisor?",
+    "zh": "两个二项式系数何时必有共同大素因子？",
+    "orientation": "For a fixed row n, pin the lower indices i<j and the threshold p≥i. Complete index ranges, cutoffs in n−i and conditional analytic tails have different coverage. Related interval and product results below have their own hypotheses.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/binomial-primes-and-intervals/",
+    "results": [
+      "common-large-prime-binomial-coefficients",
+      "chebyshev-prime-power-increments",
+      "equal-lcm-disjoint-intervals",
+      "consecutive-products-in-ratio-four",
+      "pade-projective-factor-bound"
+    ]
+  },
+  "series-and-density": {
+    "question": "When do local recurrences or periodic densities predict the global object?",
+    "zh": "局部递推或周期密度可以决定整体性质吗？",
+    "orientation": "Check the initial terms of a recurrence and the activation threshold of a residue class. Small boundary corrections can invalidate attractive factorizations or finite-harmonic comparisons.",
+    "url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/series-and-density/",
+    "results": [
+      "hypercomb-recurrence-boundary",
+      "paired-index-matrix-determinant",
+      "logarithmic-density-forbidden-residues"
+    ]
+  }
+}

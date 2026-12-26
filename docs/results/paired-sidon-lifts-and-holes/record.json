@@ -1,0 +1,79 @@
+{
+  "id": "paired-sidon-lifts-and-holes",
+  "topic": "additive-and-extremal-combinatorics",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/additive-and-extremal-combinatorics/",
+  "title": "When does a two-point integer lift preserve a strong Sidon set?",
+  "title_zh": "成对整数提升保持强 Sidon 性的充要条件",
+  "question": "When does a two-point integer lift preserve a strong Sidon set?",
+  "answer": "Starting from distinct modular strong Sidon bases, a two-layer integer lift preserves the strong Sidon property exactly when the chosen within-fiber gaps are pairwise distinct under the stated bounds.",
+  "summary_zh": "成对提升的间隔互异可以保证强 Sidon，但不能直接保证极大；随机种子还会留下可加点。",
+  "status": "Paper proof · AI-reviewed",
+  "scope": "A completion size bound assumes few nonbase holes; a suitable seed for every large p has not been established. The random single-layer estimate uses independent uniform choices.",
+  "verification": "Separate the same-residue and cross-residue pair sums; then inspect the random and conditional completion arguments under their own assumptions.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-sidon-lifts-and-holes/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/additive-combinatorics/paired-sidon-lift.md",
+      "title": "When does a two-point integer lift preserve a strong Sidon set?",
+      "zh": "成对整数提升保持强 Sidon 性的充要条件",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/paired-sidon-lift.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/results/proofs/PROOFS.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-math/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/additive-combinatorics/random-singer-lift-holes.md",
+      "title": "Random single-layer Singer lifts leave many addable points",
+      "zh": "随机单层 Singer 提升为何留下许多可加点",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/random-singer-lift-holes.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/results/proofs/PROOFS.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-math/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/additive-combinatorics/small-maximal-sidon-conditional.md",
+      "title": "Few nonbase holes suffice for a small maximal Sidon completion",
+      "zh": "非基底漏点若线性有界即可小规模极大补全",
+      "status": "Conditional · paper argument",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/additive-combinatorics/small-maximal-sidon-conditional.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/results/proofs/PROOFS.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B156-Sidon/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b156-math/REVIEW.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/maximal-strong-sidon-set-513/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/sparse-halves-clebsch-blowups/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "lean-math-lab/results/additive-combinatorics/paired-sidon-lift.md": "With exactly two layers per base residue, distinct gaps characterize the strong Sidon property in this construction. They do not imply that no further point can be added.",
+    "lean-math-lab/results/additive-combinatorics/random-singer-lift-holes.md": "Independent random single-layer Singer lifts leave addable points under the stated distribution. Failure of this seed family does not exclude correlated or deliberately chosen seeds.",
+    "lean-math-lab/results/additive-combinatorics/small-maximal-sidon-conditional.md": "The small-completion estimate assumes at most Kp nonbase holes. Existence of suitably sparse seeds at all required scales remains open."
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "logarithmic-density-forbidden-residues",
+  "topic": "series-and-density",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/series-and-density/",
+  "title": "Logarithmic density for forbidden residues with finitely many centers",
+  "title_zh": "有限个整数中心保证剩余集的对数密度存在",
+  "question": "Logarithmic density for forbidden residues with finitely many centers",
+  "answer": "For rows with distinct increasing moduli, one forbidden residue active from its modulus onward, a fixed finite set of integer centers suffices for logarithmic density of the survivors to exist.",
+  "summary_zh": "有限个整数中心时剩余集的对数密度存在；去掉这一前提的全称问题仍未解。",
+  "status": "Paper proof · AI-reviewed",
+  "scope": "A finite harmonic counterexample to zero-centering need not disprove the proposed finite majorant, much less construct an infinite oscillating system.",
+  "verification": "At cutoff 24 compare classes (2,0),(3,0),(5,2) with their zero-centered version: the difference is 1/7+1/17−1/5=1/595 despite equal periodic density. Then inspect the distinct finite-center theorem.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/logarithmic-density-forbidden-residues/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/logarithmic-density/finite-integer-centers.md",
+      "title": "Logarithmic density for forbidden residues with finitely many centers",
+      "zh": "有限个整数中心保证剩余集的对数密度存在",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-integer-centers.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/finite-integer-centers.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/logarithmic-density/finite-harmonic-majorant.md",
+      "title": "Does periodic density dominate the activated finite harmonic mass?",
+      "zh": "周期密度能否控制激活后有限调和质量？",
+      "status": "Open direction · not proved",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-harmonic-majorant.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/universal-modulus-budget.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/OVERVIEW.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/logarithmic-density/finite-modulus-budget.md",
+      "title": "A harmonic budget for the density of a finite union of residue classes",
+      "zh": "有限单剩余类系统的调和预算不等式",
+      "status": "Paper proof · AI-reviewed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/finite-modulus-budget.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/universal-modulus-budget.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/finite-integer-centers.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/logarithmic-density/first-kill-tower.md",
+      "title": "A tower obstructing density-only first-hit charging",
+      "zh": "塔族反驳只按密度给首次删除点收费",
+      "status": "Counterexample · restricted claim",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/first-kill-tower.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/first-kill-obstruction.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/logarithmic-density/head-excess-extraction.md",
+      "title": "Extracting an oscillating subsystem from excess over all finite heads",
+      "zh": "从超过有限头极限的超额抽出振荡子系统",
+      "status": "Conditional · paper argument",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/head-excess-extraction.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/subsequence-extraction.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/OVERVIEW.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/logarithmic-density/zero-centering-harmonic-counterexample.md",
+      "title": "Zero-centering does not maximize finite activated harmonic mass",
+      "zh": "零中心不一定最大化有限截断下的调和质量",
+      "status": "Counterexample · restricted claim",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/logarithmic-density/zero-centering-harmonic-counterexample.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/results/proofs/universal-modulus-budget.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/REVIEW.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B25-LogDensity/runs/20261005-web-pro-hour-01a10b87/reviews/20261005-b25-delivery/logs/finite_lemma_audit.json"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/paired-index-matrix-determinant/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "lean-math-lab/results/logarithmic-density/finite-harmonic-majorant.md": "The proposed uniform finite-harmonic inequality would suffice for the infinite question, but has not been proved. A related modulus-budget inequality has a different left side.",
+    "lean-math-lab/results/logarithmic-density/finite-modulus-budget.md": "For distinct finite moduli ≤M with one residue per modulus, the sum of reciprocals is at most the periodic union density times H_M. This does not bound every activated truncation directly.",
+    "lean-math-lab/results/logarithmic-density/first-kill-tower.md": "A tower obstructs charging first deletions by final density alone; it is not an infinite counterexample to existence of logarithmic density.",
+    "lean-math-lab/results/logarithmic-density/head-excess-extraction.md": "Strict limsup excess over the limit for finite heads would permit extraction of an oscillating subsystem; the antecedent has not been exhibited.",
+    "lean-math-lab/results/logarithmic-density/zero-centering-harmonic-counterexample.md": "Equal periodic densities (11/15) coexist with a difference of 1/595 at the finite cutoff 24. What fails is local maximization by zero-centering."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "equal-lcm-disjoint-intervals",
+  "topic": "binomial-primes-and-intervals",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/binomial-primes-and-intervals/",
+  "title": "An equal interval LCM divides a short difference-window LCM",
+  "title_zh": "等长不交区间的公共最小公倍数整除差值窗 LCM",
+  "question": "An equal interval LCM divides a short difference-window LCM",
+  "answer": "Two disjoint equal-length consecutive integer intervals with the same LCM would have that LCM divide the LCM of the difference window [m−n+1−k,m−n+k−1]. A separate bounded certificate excludes collisions for m<89693.",
+  "summary_zh": "两段等长不交整数区间若最小公倍数相同，必满足差值窗口整除条件；有限高度排除不是无界结论。",
+  "status": "Lean-checked · library module",
+  "scope": "The divisor test is necessary, not sufficient; some infinite-region exclusions assume an external short-prime input.",
+  "verification": "Check k>0 and n+k≤m, then test the exact endpoints of the difference window. Use the bounded and conditional results only in their stated regimes.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/equal-lcm-disjoint-intervals/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/equal-lcm-disjoint-intervals/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/equal-lcm-disjoint-intervals/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/equal-lcm-disjoint-intervals/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "lean-math-lab",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Apache-2.0 repository; cited third-party works retain their terms",
+      "rights": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-difference-window.md",
+      "title": "An equal interval LCM divides a short difference-window LCM",
+      "zh": "等长不交区间的公共最小公倍数整除差值窗 LCM",
+      "status": "Lean-checked · library module",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-difference-window.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Math/B677/IntervalLcm.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Tests/B677IntervalLcm.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/Examples/IntervalLcm.lean"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md",
+      "title": "Two infinite interval-LCM regions conditional on a short-prime theorem",
+      "zh": "短素数区间假设下排除 LCM 碰撞的两个无界区域",
+      "status": "Conditional theorem · Lean-checked",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260908-formalization-92c221/report.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260908-formalization-92c221/frontier.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-small-height.md",
+      "title": "Noncollision of interval LCMs below 89,693",
+      "zh": "后起点小于 89693 的区间 LCM 不相等",
+      "status": "Lean-checked · bounded certificate",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/interval-lcm-small-height.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260908-formalization-92c221/report.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260908-formalization-92c221/lean/finite/Consumer.lean",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260908-formalization-92c221/ledger.md"
+      ]
+    },
+    {
+      "id": "lean-math-lab/results/arithmetic-combinatorics/prime-power-anchors-and-span.md",
+      "title": "Prime-power anchors and a span obstruction for interval LCMs",
+      "zh": "素数幂锚点、共同斜率与跨度排除",
+      "status": "Author paper proof · not independently replayed",
+      "url": "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/results/arithmetic-combinatorics/prime-power-anchors-and-span.md",
+      "revision": "1f32febca87ccf9c390e0d9ca42fbb9e3847aa69",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260909-far-interval-a48ab240/HANDOFF.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260909-far-interval-a48ab240/derivation.md",
+        "https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/f5a7dced5d476f6b9cae308376e3afc4d268ca4b/research/tasks/B677-Lcm/runs/20260909-far-interval-a48ab240/frontier.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/common-large-prime-binomial-coefficients/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/chebyshev-prime-power-increments/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/consecutive-products-in-ratio-four/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pade-projective-factor-bound/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-dusart-regions.md": "Two infinite noncollision regions use a short-prime assertion as an explicit input. A conditional Lean proof does not supply an unconditional short-prime theorem.",
+    "lean-math-lab/results/arithmetic-combinatorics/interval-lcm-small-height.md": "The independent bounded result excludes equal LCMs for k>0, n+k≤m<89693. The right endpoint is strict.",
+    "lean-math-lab/results/arithmetic-combinatorics/prime-power-anchors-and-span.md": "The anchor/span obstruction is sufficient to rule out a collision. A window that fails the hypothesis is not an example of equal LCMs."
+  }
+}

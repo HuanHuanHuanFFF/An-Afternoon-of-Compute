@@ -1,0 +1,130 @@
+{
+  "id": "observer-overhead-and-core-affinity",
+  "topic": "benchmark-evidence",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/benchmark-evidence/",
+  "title": "Performance observation changes the measured workload",
+  "title_zh": "性能观察器效应：插桩比例不等于可回收时间",
+  "question": "Performance observation changes the measured workload",
+  "answer": "Element-by-element instrumentation inflated two FloatLib workloads by about 8× and 4.69×. A requested CPU pin was also not the affinity of the measured child: the driver and the worker were different processes.",
+  "summary_zh": "插桩会改变整项成本；驱动器的 CPU 亲和性也不能证明被测进程绑核成功。",
+  "status": "Counterexample",
+  "scope": "Observed perturbations are workload-specific. Report uninstrumented whole-run time, identify the measured process, input and reachable branch; do not read the added overhead as an optimization opportunity.",
+  "verification": "Compare instrumented versus untouched binaries; use the worker PID and executable identity rather than the launcher. Look up the frozen source and block-level measurements.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/observer-overhead-and-core-affinity/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/observer-overhead-and-core-affinity/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/observer-overhead-and-core-affinity/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/observer-overhead-and-core-affinity/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/engineering/benchmarking/measurement-observer-effect.md",
+      "title": "Performance observation changes the measured workload",
+      "zh": "性能观察器效应：插桩比例不等于可回收时间",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/measurement-observer-effect.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/candidates/f01-d7-research/round3h-20261024T112622Z/profile-whole-multi-analysis-summary.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round24/closing-profile-analysis.json"
+      ]
+    },
+    {
+      "id": "Miner/engineering/benchmarking/compile-real-caller-before-attribution.md",
+      "title": "Compiler lowering and actual callsite scope before performance claims",
+      "zh": "先查真实调用与编译 lowering，再判定优化机会",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/compile-real-caller-before-attribution.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-b/b26-checked-lowering-feedback.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-a/a14-a20-route-summary.md"
+      ]
+    },
+    {
+      "id": "Miner/engineering/benchmarking/coverage-and-frozen-confirmation.md",
+      "title": "Path coverage, fixed candidates and independent confirmations",
+      "zh": "实际路径覆盖、冻结候选与独立确认",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/coverage-and-frozen-confirmation.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round25/sol/heldout-quality-feedback.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round20.md"
+      ]
+    },
+    {
+      "id": "Miner/engineering/benchmarking/isolating-runner-affinity.md",
+      "title": "Actual CPU affinity versus outer driver telemetry",
+      "zh": "CPU 绑核请求、驱动器与真实执行进程的遥测区分",
+      "status": "Counterexample",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/benchmarking/isolating-runner-affinity.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/measurement-diagnosis/affinity-scope/receipt.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/route-a/a20-placement-feedback.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round26/extension4h/v1-analysis.json"
+      ]
+    },
+    {
+      "id": "Miner/engineering/research-methods/evidence-driven-search.md",
+      "title": "Evidence-driven research: minimal discriminators and negative results",
+      "zh": "证据驱动的研究：最小判别实验与可复用负结果",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/research-methods/evidence-driven-search.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/research/optimization-methods.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round18.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/docs/rounds/round19.md"
+      ]
+    },
+    {
+      "id": "Miner/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md",
+      "title": "Pinning exact artifacts and layered verification boundaries",
+      "zh": "绑定精确制品：提取、证明、计时与可复核性",
+      "status": "Experimental result",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/deflate/evidence/round25/snapshot-dependency-repair-check.json",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/floatlib/research/RESULTS.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/README.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/monotone-calibration/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/replay-clock-and-causal-ablation/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/review/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/pareto-score-nonmonotonicity/",
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/static-bss-versus-peak-resident-memory/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/engineering/benchmarking/compile-real-caller-before-attribution.md": "Inspect release assembly at the actual caller: a vectorized reduction was already present and removing two checked increments changed only a panic-position symbol.",
+    "Miner/engineering/benchmarking/coverage-and-frozen-confirmation.md": "All 3,600 singleton outputs in one test had m=1 and missed the intended B-cache path. Nonempty tests need not cover the edited branch.",
+    "Miner/engineering/benchmarking/isolating-runner-affinity.md": "A CPU0 request left the actual engine allowed on CPUs 0–3. Binding a measurement to the launcher PID cannot certify worker placement.",
+    "Miner/engineering/research-methods/evidence-driven-search.md": "Separate a plausible mechanism from its actual code path, output and complete cost. A minimal discriminating experiment is methodological evidence, not a proof of an optimal research policy.",
+    "Miner/engineering/research-methods/pinned-artifacts-and-verification-boundaries.md": "A successful package label does not bind an extracted executable to a theorem or to measured timings. Compare exact source, proof and run receipts."
+  }
+}

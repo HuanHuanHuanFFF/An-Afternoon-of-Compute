@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Gap Between the Number of Facets of the Two Poset Polytopes",
+    "authors": "Binaya Bhandari, Debra Cunningham, Grace Morrell, SuHo Oh and Paxton Smith",
+    "url": "https://doi.org/10.1007/s00026-025-00776-9",
+    "relation": "The upper inequality of published Theorem 10 is the statement tested by the eight-element witness; the lower inequality is not refuted.",
+    "identifiers": [
+      "10.1007/s00026-025-00776-9",
+      "arXiv:2405.17646",
+      "Theorem 10"
+    ],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/"
+    ]
+  },
+  {
+    "title": "On facet gaps of order and chain polytopes",
+    "authors": "Ghislain Fourier",
+    "url": "https://arxiv.org/abs/2608.19989",
+    "relation": "Theorem 2.1 computes the gap from star weights; Corollary 3.1 classifies gap two. Neither uses the arbitrary antichain in the faulty estimate. The local formula already answers Question 16; no priority claim for the witness or repair.",
+    "identifiers": [
+      "arXiv:2608.19989",
+      "Theorem 2.1",
+      "Corollary 3.1"
+    ],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/"
+    ]
+  },
+  {
+    "title": "Two poset polytopes",
+    "authors": "Richard P. Stanley",
+    "url": "https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf",
+    "relation": "The defining inequalities and facet counts give an independent way to check the witness. Equal Ehrhart polynomials are not equality of faces.",
+    "identifiers": [],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/poset-facet-gap/",
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/simple-vertices-order-chain-polytopes/"
+    ]
+  },
+  {
+    "title": "On the analog category of finite groups",
+    "authors": "Ben Knudsen and Shmuel Weinberger",
+    "url": "https://doi.org/10.2140/agt.2026.26.1585",
+    "relation": "Published finite-group bounds supply an input, not independent validation of the archive’s proposed sharper C120 result.",
+    "identifiers": [
+      "arXiv:2411.14958",
+      "10.2140/agt.2026.26.1585"
+    ],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/analog-category-c120/"
+    ]
+  },
+  {
+    "title": "The Power of the Weighted Sum Scalarization for Approximating Multiobjective Optimization Problems",
+    "authors": "Cristina Bazgan, Stefan Ruzika, Clemens Thielen and Daniel Vanderpooten",
+    "url": "https://arxiv.org/abs/1908.01181",
+    "relation": "Background on what supported solutions approximate in an objective vector; this is different from an additive raw-score loss in one fixed model.",
+    "identifiers": [
+      "arXiv:1908.01181"
+    ],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/scalarization/"
+    ]
+  },
+  {
+    "title": "Independent set sequence of some linear hypertrees",
+    "authors": "David Galvin and Courtney Sharpe",
+    "url": "https://academicweb.nd.edu/~dgalvin1/pdf/journal/linear-hyperpaths_J.pdf",
+    "relation": "Section 2.5 gives the hypercomb recurrence context. The archive records an algebraic boundary check, not a published proof of the full sector conjecture.",
+    "identifiers": [],
+    "results": [
+      "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/hypercomb-recurrence-boundary/"
+    ]
+  }
+]

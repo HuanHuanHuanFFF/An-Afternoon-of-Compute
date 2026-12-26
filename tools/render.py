@@ -1,159 +1,174 @@
-"""Build the public research snapshot locally. Only Python and Pandoc are required."""
-import json
-import re
-import subprocess
+"""Publish the immutable reading edition offline. Requires Python >=3.9 and Pandoc."""
+import json,re,subprocess,sys
+from hashlib import sha256
+from collections import Counter
+from html import escape
 from pathlib import Path
-from itertools import groupby
-from html import escape as esc
-from urllib.parse import unquote
+from urllib.parse import urlsplit,unquote
+from xml.etree import ElementTree as ET
+from layout import logo,sky
 
-ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "docs"
-cfg = json.loads((ROOT/"snapshots.json").read_text(encoding="utf8"))
-rows = [json.loads(line) for line in (ROOT/"catalog.jsonl").read_text(encoding="utf8").splitlines()]
-assert len({x['id'] for x in rows}) == len(rows)
-for x in rows:
-    assert re.fullmatch('[0-9a-f]{40}', x['revision'])
-    assert x['url'].startswith(cfg['root']+x['repo']+'/blob/'+x['revision']+'/')
-    assert not x.get('slug') or re.fullmatch('[a-z0-9-]+', x['slug'])
-notes = {x['slug']:x for x in rows if x.get('slug')}
-site = cfg['site']
-base = cfg['root']+'An-Afternoon-of-Compute'
-raw = base+'/blob/main/'
-short = {'Miner':'Miner', 'lean-math-lab':'Lean', 'combinatorics-and-discrete-optimization':'C & DO'}
-label = {k:k.replace('-', ' ').title() for k in short}
-label['combinatorics-and-discrete-optimization'] = 'Combinatorics and Discrete Optimization'
-subtitle = {
- 'poset-facet-gap':('Four chains miss the antichain','An eight-element graded poset has facet gap 2. The upper bound in Theorem 10 of Bhandari et al. (2025) gives 1.'),
- 'local-projections':('What 63 bits cannot tell you','Every 63-bit pattern occurs, but a path between the two endpoints needs a jump of 125 bits.'),
- 'synchronized-moves':('From local choices to a path','A sharp bound on Hamming jumps for a concave score over additive coordinates.'),
- 'analog-category-c120':('Three thresholds for C₁₂₀','Why the source space matters for equivariant maps. A proposed calculation of acat(C₁₂₀) for independent review.'),
- 'scalarization':('The limits of weighted sums','A model-specific optimum is missed even if every tied linear winner is retained.'),
- 'invariant-planes':('Which planes lift?','Of 803 invariant planes over the binary field, seven lift to modulus 4 and five to modulus 8 for one matrix pair.'),
- 'binary64':('Different values, identical bits','An exact rational witness for a binary64 rounding collision.'),
- 'monotone-calibration':('Can a leaderboard be calibrated?','One pair among 21 implementations rules out every common monotone ranking rule on six local scores.'),
- 'review':('What the evidence covers','A guide to the literature, reproducible checks, assumptions and questions that remain open.')}
-brand='An Afternoon of Compute'
-logo='<svg aria-hidden="true" viewBox="0 0 38 32"><path fill="#b84f20" d="M3 19a16 16 0 0 1 32 0"/><path d="M0 23h38M5 27h28M12 31h14" stroke="#153332" stroke-width="2"/></svg>'
-sky="""<svg class="sky" viewBox="0 0 440 310" role="img" aria-label="An amber sun over a family of mathematical curves">
-<defs><clipPath id="sky-window"><rect x="8" y="5" width="424" height="293" rx="7"/></clipPath></defs>
-<g clip-path="url(#sky-window)"><g stroke="#dbd9cd" stroke-width=".8">"""
-for i in range(15):
-    sky += f'<path d="M{10+30*i} 5v295M8 {7+i*30}h424"/>'
-sky+='</g><circle cx="286" cy="123" r="95" fill="#f3ac4e"/><circle cx="286" cy="123" r="110" stroke="#b75620" stroke-dasharray="2 6" fill="none"/>'
-for i in range(19):
-    sky+=f'<path d="M-2 {180+5*i} C126 {4+i*12} 186 {257-i*4} 299 {153+5*i} S445 {123+7*i} 460 {109+8*i} V315H-2Z" fill="#f8f6ef" stroke="#146358" stroke-width="1.45"/>'
-sky+='</g></svg>'
-
+ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs'
+def load(p):return json.loads((ROOT/p).read_text(encoding='utf-8'))
+def dump(v):return json.dumps(v,ensure_ascii=False,indent=2)+'\n'
+def lines(v):return ''.join(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n' for row in v)
 def save(p,s):
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(s.strip()+'\n',encoding='utf8')
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s.rstrip()+'\n',encoding='utf-8')
+cfg=load('snapshots.json');site=cfg['site']; gh=cfg['root']; repo=gh+'An-Afternoon-of-Compute';brand='An Afternoon of Compute'
+catalog=[json.loads(l) for l in (ROOT/'catalog.jsonl').read_text(encoding='utf8').splitlines()];rows={r['id']:r for r in catalog}
+edition=load('edition.json'); topics=edition['topics'];units=edition['units'];index=edition['index_only']
+url=lambda p:site+p
+rights={'Miner':('Rights vary by artifact; no repository-wide grant','RIGHTS.md'),'lean-math-lab':('Apache-2.0 repository; cited third-party works retain their terms','LICENSE'),'combinatorics-and-discrete-optimization':('Original research writing: CC BY 4.0; covered code: MIT; external works excluded','LICENSE.md')}
+short={'Miner':'Miner','lean-math-lab':'Lean Math Lab','combinatorics-and-discrete-optimization':'Combinatorics and Discrete Optimization'}
+def esc(v):return escape(str(v),quote=True)
+def link(u,t):return '<a href="'+esc(u)+'">'+esc(t)+'</a>'
+def htmlmd(md):
+ return subprocess.run(['pandoc','-f','markdown+pipe_tables+tex_math_dollars+tex_math_single_backslash-raw_html','-t','html5','--mathml','--wrap=none'],input=md,encoding='utf8',check=True,capture_output=True).stdout.replace('<table>','<div class="table"><table>').replace('</table>','</table></div>')
+def pslug(sl):return 'results/'+sl+'/'
+def tslug(sl):return 'topics/'+sl+'/'
+for sl in [*topics,*units]:
+ assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',sl),sl
+def anchor(i):return "source-"+sha256(i.encode()).hexdigest()[:16]
+owners={}; coverage=[]
+for sl,u in units.items():
+ assert u['sources'][0]==u['primary'] and u['topic'] in topics
+ for i,ident in enumerate(u['sources']):
+  assert ident in rows and ident not in owners,ident
+  owners[ident]=(sl,u['topic'],'primary' if not i else 'merged')
+for ident,x in index.items():
+ assert ident in rows and ident not in owners and x['topic'] in topics
+ owners[ident]=(None,x['topic'],'index-only')
+assert set(owners)==set(rows) and len(rows)==len(catalog)
+for r in catalog:
+ sl,t,role=owners[r['id']]; assert r['revision']==cfg['commits'][r['repo']] and r['url']==gh+r['repo']+'/blob/'+r['revision']+'/'+r['path']
+ assert not r.get('slug') or sl==r['slug']
+ coverage.append(dict(id=r['id'],role=role,topic=t,result=sl,entry=url(pslug(sl))+'#'+anchor(r['id']) if sl else url(tslug(t))+'#'+anchor(r['id']),source=r['url'],**({'reason':index[r['id']]['reason']} if role=='index-only' else {})))
+papers=load('reading.json'); units_by_topic={t:[k for k,u in units.items() if u['topic']==t] for t in topics}
+def public_paper(p):return {k:v for k,v in p.items() if k!='units'}|{'results':[url(pslug(s)) for s in p['units']]}
+def wrap(title,description,body,path='',typ='CollectionPage',extra='',schema=None):
+ root='../'*path.count('/') or './'
+ data={'@context':'https://schema.org','@type':typ,'name':title,'url':url(path),'description':description,'inLanguage':['en','zh'],'isPartOf':{'@type':'WebSite','name':brand,'url':site},**(schema or {})}
+ ld=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
+ return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}archive.css"><script type="application/ld+json">{ld}</script>{extra}</head>
+<body><header><a class="brand" href="{root}">{logo}HuanF / 幻風</a><nav aria-label="Main"><a href="{root}#topics">Questions</a><a href="{root}#catalog">Index · 检索</a><a href="{root}papers/">Papers</a><a href="{root}llms.txt">For agents</a></nav></header><main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
+def hsource(r):
+ return f'<p>{link(r["url"],r["title"])} · <span lang="zh">{esc(r["zh"])}</span><br><small>{esc(r["kind"])} · {esc(short[r["repo"]])} @ {r["revision"][:12]}</small></p>'
+def targets(r):
+ return r.get('evidence',[])
+def evidence_label(v):
+ p=urlsplit(v); name=unquote(p.path.rstrip('/').split('/')[-1])
+ return name if p.netloc=='github.com' else (p.netloc+' / '+name)
+def detailsource(r):
+ links=' · '.join(link(v,evidence_label(v)) for v in targets(r))
+ return '<li>'+hsource(r)+(f'<p class="evidence">{links}</p>' if links else '')+'</li>'
+def revscope(r):
+ n,path=rights[r['repo']];return {'project':r['repo'],'credit':'HuanHuanHuanFFF and the contributors credited in the source','terms':n,'rights':gh+r['repo']+'/blob/'+r['revision']+'/'+path}
+def source_payload(r):return {'id':r['id'],'title':r['title'],'zh':r['zh'],'status':r['kind'],'url':r['url'],'revision':r['revision'],'evidence':targets(r)}
+def paper_links(sl):return [p for p in papers if sl in p['units']]
+def tr(sl):return topics[units[sl]['topic']]
+def related(sl):
+ u=units[sl]; peers=[x for x in units_by_topic[u['topic']] if x!=sl]; return peers[:5]
+allpaths=['','papers/']+[tslug(t) for t in topics]+[pslug(sl) for sl in units]
+compact=[]
+for sl,u in units.items():
+ members=[rows[k] for k in u['sources']]; primary=members[0]; path=pslug(sl);t=u['topic']; title=u['title'];mdpath=path+'read.md';jsonpath=path+'record.json'; canon=url(path)
+ reps={'html':canon,'markdown':url(mdpath),'json':url(jsonpath)}
+ links=paper_links(sl); adj=related(sl); provenance=[revscope(primary)]
+ source=ROOT/'notes'/(sl+'.md')
+ note=source.read_text() if source.exists() else ''
+ if note:
+  note=re.sub(r'^# [^\n]+\n','',note,count=1).replace('../docs/poset.svg',url('poset.svg'))
+ note=note.strip()
+ unit=dict(id=sl,topic=t,topic_url=url(tslug(t)),title=title,title_zh=u['zh'],question=u['question'],answer=u['answer'],summary_zh=u['summary_zh'],status=primary['kind'],scope=u['scope'],verification=u['check'],representations=reps,citation={'site':brand,'canonical':canon,'editor':'HuanF with AI agents'},attribution=provenance,sources=[source_payload(r) for r in members],related=[url(pslug(x)) for x in adj],papers=[public_paper(p) for p in links])
+ if note:unit['note_markdown']=note
+ if 'reading_notes' in u:unit['source_annotations']=u['reading_notes']
+ save(D/jsonpath,dump(unit))
+ # Markdown and JSON describe the same object; all links in portable Markdown are absolute.
+ md=['# '+title,'',u['zh'],'','**Question.** '+u['question'],'','**Answer.** '+u['answer'],'',u['summary_zh'],'','**Evidence status (lead source):** '+primary['kind']+'. Companion claims retain their individual status.','','**Scope and limits.** '+u['scope'],'','**Check.** '+u['check'],'']
+ if note:md+=['---','',note,'']
+ if links:md+=['## Literature','']+[f'- [{p["title"]}]({p["url"]}) · {p["relation"]}' for p in links]+['']
+ md+=['## Fixed sources and checks','']
+ for r in members:
+  md+=[f'- [{r["title"]}]({r["url"]}) · {r["zh"]} · {r["kind"]}. '+u.get('reading_notes',{}).get(r['id'],'')]
+  md+=[f'  - [{evidence_label(v)}]({v})' for v in targets(r)]
+ md+=['','## Citation and source terms','',f'HuanF with AI agents, [{title}]({canon}), {brand}. '+provenance[0]['credit']+'. '+f'[{provenance[0]["terms"]}]({provenance[0]["rights"]}).','',f'[Topic]({url(tslug(t))}) · [JSON]({url(jsonpath)})']
+ save(D/mdpath,'\n'.join(line.rstrip() for line in '\n'.join(md).splitlines()))
+ # Retain full existing papers/notes, not just their summaries.
+ credit=provenance[0]
+ trail=''
+ for r in members:
+  trail+=f'<li id="{anchor(r['id'])}">{hsource(r)}'
+  if r['id'] in u.get('reading_notes',{}):trail+='<p>'+esc(u['reading_notes'][r['id']])+'</p>'
+  vv=targets(r)
+  if vv:trail+='<details><summary>Evidence · '+str(len(vv))+'</summary><ul>'+''.join('<li>'+link(v,evidence_label(v))+'</li>' for v in vv)+'</ul></details>'
+  trail+='</li>'
+ lit=''
+ if links:lit='<h2>Literature · 文献关系</h2><ul>'+''.join('<li>'+link(p['url'],p['title'])+' · '+esc(p['relation'])+'</li>' for p in links)+'</ul>'
+ more=' · '.join(link('../../'+pslug(k),units[k]['title']) for k in adj)
+ overview=f'<p class="kicker">{link("../../"+tslug(t),topics[t]["question"])} / {esc(primary["kind"])}</p><h1>{esc(title)}</h1><p class="zh" lang="zh">{esc(u["zh"])}</p><div class="lead"><p><strong>{esc(u["question"])}</strong></p><p>{esc(u["answer"])}</p><p lang="zh">{esc(u["summary_zh"])}</p></div><p><strong>Scope.</strong> {esc(u["scope"])}</p><p><strong>How to check.</strong> {esc(u["check"])}</p>'
+ body=f'<article class="article">{overview}<p class="formats">{link("read.md","Markdown")} · {link("record.json","JSON")} · {link("#source","Pinned evidence ↓")}</p>{htmlmd(note) if note else ""}{lit}<h2 id="source">Fixed sources &amp; evidence</h2><p>Lead record first. Each companion retains its own status and assumptions.</p><ol class="sources">{trail}</ol><aside class="cite"><strong>Cite this reading unit</strong><p>HuanF with AI agents, <em>{esc(title)}</em>, {brand}. {link(canon,"Canonical URL")}. Sources: {esc(credit["credit"])}. {link(credit["rights"],credit["terms"])}. This edition organizes findings; it does not independently certify every proof.</p></aside><p>{link("../../"+tslug(t),"← Explore this question")}'+(' · '+more if more else '')+'</p></article>'
+ alternates=f'<link rel="alternate" type="text/markdown" href="{url(mdpath)}"><link rel="alternate" type="application/json" href="{url(jsonpath)}">'
+ if sl=='poset-facet-gap':
+  pdf=primary['url'].removesuffix('.md')+'.pdf'; alternates+=f'<meta name="citation_title" content="{esc(title)}"><meta name="citation_author" content="HuanF"><meta name="citation_publication_date" content="2026/12/24"><meta name="citation_pdf_url" content="{pdf.replace("github.com/","raw.githubusercontent.com/").replace("/blob/","/")}">'
+ save(D/path/'index.html',wrap(title,u['answer']+' '+u['summary_zh'],body,path,'Article',alternates,{'author':{'@type':'Person','name':'HuanF'},'about':topics[t]['question'],'citation':[r['url'] for r in members]+[p['url'] for p in links]}))
+ compact.append(dict(id=sl,topic=t,title=title,zh=u['zh'],status=primary['kind'],summary=u['answer'],md=mdpath,json=jsonpath))
+save(D/'index.jsonl',lines(compact));save(D/'coverage.jsonl',lines(coverage));save(D/'catalog.jsonl',(ROOT/'catalog.jsonl').read_text())
+save(D/'llms.txt',f'''# {brand}
 
-def page(title,desc,body,path='',extra=''):
-    pre='../../' if path else ''
-    home=pre+'index.html'
-    data=json.dumps({'@context':'https://schema.org','@type':'Article' if path else 'CollectionPage',
-        'name':title,'url':site+path,'description':desc,'inLanguage':['en','zh'],
-        'author':{'@type':'Person','name':'HuanF','url':cfg['root'].rstrip('/')}},
-        ensure_ascii=False).replace('</','<\\/')
-    return f"""<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · HuanF</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{site+path}"><meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{site+path}">
-<script type="application/ld+json">{data}</script>
-<link rel="stylesheet" href="{pre}archive.css">{extra}</head><body>
-<header><a class="brand" href="{home}">{logo}HuanF / 幻風</a>
-<nav aria-label="Main"><a href="{home}#notes">Notes</a><a href="{home}#catalog">Index · 检索</a>
-<a href="{raw}references.md">References</a><a href="{base}">GitHub ↗</a></nav></header>
-<main>{body}</main>
-<footer><span>HuanF &amp; AI agents · 26 Dec 2026</span><nav><a href="{raw}ARCHIVING.md">Sources &amp; reuse</a>
-<a href="{raw}catalog.jsonl">JSONL ↗</a><a href="{home}#catalog">All records ↑</a></nav></footer>
-</body></html>"""
+{len(compact)} reading units (including the evidence guide); {len(topics)} question hubs; {len(catalog)} pinned source records. English and Chinese. Public reading requires no JavaScript, login, API, or full repository download.
 
-def result(slug):
-    return 'results/'+slug+'/'
+1. Fetch {url("index.jsonl")}. Each line names a question-oriented unit: stable id, topic, title, zh, lead-source status, summary, md and json. Resolve relative paths against {site}.
+2. Fetch just the matching Markdown for reading or JSON for its stated scope, verification instructions, related units, literature, authorship and source records. Each linked record keeps its own proof status. Revisions name the editions inspected, not a new proof check.
+3. Follow the pinned original or verifier for the actual argument. For all original record IDs, {url("coverage.jsonl")} gives each primary, merged or index-only assignment; {url("catalog.jsonl")} preserves the complete upstream index.
 
-for slug,r in notes.items():
-    note=(ROOT/'notes'/(slug+'.md')).read_text(encoding='utf8')
-    note=note.replace('../docs/poset.svg','../../poset.svg')
-    html=subprocess.run(['pandoc','-f','gfm','-t','html5','--wrap=none'],input=note,encoding='utf8',capture_output=True,check=True).stdout
-    html=html.replace('<table>','<div class="table"><table>').replace('</table>','</table></div>')
-    rev=r['revision']
-    pdf=''
-    meta=''
-    if slug=='poset-facet-gap':
-        pdfurl=r['url'].removesuffix('.md')+'.pdf'
-        pdf=f' · <a href="{pdfurl}">Two-page PDF</a>'
-        meta=f'<meta name="citation_title" content="{esc(r["title"])}"><meta name="citation_author" content="HuanF"><meta name="citation_publication_date" content="2026/12/24"><meta name="citation_pdf_url" content="{pdfurl.replace("github.com/","raw.githubusercontent.com/").replace("/blob/","/")}">'
-    body=f"""<article class="article">
-<div class="kicker">{esc(r['field'])} &nbsp; / &nbsp; {esc(r['kind'])}</div>
-{html}
-<aside class="cite"><strong>Source &amp; citation · 引用</strong>
-<p>HuanF with AI agents, <em>{esc(r['title'])}</em>. {brand}, 24 December 2026.
-Adapted from <a href="{r['url']}">{esc(r['path'])}</a> at {rev[:12]}{pdf}. Original research text by HuanHuanHuanFFF and credited contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></aside>
-<p><a href="../../index.html#catalog">← Browse the research index</a></p></article>"""
-    path=result(slug)
-    save(DOC/path/'index.html',page(r['title'],subtitle[slug][1]+' '+r['zh'],body,path,meta))
-ordered=sorted(rows,key=lambda r:(r['field'],r['title']))
-cards=[]
-for slug in subtitle:
-    if slug=='poset-facet-gap':
-        continue
-    r=notes[slug]
-    t,d=subtitle[slug]
-    cards.append(f"""<a class="card" href="{result(slug)}"><span class="kicker">{esc(r['kind'])} ↗</span>
-<h3>{esc(t)}</h3><p>{esc(d)}</p><p class="zh" lang="zh">{esc(r['zh'])}</p></a>""")
-options=''.join('<option>'+esc(f)+'</option>' for f in sorted({r['field'] for r in rows}))
-lis=[]
-for r in sorted(rows,key=lambda r:(not r.get('slug'),r['field'],r['title'])):
-    target=result(r['slug']) if r.get('slug') else r['url']
-    terms=' '.join([r['repo'],r['kind'],r['path'],r['terms'],*[u for u in r['evidence'] if not u.startswith(cfg['root'])]])
-    lis.append(f"""<li data-field="{esc(r['field'])}" data-search="{esc(terms)}"><small>{esc(r['field'])}</small>
-<a href="{esc(target)}">{esc(r['title'])}<span class="sub" lang="zh">{esc(r['zh'])}</span></a>
-<span class="num">{esc(short.get(r['repo'],r['repo']))}</span></li>""")
-feature=result('poset-facet-gap')
-body=f"""<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 03</div>
-<h1>An Afternoon<br>of Compute</h1>
-<p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p>
-<p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>
-<section class="spot"><div><div class="kicker">Counterexample &nbsp; / &nbsp; Poset polytopes</div>
-<h2><a href="{feature}">Eight elements. Four missed chains.</a></h2>
-<p>In Theorem 10 of Bhandari et al. (2025), the proposed upper bound gives 1. The actual facet gap is 2.</p>
-<a href="{feature}">Read the proof · 查看反例 →</a></div>
-<a href="{feature}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram with a maximum antichain in teal and a missed chain dashed in orange"></a></section>
-<div class="bar" id="notes"><h2>Research notes</h2><span class="quiet">精选研究 · 24 December 2026</span></div>
-<section class="cards" aria-label="Selected notes">{''.join(cards)}</section>
-<section id="catalog"><div class="bar"><h2>Research index</h2><a href="{raw}catalog.jsonl">Machine-readable index ↗</a></div>
-<p class="zh" lang="zh">按数学对象、论文、验证程序或实验问题查找。每篇短文附带原始版本和证据。</p>
-<div class="filters"><input id="q" type="search" aria-label="Search records" placeholder="Try Bhandari, 2405.17646, Lean 4, 浮点数…">
-<select id="field" aria-label="Filter by topic"><option value="">All topics · 全部领域</option>{options}</select></div>
-<div class="quiet" id="count" role="status">{len(rows)} records · 条目</div>
-<noscript>All records are listed below. Use your browser’s Find command.</noscript>
-<ul class="records">{''.join(lis)}</ul></section>"""
-save(DOC/'index.html',page(brand,'Open mathematical and engineering research by HuanF and AI agents. Counterexamples, proofs, Lean 4 formalizations and reproducible experiments. 幻風的开放研究档案。',body,extra='<script defer src="search.js"></script>'))
-save(DOC/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{site+p}</loc></url>' for p in ['']+[result(s) for s in notes])+'\n</urlset>')
-out=['# Topic index · 跨仓库主题目录','',f'{len(rows)} revision-pinned entries. [Search on the site]({site}#catalog) · [Evidence and citations](references.md) · [JSONL](catalog.jsonl)']
-for field,items in groupby(ordered,key=lambda x:x['field']):
-    out+=['','## '+field,'']
-    for r in items:
-        out.append(f"- [{r['title']}]({r['url']}) · {r['zh']} · {r['kind']}")
-save(ROOT/'topics.md','\n'.join(out))
+Topic headings: {url("topics.json")}. Literature: {url("papers/")} and {url("papers.json")}. Readable HTML: {site}. Snapshot and reuse: {repo}/blob/main/ARCHIVING.md
+''')
+def unit_card(s,pre):
+ u=units[s];return f'<a class="card" href="{pre+pslug(s)}"><span class="kicker">{esc(rows[u["primary"]]["kind"])} ↗</span><h3>{esc(u["title"])}</h3><p>{esc(u["answer"])}</p><p class="zh" lang="zh">{esc(u["summary_zh"])}</p></a>'
+def footer_papers(pre,ps):
+ return ''.join(f'<li>{link(p["url"],p["title"])} · {esc(p["authors"])}. {esc(p["relation"])} '+esc(' · '.join(p['identifiers']))+'<br>'+ ' · '.join(link(pre+pslug(s),units[s]['title']) for s in p['units'])+'</li>' for p in ps)
+for t,topic in topics.items():
+ us=units_by_topic[t]; only=[k for k,v in index.items() if v['topic']==t]
+ b='<article class="article"><p class="kicker">Question atlas / '+link('../../#topics','All questions')+'</p><h1>'+esc(topic['question'])+'</h1><p class="zh" lang="zh">'+esc(topic['zh'])+'</p><p>'+esc(topic['orientation'])+'</p><h2>Research paths</h2>'
+ for sl in us:
+  u=units[sl];b+='<section class="entry"><h3>'+link('../../'+pslug(sl),u['title'])+'</h3><p>'+esc(u['answer'])+'</p><p class="zh" lang="zh">'+esc(u['summary_zh'])+'</p><small>'+esc(rows[u['primary']]['kind'])+'</small></section>'
+ if only:b+='<h2>Definitions and supporting indexes</h2>'+''.join('<section id="'+anchor(k)+'">'+hsource(rows[k])+'<p>'+esc(index[k]['reason'])+'</p></section>' for k in only)
+ rel=[p for p in papers if any(s in us for s in p['units'])]
+ if rel:b+='<h2>Literature relationships</h2><ul>'+footer_papers('../../',rel)+'</ul>'
+ b+='</article>';save(D/tslug(t)/'index.html',wrap(topic['question'],topic['orientation'],b,tslug(t)))
+save(D/'topics.json',dump({t:{**v,'url':url(tslug(t)),'results':units_by_topic[t]} for t,v in topics.items()}))
+save(D/'papers.json',dump([public_paper(p) for p in papers]))
 refs={}
-for r in ordered:
-    for u in r['evidence']:
-        if u.startswith('https://') and not u.startswith((cfg['root'],'https://codeforces.com/')):
-            refs.setdefault(u,{})[r['title']]=r['url']
-lines=['# References · 从论文反查研究条目','',
-       '## Key references','',
-       '- [Bhandari, Cunningham, Morrell, Oh & Smith, Gap Between the Number of Facets of the Two Poset Polytopes (2025), Theorem 10](https://doi.org/10.1007/s00026-025-00776-9) · [arXiv:2405.17646](https://arxiv.org/abs/2405.17646) · [Counterexample to the upper bound](notes/poset-facet-gap.md)',
-       '- [Stanley, Two poset polytopes (1986)](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf) · [Counting facets](notes/poset-facet-gap.md)',
-       '- [Fourier, On facet gaps of order and chain polytopes (2026)](https://arxiv.org/abs/2608.19989) · [Relationship to the counterexample](notes/review.md)',
-       '- [Knudsen & Weinberger, On the analog category of finite groups (2026)](https://doi.org/10.2140/agt.2026.26.1585) · [arXiv:2411.14958](https://arxiv.org/abs/2411.14958) · [C120 thresholds](notes/analog-category-c120.md)',
-       '', '## External references found in the indexed notes','',
-       'Links preserve the cited versions and page anchors. A mention indicates a reference in the linked note. It does not imply a correction or endorsement. DOIs belong to the cited authors.','']
-for url,items in sorted(refs.items()):
-    lines.append('- ['+unquote(url).removeprefix('https://')+']('+url+') → '+' · '.join(f'[{s}]({u})' for s,u in items.items()))
-save(ROOT/'references.md','\n'.join(lines))
-print(len(rows),'entries,',len(notes),'notes,',len(refs),'external reference links')
+for r in catalog:
+ for v in targets(r):
+  if not v.startswith((gh,'https://codeforces.com/')):refs.setdefault(v,[]).append(r)
+b='<article class="article"><p class="kicker">Bibliography / 论文反查</p><h1>Papers and the claims they support</h1><p>A counterexample, a dependency and a related result are not the same citation. Start with the relationship, then check the paper and the archived evidence.</p><ul>'+footer_papers('../',papers)+'</ul><h2>Other references as cited</h2><p>Inclusion records a citation, not endorsement or a claim of novelty. Links retain the edition or anchor supplied by the source.</p><ul>'
+for v,rs in sorted(refs.items()):
+ dest={owners[r['id']][0] for r in rs if owners[r['id']][0]};b+='<li>'+link(v,unquote(v).removeprefix('https://'))+' → '+' · '.join(link('../'+pslug(s),units[s]['title']) for s in sorted(dest))+'</li>'
+b+='</ul></article>';save(D/'papers/index.html',wrap('Papers, counterexamples and dependencies','Find the theorem, paper or preprint, its relationship to the archived result, and the pinned source. 从论文反查结论。',b,'papers/'))
+body=f'''<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 04</div><h1>An Afternoon<br>of Compute</h1>
+<p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p><p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>
+<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1.</p>{link(pslug("poset-facet-gap"),"Read the witness · 查看反例 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
+<section id="topics"><div class="bar"><h2>Start with a question</h2><span>问题地图 / {len(topics)} themes</span></div>
+<div class="cards">'''+''.join(f'<a class="card" href="{tslug(t)}"><small>{esc(t.replace("-"," "))}</small><h3>{esc(x["question"])}</h3><p lang="zh">{esc(x["zh"])}</p></a>' for t,x in topics.items())+'</div></section>'
+body+='<section id="notes"><div class="bar"><h2>Three ways in</h2><span>One result from each collection</span></div><div class="cards">'+''.join(unit_card(s,'') for s in ('scalarization','lz77-token-count-encoded-size','maximal-strong-sidon-set-513'))+'</div></section>'
+options=''.join(f'<option value="{esc(t)}">{esc(t.replace("-"," ").title())}</option>' for t in topics)
+body+=f'''<section id="catalog"><div class="bar"><h2>Research index</h2>{link("llms.txt","For agents: read the small index first →")}</div><p>Search a natural question, mathematical object, paper or measurement. Results link to scope, fixed evidence and limits. The two source-only entries are definitions or proof indexes.</p><div class="filters"><input id="q" type="search" aria-label="Search the archive" placeholder="fewer LZ77 tokens larger compressed size…"><select id="field" aria-label="Filter topic"><option value="">All topics · 全部主题</option>{options}</select></div>
+<div class="quiet" id="count" role="status">{len(units)+len(index)} entries / {len(catalog)} source records</div><noscript>All entries and topic links are visible without JavaScript. Use Find in page.</noscript><ul class="records">'''
+for sl,u in units.items():
+ rs=[rows[k] for k in u['sources']];fields=[u['question'],u['answer'],u['scope'],u['summary_zh'],*u.get('reading_notes',{}).values()]
+ for r in rs:fields += [r['title'],r['zh'],r['terms'],r['field']]
+ for ppr in paper_links(sl):fields+=[ppr['title'],ppr['authors'],*ppr['identifiers']]
+ body+=f'<li data-field="{u["topic"]}" data-search="{esc(" ".join(fields))}"><small>{esc(u["topic"].replace("-"," "))}</small><a href="{pslug(sl)}">{esc(u["title"])}<span class="sub" lang="zh">{esc(u["zh"])}</span></a><span class="num">{len(rs)} source'+('s' if len(rs)!=1 else '')+'</span></li>'
+for k,x in index.items():
+ rr=rows[k];body+=f'<li data-field="{x["topic"]}" data-search="{esc(rr["terms"])}"><small>Index only</small><a href="{esc(rr["url"])}">{esc(rr["title"])}<span class="sub">{esc(rr["zh"])}</span></a><span class="num">Source</span></li>'
+body+='</ul></section>';save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',body,extra='<script defer src="search.js"></script>'))
+ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+smap=ET.Element('urlset',{'xmlns':ns})
+for path in allpaths:ET.SubElement(ET.SubElement(smap,'url'),'loc').text=url(path)
+ET.indent(smap,space='  ');save(D/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(smap,encoding='unicode'))
+save(ROOT/'topics.md','# Topics · 问题导览\n\n'+ '\n\n'.join(f'## [{x["question"]}]({url(tslug(t))})\n\n{x["zh"]}\n\n'+ '\n'.join(f'- [{units[sl]["title"]}]({url(pslug(sl))}) · {units[sl]["zh"]}' for sl in units_by_topic[t]) for t,x in topics.items()))
+save(ROOT/'references.md','# Papers and evidence · 文献与证据\n\n'+f'[Complete bibliography and reverse map]({url("papers/")}) · [Structured relations]({url("papers.json")})\n\n'+'\n\n'.join(f'- [{p["title"]}]({p["url"]}), {p["authors"]}. {p["relation"]}' for p in papers))
+print(f'{len(catalog)} source records; {len(units)} reading units; {len(topics)} topics; {len(allpaths)} canonical pages; roles: {dict(Counter(c["role"] for c in coverage))}')

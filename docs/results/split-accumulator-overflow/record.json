@@ -1,0 +1,77 @@
+{
+  "id": "split-accumulator-overflow",
+  "topic": "exact-integer-arithmetic",
+  "topic_url": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/topics/exact-integer-arithmetic/",
+  "title": "Sharp length limits for a two-register 32/32-bit split accumulator",
+  "title_zh": "32/32 位分割两寄存器累加的精确长度上界",
+  "question": "Sharp length limits for a two-register 32/32-bit split accumulator",
+  "answer": "For signed 64-bit summands split as q·2^32+r, a signed Q limb and unsigned R limb hold up to 2^32 terms; a length-2^32+1 counterexample overflows this representation.",
+  "summary_zh": "32/32 拆分累加器最多统一保证 2^32 项；单边无符号偏移、15 位配对乘法另有各自的界。",
+  "status": "Mathematical derivation (not fully formalized)",
+  "scope": "This is sharp for these limb widths and signedness, not a universal accumulation limit. Reconstruction requires wider arithmetic.",
+  "verification": "For sharpness repeat −2^63+1 exactly 2^32+1 times symbolically, compare the exact high limb with its signed range, and inspect the offset and packed-product examples separately.",
+  "representations": {
+    "html": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/split-accumulator-overflow/",
+    "markdown": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/split-accumulator-overflow/read.md",
+    "json": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/split-accumulator-overflow/record.json"
+  },
+  "citation": {
+    "site": "An Afternoon of Compute",
+    "canonical": "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/split-accumulator-overflow/",
+    "editor": "HuanF with AI agents"
+  },
+  "attribution": [
+    {
+      "project": "Miner",
+      "credit": "HuanHuanHuanFFF and the contributors credited in the source",
+      "terms": "Rights vary by artifact; no repository-wide grant",
+      "rights": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/RIGHTS.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/overlap-32-accumulator.md",
+      "title": "Sharp length limits for a two-register 32/32-bit split accumulator",
+      "zh": "32/32 位分割两寄存器累加的精确长度上界",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/overlap-32-accumulator.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/overlap-accumulator/SHARP-LENGTH.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/overlap-accumulator/OVERLAP32.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md",
+      "title": "Exact nonnegative-input dot product with one-sided unsigned offset",
+      "zh": "非负输入点积的单边整数偏移与 unsigned64 乘积",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/sparse-input/ONE-SIDED-POSITIVE-DOT.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r28-3h-20261030T171558Z/research/MATHEMATICS-RESULTS.md"
+      ]
+    },
+    {
+      "id": "Miner/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md",
+      "title": "Two signed 15-bit products from one low UInt64 multiplication",
+      "zh": "一次 UInt64 低乘提取两项 15 位有符号点积",
+      "status": "Mathematical derivation (not fully formalized)",
+      "url": "https://github.com/HuanHuanHuanFFF/Miner/blob/4fb8983574c70431f4c42bf079973bddcfe6c2e5/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md",
+      "revision": "4fb8983574c70431f4c42bf079973bddcfe6c2e5",
+      "evidence": [
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/follow-on/paired15/PAIR15.md",
+        "https://github.com/HuanHuanHuanFFF/Miner/blob/85eb57dc0bcb220bcd552bf6da82f1d6cb703345/competitions/torchlean/candidates/r27-5h-20261029T194443Z/research/MATHEMATICS-RESULTS.md"
+      ]
+    }
+  ],
+  "related": [
+    "https://huanhuanhuanfff.github.io/An-Afternoon-of-Compute/results/signed-winograd-block-length/"
+  ],
+  "papers": [],
+  "source_annotations": {
+    "Miner/mathematics/exact-integer-arithmetic/one-sided-offset-dot.md": "A one-sided unsigned offset recovers an exact dot by subtracting the offset times the shared row sum. The low product can exceed signed-64 range even when it fits unsigned.",
+    "Miner/mathematics/exact-integer-arithmetic/paired-15-bit-dot-low-multiply.md": "Two 15-bit signed products can be packed into one low 64-bit multiplication using separate coefficient lanes; the no-cross-digit-carry bounds justify the extraction."
+  }
+}
