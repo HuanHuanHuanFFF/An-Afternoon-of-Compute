@@ -45,20 +45,23 @@ for r in catalog:
  coverage.append(dict(id=r['id'],role=role,topic=t,result=sl,entry=url(pslug(sl))+'#'+anchor(r['id']) if sl else url(tslug(t))+'#'+anchor(r['id']),source=r['url'],**({'reason':index[r['id']]['reason']} if role=='index-only' else {})))
 papers=load('reading.json'); units_by_topic={t:[k for k,u in units.items() if u['topic']==t] for t in topics}
 def public_paper(p):return {k:v for k,v in p.items() if k!='units'}|{'results':[url(pslug(s)) for s in p['units']]}
+# Tie each cached asset to its bytes even when an older edition is open.
+assets={p.name:p.name+'?v='+sha256(p.read_bytes()).hexdigest()[:12]
+        for p in D.iterdir() if p.suffix in {'.png','.svg','.css','.js'}}
 def wrap(title,description,body,path='',typ='CollectionPage',extra='',schema=None):
  root='../'*path.count('/') or './'
  data={'@context':'https://schema.org','@type':typ,'name':title,'url':url(path),'description':description,'inLanguage':['en','zh'],'isPartOf':{'@type':'WebSite','name':brand,'url':site},**(schema or {})}
  ld=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="16x16" href="{root}favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="{root}favicon.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="{root}favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="{root}{assets["favicon-16.png"]}">
+<link rel="icon" type="image/png" sizes="32x32" href="{root}{assets["favicon-32.png"]}">
+<link rel="icon" type="image/png" sizes="96x96" href="{root}{assets["favicon.png"]}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{root}{assets["favicon.svg"]}">
 <meta name="theme-color" content="#050e19">
-<script defer src="{root}sunset.js"></script>
-<link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">
-<title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}archive.css"><script type="application/ld+json">{ld}</script>{extra}</head>
+<script defer src="{root}{assets["sunset.js"]}"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="{root}{assets["apple-touch-icon.png"]}">
+<title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}{assets["archive.css"]}"><script type="application/ld+json">{ld}</script>{extra}</head>
 <body id="top" class="{'reading' if path else 'home'}">{masthead(root)}<main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
 def hsource(r):
  return f'<p>{link(r["url"],r["title"])} · <span lang="zh">{esc(r["zh"])}</span><br><small>{esc(r["kind"])} · {esc(short[r["repo"]])} @ {r["revision"][:12]}</small></p>'
