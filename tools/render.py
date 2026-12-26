@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from xml.etree import ElementTree as ET
-from layout import logo,sky
+from layout import masthead,hero,findings,dusk
 
 ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs'
 def load(p):return json.loads((ROOT/p).read_text(encoding='utf-8'))
@@ -54,9 +54,12 @@ def wrap(title,description,body,path='',typ='CollectionPage',extra='',schema=Non
 <link rel="icon" type="image/png" sizes="16x16" href="{root}favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="{root}favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{root}favicon.svg">
+<meta name="theme-color" content="#050e19">
+<script defer src="{root}sunset.js"></script>
 <link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">
 <title>{esc(title)} · {brand if path else 'HuanF'}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{url(path)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url(path)}"><link rel="stylesheet" href="{root}archive.css"><script type="application/ld+json">{ld}</script>{extra}</head>
-<body><header><a class="brand" href="{root}">{logo}HuanF / 幻風</a><nav aria-label="Main"><a href="{root}#topics">Questions</a><a href="{root}#catalog">Index · 检索</a><a href="{root}papers/">Papers</a><a href="{root}llms.txt">For agents</a></nav></header><main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
+<body id="top" class="{'reading' if path else 'home'}">{masthead(root)}<main>{body}</main><footer><span>HuanF &amp; AI agents · Research archive</span><nav><a href="{repo}/blob/main/ARCHIVING.md">Sources &amp; reuse</a><a href="{root}index.jsonl">Result index</a><a href="{root}sitemap.xml">Sitemap</a><a href="{repo}">GitHub ↗</a></nav></footer></body></html>'''
 def hsource(r):
  return f'<p>{link(r["url"],r["title"])} · <span lang="zh">{esc(r["zh"])}</span><br><small>{esc(r["kind"])} · {esc(short[r["repo"]])} @ {r["revision"][:12]}</small></p>'
 def targets(r):
@@ -151,8 +154,6 @@ If your reader cannot open github.io, fetch the same small index from {repo.repl
 
 Topic headings: {url("topics.json")}. Literature: {url("papers/")} and {url("papers.json")}. Readable HTML: {site}. Snapshot and reuse: {repo}/blob/main/ARCHIVING.md
 ''')
-def unit_card(s,pre):
- u=units[s];return f'<a class="card" href="{pre+pslug(s)}"><span class="kicker">{esc(rows[u["primary"]]["kind"])} ↗</span><h3>{esc(u["title"])}</h3><p>{esc(u["answer"])}</p><p class="zh" lang="zh">{esc(u["summary_zh"])}</p></a>'
 def footer_papers(pre,ps):
  return ''.join(f'<li>{link(p["url"],p["title"])} · {esc(p["authors"])}. {esc(p["relation"])} '+esc(' · '.join(p['identifiers']))+'<br>'+ ' · '.join(link(pre+pslug(s),units[s]['title']) for s in p['units'])+'</li>' for p in ps)
 for t,topic in topics.items():
@@ -174,12 +175,9 @@ b='<article class="article"><p class="kicker">Bibliography / 论文反查</p><h1
 for v,rs in sorted(refs.items()):
  dest={owners[r['id']][0] for r in rs if owners[r['id']][0]};b+='<li>'+link(v,unquote(v).removeprefix('https://'))+' → '+' · '.join(link('../'+pslug(s),units[s]['title']) for s in sorted(dest))+'</li>'
 b+='</ul></article>';save(D/'papers/index.html',wrap('Papers, counterexamples and dependencies','Find the theorem, paper or preprint, its relationship to the archived result, and the pinned source. 从论文反查结论。',b,'papers/'))
-body=f'''<section class="hero"><div><div class="kicker">Open research archive &nbsp; / &nbsp; 05</div><h1>An Afternoon<br>of Compute</h1>
-<p>May these findings save you an afternoon of computation before finding them costs more than proving them again.</p><p class="zh" lang="zh">希望这些成果能在你检索到的成本超过重新证明它的成本之前，为你节省一个下午的算力。</p></div>{sky}</section>
-<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1. The follow-up proves eight vertices and seven covers are the smallest possible, with new bounds on the defect.</p>{link(pslug("poset-facet-gap"),"Read the research note · 查看反例与证明 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
+body=hero+findings(len(units)+len(index))+f'''<section class="spot"><div><div class="kicker">Counterexample / Poset polytopes</div><h2>{link(pslug("poset-facet-gap"),"Eight elements. Four missed chains.")}</h2><p>Bhandari et al., Theorem 10: an eight-element example has facet gap 2 where the proposed upper bound gives 1. The follow-up proves eight vertices and seven covers are the smallest possible, with new bounds on the defect.</p>{link(pslug("poset-facet-gap"),"Read the research note · 查看反例与证明 →")}</div><a href="{pslug("poset-facet-gap")}"><img src="poset.svg" width="660" height="300" style="height:auto" alt="Hasse diagram of the eight-element counterexample"></a></section>
 <section id="topics"><div class="bar"><h2>Start with a question</h2><span>问题地图 / {len(topics)} themes</span></div>
 <div class="cards">'''+''.join(f'<a class="card" href="{tslug(t)}"><small>{esc(t.replace("-"," "))}</small><h3>{esc(x["question"])}</h3><p lang="zh">{esc(x["zh"])}</p></a>' for t,x in topics.items())+'</div></section>'
-body+='<section id="notes"><div class="bar"><h2>Three ways in</h2><span>One result from each collection</span></div><div class="cards">'+''.join(unit_card(s,'') for s in ('scalarization','lz77-token-count-encoded-size','maximal-strong-sidon-set-513'))+'</div></section>'
 options=''.join(f'<option value="{esc(t)}">{esc(t.replace("-"," ").title())}</option>' for t in topics)
 body+=f'''<section id="catalog"><div class="bar"><h2>Research index</h2>{link("llms.txt","For agents: read the small index first →")}</div><p>Search a natural question, mathematical object, paper or measurement. Results link to scope, fixed evidence and limits. The two source-only entries are definitions or proof indexes.</p><div class="filters"><input id="q" type="search" aria-label="Search the archive" placeholder="fewer LZ77 tokens larger compressed size…"><select id="field" aria-label="Filter topic"><option value="">All topics · 全部主题</option>{options}</select></div>
 <div class="quiet" id="count" role="status">{len(units)+len(index)} entries / {len(catalog)} source records</div><noscript>All entries and topic links are visible without JavaScript. Use Find in page.</noscript><ul class="records">'''
@@ -190,7 +188,7 @@ for sl,u in units.items():
  body+=f'<li data-field="{u["topic"]}" data-search="{esc(" ".join(fields))}"><small>{esc(u["topic"].replace("-"," "))}</small><a href="{pslug(sl)}">{esc(u["title"])}<span class="sub" lang="zh">{esc(u["zh"])}</span></a><span class="num">{len(rs)} source'+('s' if len(rs)!=1 else '')+'</span></li>'
 for k,x in index.items():
  rr=rows[k];body+=f'<li data-field="{x["topic"]}" data-search="{esc(rr["terms"])}"><small>Index only</small><a href="{esc(rr["url"])}">{esc(rr["title"])}<span class="sub">{esc(rr["zh"])}</span></a><span class="num">Source</span></li>'
-body+='</ul></section>';save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',body,extra='<script defer src="search.js"></script>'))
+body+='</ul></section>'+dusk;save(D/'index.html',wrap(brand,'Questions, counterexamples and engineering evidence in combinatorics, number theory, exact arithmetic and compression. Browse by problem; verify at the pinned sources.',body,extra='<script defer src="search.js"></script>'))
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
 smap=ET.Element('urlset',{'xmlns':ns})
 for path in allpaths:
